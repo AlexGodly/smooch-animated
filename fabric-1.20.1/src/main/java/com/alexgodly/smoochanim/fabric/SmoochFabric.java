@@ -45,6 +45,7 @@ public class SmoochFabric implements ModInitializer {
         });
         Smooch.ANIMATE = SmoochFabric::animate;
 
+        net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback.EVENT.register((d, access, env) -> com.alexgodly.smoochanim.SmoochCommands.register(d));
         ServerTickEvents.END_SERVER_TICK.register(KissHandler::tick);
         ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> KissHandler.forget(handler.getPlayer()));
         ServerLifecycleEvents.SERVER_STOPPED.register(server -> KissHandler.clear());

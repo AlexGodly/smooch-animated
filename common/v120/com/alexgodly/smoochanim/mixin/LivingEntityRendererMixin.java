@@ -22,6 +22,7 @@ public abstract class LivingEntityRendererMixin {
         if (p == null || !p.hasPartner) return;
         float turn = Mth.wrapDegrees(p.faceYaw - bodyRot) * p.weight;
         ps.mulPose(Axis.YP.rotationDegrees(-turn));
+        ps.translate(0, 0, -p.closer() * p.weight);   // step in toward each other
         ps.mulPose(Axis.XP.rotationDegrees(-p.lean() * p.weight));
     }
 }

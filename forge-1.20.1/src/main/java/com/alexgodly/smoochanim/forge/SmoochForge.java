@@ -61,6 +61,11 @@ public class SmoochForge {
     }
 
     @SubscribeEvent
+    public void onCommands(net.minecraftforge.event.RegisterCommandsEvent event) {
+        com.alexgodly.smoochanim.SmoochCommands.register(event.getDispatcher());
+    }
+
+    @SubscribeEvent
     public void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) KissHandler.forget(player);
     }

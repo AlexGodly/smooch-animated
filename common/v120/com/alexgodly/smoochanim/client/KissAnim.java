@@ -72,6 +72,13 @@ public final class KissAnim {
             }
             Entity self = mc.level.getEntity(me.getKey());
             if (self == null) continue;
+            if (e.style != Kisses.BLOW && e.partner >= 0 && e.end > ticks) {
+                // one of them walked away: stop the kiss
+                Entity other = mc.level.getEntity(e.partner);
+                if (other == null || other.distanceToSqr(self) > (SmoochConfig.get().reach + 1.5) * (SmoochConfig.get().reach + 1.5)) {
+                    e.end = ticks;
+                }
+            }
             if (e.style == Kisses.BLOW) blowParticles(mc, self, e);
         }
         camera(mc);
@@ -166,16 +173,21 @@ public final class KissAnim {
         /** Forward lean of the whole body, degrees (negative leans back). */
         public float lean() {
             if (!hasPartner) return 0f;
-            // lean less when standing very close, more when a bit apart
-            float reach = Mth.clamp((distance - 0.5f) / 0.9f, 0.4f, 1f);
             switch (style) {
-                case Kisses.SWEET: return 12f * reach;
-                case Kisses.HUG: return 8f * reach;
-                case Kisses.CHEEK: return initiator ? 15f * reach : 2f;
-                case Kisses.DIP: return initiator ? 20f * reach : -24f;
-                case Kisses.FACE_HOLD: return 10f * reach;
+                case Kisses.SWEET: return 7f;
+                case Kisses.HUG: return 4f;
+                case Kisses.CHEEK: return initiator ? 9f : 1f;
+                case Kisses.DIP: return initiator ? 15f : -20f;
+                case Kisses.FACE_HOLD: return 6f;
                 default: return 0f;
             }
+        }
+
+        /** Blocks to slide toward the partner so the two meet in the middle (visual only). */
+        public float closer() {
+            if (!hasPartner || style == Kisses.BLOW) return 0f;
+            float gap = style == Kisses.HUG || style == Kisses.DIP ? 0.5f : 0.6f;
+            return Mth.clamp((distance - gap) / 2f, 0f, 1.4f);
         }
 
         /** Radians: head turn relative to the body, for cheek kisses. */

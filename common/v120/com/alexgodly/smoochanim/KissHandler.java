@@ -70,7 +70,30 @@ public final class KissHandler {
         SmoochConfig cfg = SmoochConfig.get();
         if (!cfg.kissByKeybind || player.isSpectator()) return;
         ServerPlayer target = findTarget(player, cfg.reach);
-        if (target != null) kiss(player, target, cfg, style);
+        if (target != null) {
+            kiss(player, target, cfg, style);
+        } else if (cfg.blowKiss) {
+            // too far apart for a kiss: blow one instead
+            ServerPlayer far = findTarget(player, cfg.blowReach, 1.5);
+            if (far != null) blow(player, far, cfg);
+        }
+    }
+
+    /** /kiss: kiss a named player if they're close, blow them a kiss if they're further away. Returns a message key. */
+    public static String kissCommand(ServerPlayer player, ServerPlayer target, int style) {
+        SmoochConfig cfg = SmoochConfig.get();
+        if (target == player) return "commands.smooch_animated.self";
+        if (target.level() != player.level()) return "commands.smooch_animated.too_far";
+        double dist = player.distanceTo(target);
+        if (dist <= cfg.reach + 0.5) {
+            kiss(player, target, cfg, style);
+            return null;
+        }
+        if (cfg.blowKiss && dist <= cfg.blowReach) {
+            blow(player, target, cfg);
+            return null;
+        }
+        return "commands.smooch_animated.too_far";
     }
 
     /** The client tells us its favorite kiss and whether crouch-kissing should use it. */
@@ -83,11 +106,15 @@ public final class KissHandler {
     public static void onBlow(ServerPlayer player) {
         SmoochConfig cfg = SmoochConfig.get();
         if (!cfg.blowKiss || player.isSpectator()) return;
+        blow(player, findTarget(player, cfg.blowReach, 1.5), cfg);
+    }
+
+    static void blow(ServerPlayer player, ServerPlayer target, SmoochConfig cfg) {
+        if (!cfg.blowKiss || player.isSpectator()) return;
         ServerLevel level = (ServerLevel) player.level();
         long now = level.getGameTime();
         if (blowCooldownUntil.getOrDefault(player.getUUID(), 0L) > now) return;
         blowCooldownUntil.put(player.getUUID(), now + Kisses.BLOW_TICKS);
-        ServerPlayer target = findTarget(player, cfg.blowReach, 1.5);
         Smooch.ANIMATE.send(player, player.getId(), target == null ? -1 : target.getId(), Kisses.BLOW, Kisses.BLOW_TICKS);
         if (cfg.sounds) {
             level.playSound(null, player.getX(), player.getEyeY(), player.getZ(), Smooch.KISS.get(), SoundSource.PLAYERS, 0.8F, 1.2F);

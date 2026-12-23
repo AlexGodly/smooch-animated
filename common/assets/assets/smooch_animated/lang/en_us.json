@@ -52,5 +52,7 @@
   "config.smooch_animated.crouchUsesFavorite.tooltip": "Crouch-kissing plays your favorite kiss instead of a random one",
   "config.smooch_animated.smoothCamera": "Smooth camera",
   "config.smooch_animated.smoothCamera.tooltip": "Your view turns smoothly toward your partner while kissing",
-  "config.smooch_animated.showAnimations": "Show animations"
+  "config.smooch_animated.showAnimations": "Show animations",
+  "commands.smooch_animated.self": "You can't kiss yourself!",
+  "commands.smooch_animated.too_far": "%s is too far away to kiss"
 }
