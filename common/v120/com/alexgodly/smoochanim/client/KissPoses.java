@@ -26,13 +26,14 @@ public final class KissPoses {
         }
         switch (p.style) {
             case Kisses.HUG:
-                arm(rightArm, w, -1.35f, -0.55f, 0.1f);
-                arm(leftArm, w, -1.35f, 0.55f, -0.1f);
+                // straight forward past the partner's sides, slightly inward at the hands
+                arm(rightArm, w, -1.45f, -0.12f, 0.08f);
+                arm(leftArm, w, -1.45f, 0.12f, -0.08f);
                 break;
             case Kisses.FACE_HOLD:
                 if (p.initiator) {
-                    arm(rightArm, w, -1.95f, -0.4f, 0f);
-                    arm(leftArm, w, -1.95f, 0.4f, 0f);
+                    arm(rightArm, w, -1.8f, -0.28f, 0f);
+                    arm(leftArm, w, -1.8f, 0.28f, 0f);
                 } else {
                     arm(rightArm, w, -0.6f, -0.35f, 0.1f);
                     arm(leftArm, w, -0.6f, 0.35f, -0.1f);

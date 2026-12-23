@@ -80,6 +80,7 @@ public final class KissAnim {
                 }
             }
             if (e.style == Kisses.BLOW) blowParticles(mc, self, e);
+            else if (e.initiator && e.end > ticks && (ticks - e.start) % 9 == 4) floatingHeart(mc, self, e);
         }
         camera(mc);
     }
@@ -94,7 +95,13 @@ public final class KissAnim {
         float travel = Kisses.BLOW_TICKS - Kisses.BLOW_RELEASE - 4;
         float p = Math.min(1f, (t - Kisses.BLOW_RELEASE) / travel);
         Vec3 at = from.lerp(to, p).add(0, Math.sin(p * Math.PI) * 0.5, 0);
-        if (p < 1f || !e.thrown) mc.level.addParticle(ParticleTypes.HEART, at.x, at.y, at.z, 0, 0.02, 0);
+        if (p < 1f) {
+            mc.level.addParticle(ParticleTypes.HEART, at.x, at.y, at.z, 0, 0.0, 0);
+            if ((t & 1) == 0) {
+                mc.level.addParticle(ParticleTypes.HEART, at.x + (Math.random() - 0.5) * 0.4, at.y + (Math.random() - 0.5) * 0.3,
+                        at.z + (Math.random() - 0.5) * 0.4, 0, 0.0, 0);
+            }
+        }
         if (p >= 1f && !e.thrown) {
             e.thrown = true;
             for (int i = 0; i < 4; i++) {
@@ -102,6 +109,14 @@ public final class KissAnim {
                         to.z + (Math.random() - 0.5) * 0.6, 0, 0.05, 0);
             }
         }
+    }
+
+    private static void floatingHeart(Minecraft mc, Entity self, Entry e) {
+        Entity other = mc.level.getEntity(e.partner);
+        if (other == null) return;
+        Vec3 mid = self.getEyePosition().add(other.getEyePosition()).scale(0.5);
+        mc.level.addParticle(ParticleTypes.HEART, mid.x + (Math.random() - 0.5) * 0.5, mid.y + 0.45 + Math.random() * 0.3,
+                mid.z + (Math.random() - 0.5) * 0.5, 0, 0.02, 0);
     }
 
     /** First person: turn your view smoothly toward your partner. */
@@ -183,11 +198,23 @@ public final class KissAnim {
             }
         }
 
-        /** Blocks to slide toward the partner so the two meet in the middle (visual only). */
+        /** Blocks to slide toward the partner so the faces just meet (visual only). */
         public float closer() {
             if (!hasPartner || style == Kisses.BLOW) return 0f;
-            float gap = style == Kisses.HUG || style == Kisses.DIP ? 0.5f : 0.6f;
-            return Mth.clamp((distance - gap) / 2f, 0f, 1.4f);
+            return Mth.clamp((distance - gap()) / 2f, 0f, 1.4f);
+        }
+
+        /** Distance between the two players' feet once they've stepped in. Heads are half a block deep and
+         *  sit about 1.6 blocks up, so every degree of lean brings the faces closer. */
+        private float gap() {
+            switch (style) {
+                case Kisses.SWEET: return 0.9f;
+                case Kisses.HUG: return 0.78f;
+                case Kisses.CHEEK: return 0.72f;
+                case Kisses.DIP: return 0.5f;
+                case Kisses.FACE_HOLD: return 0.86f;
+                default: return 0.9f;
+            }
         }
 
         /** Radians: head turn relative to the body, for cheek kisses. */
