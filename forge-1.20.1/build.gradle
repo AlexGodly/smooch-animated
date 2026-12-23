@@ -1,10 +1,5 @@
 buildscript {
-    mixin {
-    add sourceSets.main, 'smooch-animated-refmap.json'
-    config 'smooch_animated.mixins.json'
-}
-
-repositories {
+    repositories {
         maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
         mavenCentral()
     }
@@ -39,6 +34,11 @@ sourceSets {
         java.srcDir '../common/v120'
         resources.srcDirs '../common/assets', '../common/mix120'
     }
+}
+
+mixin {
+    add sourceSets.main, 'smooch-animated-refmap.json'
+    config 'smooch_animated.mixins.json'
 }
 
 repositories {
