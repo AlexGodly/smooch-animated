@@ -56,8 +56,8 @@ def pair(dist=1.6):
     cmd(f"player Bob spawn at {dist} -60 0 facing 90 0", 2)
 pair()
 mid = 0.8
-views = {"profile": f"{mid} -58.7 2.3 180 8", "behind_alice": "-2.2 -58.7 0.3 -90 8", "behind_bob": "3.8 -58.7 -0.3 90 8",
-         "close": f"{mid} -58.4 1.25 180 4", "top": f"{mid} -56.3 0.6 180 70", "far": f"{mid} -58.2 7 180 6"}
+views = {"profile": f"{mid} -59.8 2.7 180 3", "behind_alice": "-2.0 -59.8 0.35 -90 3", "behind_bob": "3.6 -59.8 -0.35 90 3",
+         "close": f"{mid} -59.75 1.7 180 0", "top": f"{mid} -57.4 1.3 180 55", "far": f"{mid} -59.4 6 180 4"}
 def shot(name):
     cmd("tellraw Watcher {\"text\":\"[SHOT] " + name + "\"}", 2.5)
 for style in ["sweet", "hug", "cheek", "dip", "face_hold"]:
@@ -70,7 +70,7 @@ for style in ["sweet", "hug", "cheek", "dip", "face_hold"]:
     time.sleep(8)
 # blown kiss from a distance
 cmd("tp Bob 8 -60 0 90 0", 1)
-cmd(f"tp Watcher 4 -58.6 4.2 180 6", 3)
+cmd(f"tp Watcher 4 -59.6 4.6 180 2", 3)
 cmd("execute as Alice run blowkiss Bob", 0.1)
 shot("blow_1_lips")
 cmd("execute as Alice run blowkiss Bob", 0.0)
