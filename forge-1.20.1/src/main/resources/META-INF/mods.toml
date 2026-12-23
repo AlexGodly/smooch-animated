@@ -1,0 +1,34 @@
+modLoader = "javafml"
+loaderVersion = "[47,)"
+license = "All Rights Reserved"
+
+[[mods]]
+modId = "smooch_animated"
+version = "${version}"
+displayName = "Smooch Animated: Kiss & Hug Other Players"
+authors = "Alex Godly"
+logoFile = "assets/smooch_animated/icon.png"
+description = '''Kiss other players with real animations: lean in, hug, cheek kisses, dips and blown kisses everyone can see. Hearts, kiss sounds and good effects for both of you.'''
+
+[[dependencies.smooch_animated]]
+modId = "forge"
+mandatory = true
+versionRange = "[47,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.smooch_animated]]
+modId = "minecraft"
+mandatory = true
+versionRange = "[1.20.1,1.20.2)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.smooch_animated]]
+modId = "smooch"
+mandatory = false
+versionRange = "[0,)"
+type = "incompatible"
+reason = "Smooch Animated already includes everything from Smooch. Remove Smooch."
+ordering = "NONE"
+side = "BOTH"

@@ -1,0 +1,25 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "All Rights Reserved"
+
+[[mods]]
+modId = "smooch_animated"
+version = "${version}"
+displayName = "Smooch Animated: Kiss & Hug Other Players"
+authors = "Alex Godly"
+logoFile = "assets/smooch_animated/icon.png"
+description = '''Kiss other players with real animations: lean in, hug, cheek kisses, dips and blown kisses everyone can see. Hearts, kiss sounds and good effects for both of you.'''
+
+[[dependencies.smooch_animated]]
+modId = "neoforge"
+type = "required"
+versionRange = "[1,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.smooch_animated]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.4,1.21.5)"
+ordering = "NONE"
+side = "BOTH"

@@ -1,0 +1,28 @@
+{
+  "kiss": {
+    "subtitle": "subtitles.smooch.kiss",
+    "sounds": [
+      "smooch_animated:kiss1",
+      "smooch_animated:kiss2",
+      "smooch_animated:kiss3",
+      "smooch_animated:kiss4"
+    ]
+  },
+  "sparkle": {
+    "subtitle": "subtitles.smooch.sparkle",
+    "sounds": [
+      "smooch_animated:sparkle1",
+      "smooch_animated:sparkle2",
+      "smooch_animated:sparkle3",
+      "smooch_animated:sparkle4"
+    ]
+  },
+  "effects": {
+    "subtitle": "subtitles.smooch.effects",
+    "sounds": [
+      "smooch_animated:effects1",
+      "smooch_animated:effects2",
+      "smooch_animated:effects3"
+    ]
+  }
+}

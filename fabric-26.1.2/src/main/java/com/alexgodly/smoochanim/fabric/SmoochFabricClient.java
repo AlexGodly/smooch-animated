@@ -1,0 +1,28 @@
+package com.alexgodly.smoochanim.fabric;
+
+import com.alexgodly.smoochanim.KissPayload;
+import com.alexgodly.smoochanim.Smooch;
+import com.mojang.blaze3d.platform.InputConstants;
+import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.minecraft.client.KeyMapping;
+
+public class SmoochFabricClient implements ClientModInitializer {
+    public static KeyMapping kissKey;
+
+    @Override
+    public void onInitializeClient() {
+        kissKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
+                "key.smooch_animated.kiss", InputConstants.Type.KEYSYM, 75 /* K */, KeyMapping.Category.register(Smooch.id("main"))));
+
+        ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            while (kissKey.consumeClick()) {
+                if (client.player != null && ClientPlayNetworking.canSend(KissPayload.TYPE)) {
+                    ClientPlayNetworking.send(KissPayload.INSTANCE);
+                }
+            }
+        });
+    }
+}

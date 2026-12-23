@@ -1,0 +1,199 @@
+package com.alexgodly.smoochanim.client;
+
+import com.alexgodly.smoochanim.Kisses;
+import com.alexgodly.smoochanim.SmoochConfig;
+import net.minecraft.client.Minecraft;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.Vec3;
+
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Map;
+
+/** Who is kissing whom right now on this client, and how each body should be posed for it. */
+public final class KissAnim {
+    /** Ticks to ease into and out of a pose. */
+    private static final float FADE = 6f;
+
+    static final class Entry {
+        int partner;
+        int style;
+        boolean initiator;
+        long start;
+        long end;
+        boolean thrown;
+    }
+
+    private static final Map<Integer, Entry> ACTIVE = new HashMap<>();
+    private static long ticks;
+
+    private KissAnim() {}
+
+    /** Called when the server says {@code player} kisses {@code partner} (partner -1: a blown kiss with nobody in front). */
+    public static void start(int player, int partner, int style, int duration) {
+        put(player, partner, style, true, duration);
+        if (partner >= 0 && style != Kisses.BLOW) put(partner, player, style, false, duration);
+    }
+
+    private static void put(int id, int partner, int style, boolean initiator, int duration) {
+        Entry e = ACTIVE.get(id);
+        if (e != null && e.partner == partner && e.style == style && style != Kisses.BLOW && e.end + FADE > ticks) {
+            e.end = Math.max(e.end, ticks + duration);   // still kissing: keep going
+            return;
+        }
+        e = new Entry();
+        e.partner = partner;
+        e.style = style;
+        e.initiator = initiator;
+        e.start = ticks;
+        e.end = ticks + duration;
+        ACTIVE.put(id, e);
+    }
+
+    public static void clear() {
+        ACTIVE.clear();
+    }
+
+    public static void tick(Minecraft mc) {
+        ticks++;
+        if (mc.level == null) {
+            ACTIVE.clear();
+            return;
+        }
+        for (Iterator<Map.Entry<Integer, Entry>> it = ACTIVE.entrySet().iterator(); it.hasNext(); ) {
+            Map.Entry<Integer, Entry> me = it.next();
+            Entry e = me.getValue();
+            if (ticks > e.end + FADE) {
+                it.remove();
+                continue;
+            }
+            Entity self = mc.level.getEntity(me.getKey());
+            if (self == null) continue;
+            if (e.style == Kisses.BLOW) blowParticles(mc, self, e);
+        }
+        camera(mc);
+    }
+
+    /** Hearts that fly from the lips to the target after the kiss is thrown. */
+    private static void blowParticles(Minecraft mc, Entity self, Entry e) {
+        long t = ticks - e.start;
+        if (t < Kisses.BLOW_RELEASE) return;
+        Vec3 from = self.getEyePosition().add(self.getViewVector(1f).scale(0.4)).add(0, -0.15, 0);
+        Entity target = e.partner >= 0 ? mc.level.getEntity(e.partner) : null;
+        Vec3 to = target != null ? target.getEyePosition() : from.add(self.getViewVector(1f).scale(6));
+        float travel = Kisses.BLOW_TICKS - Kisses.BLOW_RELEASE - 4;
+        float p = Math.min(1f, (t - Kisses.BLOW_RELEASE) / travel);
+        Vec3 at = from.lerp(to, p).add(0, Math.sin(p * Math.PI) * 0.5, 0);
+        if (p < 1f || !e.thrown) mc.level.addParticle(ParticleTypes.HEART, at.x, at.y, at.z, 0, 0.02, 0);
+        if (p >= 1f && !e.thrown) {
+            e.thrown = true;
+            for (int i = 0; i < 4; i++) {
+                mc.level.addParticle(ParticleTypes.HEART, to.x + (Math.random() - 0.5) * 0.6, to.y + Math.random() * 0.4,
+                        to.z + (Math.random() - 0.5) * 0.6, 0, 0.05, 0);
+            }
+        }
+    }
+
+    /** First person: turn your view smoothly toward your partner. */
+    private static void camera(Minecraft mc) {
+        Player me = mc.player;
+        if (me == null || !SmoochConfig.get().smoothCamera) return;
+        Entry e = ACTIVE.get(me.getId());
+        if (e == null || e.style == Kisses.BLOW || e.partner < 0 || ticks > e.end) return;
+        Entity other = mc.level.getEntity(e.partner);
+        if (other == null) return;
+        Vec3 d = other.getEyePosition().subtract(me.getEyePosition());
+        float yaw = (float) (Mth.atan2(d.z, d.x) * Mth.RAD_TO_DEG) - 90f;
+        float pitch = (float) (-Mth.atan2(d.y, Math.sqrt(d.x * d.x + d.z * d.z)) * Mth.RAD_TO_DEG);
+        float k = ticks - e.start < FADE ? 0.3f : 0.15f;
+        me.setYRot(me.getYRot() + Mth.wrapDegrees(yaw - me.getYRot()) * k);
+        me.setXRot(Mth.clamp(me.getXRot() + (pitch - me.getXRot()) * k, -90f, 90f));
+        me.setYHeadRot(me.getYRot());
+    }
+
+    /** How a player's body is posed this frame, or null if they aren't kissing. */
+    public static Pose pose(Entity self, float partialTick) {
+        if (!SmoochConfig.get().showAnimations || ACTIVE.isEmpty()) return null;
+        Entry e = ACTIVE.get(self.getId());
+        if (e == null) return null;
+        float now = ticks + partialTick;
+        float in = (now - e.start) / FADE;
+        float out = (e.end + FADE - now) / FADE;
+        float w = smooth(Math.min(1f, Math.min(in, out)));
+        if (w <= 0f) return null;
+
+        Pose p = new Pose();
+        p.weight = w;
+        p.style = e.style;
+        p.initiator = e.initiator;
+        p.time = now - e.start;
+        Entity other = e.partner >= 0 && self.level() != null ? self.level().getEntity(e.partner) : null;
+        if (other != null) {
+            Vec3 a = self.getPosition(partialTick);
+            Vec3 b = other.getPosition(partialTick);
+            Vec3 d = b.subtract(a);
+            p.hasPartner = true;
+            p.faceYaw = (float) (Mth.atan2(d.z, d.x) * Mth.RAD_TO_DEG) - 90f;
+            double horiz = Math.sqrt(d.x * d.x + d.z * d.z);
+            double dy = (b.y + other.getEyeHeight()) - (a.y + self.getEyeHeight());
+            p.lookPitch = (float) -Math.atan2(dy, Math.max(0.2, horiz));
+            p.distance = (float) horiz;
+        }
+        return p;
+    }
+
+    private static float smooth(float x) {
+        x = Mth.clamp(x, 0f, 1f);
+        return x * x * (3f - 2f * x);
+    }
+
+    /** Everything the renderer needs to pose one player. Angles in degrees unless noted. */
+    public static final class Pose {
+        public float weight;
+        public int style;
+        public boolean initiator;
+        public float time;
+        public boolean hasPartner;
+        /** World yaw that faces the partner. */
+        public float faceYaw;
+        /** Radians, head pitch that looks at the partner's eyes. */
+        public float lookPitch;
+        public float distance;
+
+        /** Forward lean of the whole body, degrees (negative leans back). */
+        public float lean() {
+            if (!hasPartner) return 0f;
+            // lean less when standing very close, more when a bit apart
+            float reach = Mth.clamp((distance - 0.5f) / 0.9f, 0.4f, 1f);
+            switch (style) {
+                case Kisses.SWEET: return 12f * reach;
+                case Kisses.HUG: return 8f * reach;
+                case Kisses.CHEEK: return initiator ? 15f * reach : 2f;
+                case Kisses.DIP: return initiator ? 20f * reach : -24f;
+                case Kisses.FACE_HOLD: return 10f * reach;
+                default: return 0f;
+            }
+        }
+
+        /** Radians: head turn relative to the body, for cheek kisses. */
+        public float headYaw() {
+            if (style == Kisses.CHEEK) return initiator ? 0.45f : -0.5f;
+            return 0f;
+        }
+
+        /** Radians: head tilt so the faces meet. */
+        public float headRoll() {
+            switch (style) {
+                case Kisses.SWEET:
+                case Kisses.DIP:
+                case Kisses.FACE_HOLD:
+                    return initiator ? 0.3f : -0.3f;
+                case Kisses.HUG: return initiator ? 0.2f : -0.2f;
+                default: return 0f;
+            }
+        }
+    }
+}

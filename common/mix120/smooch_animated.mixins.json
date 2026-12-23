@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.alexgodly.smoochanim.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "smooch-animated-refmap.json",
+  "client": [
+    "LivingEntityRendererMixin",
+    "PlayerModelMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

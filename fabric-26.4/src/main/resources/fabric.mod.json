@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "smooch_animated",
+  "version": "${version}",
+  "name": "Smooch Animated: Kiss & Hug Other Players",
+  "description": "Kiss other players with real animations: lean in, hug, cheek kisses, dips and blown kisses everyone can see. Hearts, kiss sounds and good effects for both of you.",
+  "authors": [
+    "Alex Godly"
+  ],
+  "contact": {
+    "homepage": "https://modrinth.com/user/AlexGodly"
+  },
+  "license": "All-Rights-Reserved",
+  "icon": "assets/smooch_animated/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.alexgodly.smoochanim.fabric.SmoochFabric"
+    ],
+    "client": [
+      "com.alexgodly.smoochanim.fabric.SmoochFabricClient"
+    ],
+    "modmenu": [
+      "com.alexgodly.smoochanim.fabric.ModMenuIntegration"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.0",
+    "minecraft": "~26.4",
+    "fabric-api": "*",
+    "java": ">=25"
+  },
+  "suggests": {
+    "cloth-config": "*",
+    "modmenu": "*"
+  }
+}
