@@ -56,3 +56,13 @@ java {
     sourceCompatibility = JavaVersion.VERSION_17
     targetCompatibility = JavaVersion.VERSION_17
 }
+
+// Test runs only (-PwithShots): a helper that takes screenshots on cue. Never part of a release.
+if (project.hasProperty('withShots')) {
+    sourceSets.main.java.srcDir '../tools/shots/java'
+    processResources {
+        filesMatching('fabric.mod.json') {
+            filter { it.replace('"com.alexgodly.smoochanim.fabric.SmoochFabricClient"', '"com.alexgodly.smoochanim.fabric.SmoochFabricClient", "com.alexgodly.smoochanim.fabric.ShotHelper"') }
+        }
+    }
+}

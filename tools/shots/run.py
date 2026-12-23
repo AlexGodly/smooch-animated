@@ -1,0 +1,87 @@
+"""Visual test: a dedicated server with two Carpet fake players kissing, and a real client watching and taking screenshots."""
+import json, os, shutil, subprocess, sys, threading, time, urllib.request
+
+MC = sys.argv[1]
+ROOT = os.path.abspath(os.path.dirname(__file__) + "/../..")
+UA = {"User-Agent": "AlexGodly/smooch-animated-test"}
+def get(u, d=None):
+    data = urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=120).read()
+    if d: open(d, "wb").write(data)
+    return data
+j = lambda u: json.loads(get(u))
+def mr(slug):
+    return j(f'https://api.modrinth.com/v2/project/{slug}/version?game_versions=%5B%22{MC}%22%5D&loaders=%5B%22fabric%22%5D')[0]
+
+s = os.path.join(ROOT, "srv"); shutil.rmtree(s, ignore_errors=True); os.makedirs(s + "/mods"); os.makedirs(s + "/config")
+open(s + "/eula.txt", "w").write("eula=true\n")
+open(s + "/server.properties", "w").write("online-mode=false\nlevel-type=minecraft\\:flat\ngenerate-structures=false\nview-distance=4\nsimulation-distance=4\nspawn-protection=0\nspawn-monsters=false\nspawn-animals=false\n")
+open(s + "/config/smooch_animated.json", "w").write(json.dumps({"animationSeconds": 9.0, "cooldownEnabled": False}))
+l = j("https://meta.fabricmc.net/v2/versions/loader")[0]["version"]; i = j("https://meta.fabricmc.net/v2/versions/installer")[0]["version"]
+get(f"https://meta.fabricmc.net/v2/versions/loader/{MC}/{l}/{i}/server/jar", s + "/server.jar")
+get(mr("fabric-api")["files"][0]["url"], s + "/mods/fabric-api.jar")
+get(mr("carpet")["files"][0]["url"], s + "/mods/carpet.jar")
+jar = [f for f in os.listdir(f"{ROOT}/fabric-{MC}/build/libs") if f.endswith(".jar") and "sources" not in f][0]
+shutil.copy(f"{ROOT}/fabric-{MC}/build/libs/{jar}", s + "/mods/smooch.jar")
+
+srv = subprocess.Popen(["java", "-Xmx2G", "-jar", "server.jar", "nogui"], cwd=s, stdin=subprocess.PIPE,
+                       stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
+out = []
+threading.Thread(target=lambda: [out.append(x) or sys.stdout.write("[srv] " + x) for x in srv.stdout], daemon=True).start()
+def wait_for(text, secs):
+    t = time.time()
+    while time.time() - t < secs:
+        if any(text in x for x in out): return True
+        time.sleep(1)
+    return False
+def cmd(c, pause=0.5):
+    srv.stdin.write(c + "\n"); srv.stdin.flush(); time.sleep(pause)
+if not wait_for("Done (", 400): sys.exit("server did not start")
+for c in ["gamerule doDaylightCycle false", "time set 6000", "weather clear 100000", "gamerule doMobSpawning false",
+          "gamerule sendCommandFeedback false"]:
+    cmd(c)
+
+run = f"{ROOT}/fabric-{MC}/run"; os.makedirs(run, exist_ok=True)
+open(run + "/options.txt", "w").write("pauseOnLostFocus:false\nonboardAccessibility:false\nrenderDistance:4\nguiScale:2\nfov:0.0\nskipMultiplayerWarning:true\njoinedFirstServer:true\ntutorialStep:none\n")
+env = dict(os.environ, LIBGL_ALWAYS_SOFTWARE="1")
+cli = subprocess.Popen(["xvfb-run", "-a", "-s", "-screen 0 1280x720x24", "./gradlew", "runClient", "-PwithShots", "--no-daemon",
+                        "--args=--quickPlayMultiplayer 127.0.0.1:25565 --username Watcher"],
+                       cwd=f"{ROOT}/fabric-{MC}", env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
+threading.Thread(target=lambda: [sys.stdout.write("[cli] " + x) for x in cli.stdout], daemon=True).start()
+if not wait_for("Watcher joined the game", 900): sys.exit("client did not join")
+time.sleep(10)
+cmd("gamemode spectator Watcher")
+A, B = (0.0, -60.0, 0.0), (1.6, -60.0, 0.0)
+def pair(dist=1.6):
+    cmd(f"player Alice spawn at 0 -60 0 facing -90 0", 2)
+    cmd(f"player Bob spawn at {dist} -60 0 facing 90 0", 2)
+pair()
+mid = 0.8
+views = {"front": f"{mid} -58.5 3.4 180 12", "side": f"4.4 -58.5 0 90 12", "back": f"{mid} -58.5 -3.4 0 12",
+         "close": f"{mid} -58.3 1.5 180 6", "top": f"{mid} -55.2 0.3 180 75"}
+def shot(name):
+    cmd("tellraw Watcher {\"text\":\"[SHOT] " + name + "\"}", 2.5)
+for style in ["sweet", "hug", "cheek", "dip", "face_hold"]:
+    cmd(f"tp Watcher {views['front']}", 3)
+    cmd(f"execute as Alice run kiss Bob {style}", 2.2)
+    shot(f"{style}_front")
+    for v in (["side", "back", "close", "top"] if style in ("hug", "sweet") else ["side"]):
+        cmd(f"tp Watcher {views[v]}", 2.5)
+        shot(f"{style}_{v}")
+    time.sleep(8)
+# blown kiss from a distance
+cmd("tp Bob 8 -60 0 90 0", 1)
+cmd(f"tp Watcher 4 -58 6 180 10", 3)
+cmd("execute as Alice run blowkiss Bob", 0.25)
+shot("blow_1_lips")
+time.sleep(0.2); shot("blow_2_throw")
+time.sleep(0.2); shot("blow_3_hearts")
+time.sleep(3)
+# first person: the watcher kisses Bob
+cmd("gamemode creative Watcher"); cmd("tp Bob 1.6 -60 0 90 0", 1)
+cmd("tp Watcher 0 -60 0 -60 15", 3)
+cmd("execute as Watcher run kiss Bob hug", 2.5)
+shot("pov_watcher")
+time.sleep(3)
+cli.terminate(); cmd("stop", 5); srv.wait(60)
+shots = f"{run}/screenshots"
+print("SHOTS", sorted(os.listdir(shots)) if os.path.isdir(shots) else "none")
