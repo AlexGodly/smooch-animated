@@ -61,6 +61,7 @@ java {
 if (project.hasProperty('withShots')) {
     sourceSets.main.java.srcDir '../tools/shots/java'
     processResources {
+        inputs.property 'withShots', true
         filesMatching('fabric.mod.json') {
             filter { it.replace('"com.alexgodly.smoochanim.fabric.SmoochFabricClient"', '"com.alexgodly.smoochanim.fabric.SmoochFabricClient", "com.alexgodly.smoochanim.fabric.ShotHelper"') }
         }
