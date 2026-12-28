@@ -48,6 +48,9 @@ public class SmoochConfig {
     public boolean cheekKiss = true;
     public boolean dipKiss = true;
     public boolean faceHoldKiss = true;
+    public boolean foreheadKiss = true;
+    /** Kissing each other at the same moment plays a special kiss. */
+    public boolean togetherKiss = true;
     public double animationSeconds = 2.5;
     public boolean blowKiss = true;
     public double blowReach = 24.0;
@@ -65,6 +68,7 @@ public class SmoochConfig {
             case Kisses.CHEEK: return cheekKiss;
             case Kisses.DIP: return dipKiss;
             case Kisses.FACE_HOLD: return faceHoldKiss;
+            case Kisses.FOREHEAD: return foreheadKiss;
             default: return false;
         }
     }

@@ -16,10 +16,12 @@ public abstract class PlayerModelMixin {
     private void smoochanim$pose(LivingEntity entity, float limbSwing, float limbAmount, float age, float headYaw, float headPitch, CallbackInfo ci) {
         if (!(entity instanceof Player)) return;
         PlayerModel<?> m = (PlayerModel<?>) (Object) this;
-        if (KissPoses.apply(entity, age - entity.tickCount, m.head, m.rightArm, m.leftArm)) {
+        if (KissPoses.apply(entity, age - entity.tickCount, m.head, m.rightArm, m.leftArm, m.rightLeg, m.leftLeg)) {
             m.hat.copyFrom(m.head);
             m.rightSleeve.copyFrom(m.rightArm);
             m.leftSleeve.copyFrom(m.leftArm);
+            m.rightPants.copyFrom(m.rightLeg);
+            m.leftPants.copyFrom(m.leftLeg);
         }
     }
 }

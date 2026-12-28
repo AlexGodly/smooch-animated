@@ -34,12 +34,16 @@
   "key.smooch_animated.kiss.cheek": "Cheek kiss",
   "key.smooch_animated.kiss.dip": "Dip kiss",
   "key.smooch_animated.kiss.face_hold": "Face hold kiss",
+  "key.smooch_animated.kiss.forehead": "Forehead kiss",
   "config.smooch_animated.animations": "Animations",
   "config.smooch_animated.kiss.sweet": "Sweet kiss",
   "config.smooch_animated.kiss.hug": "Hug kiss",
   "config.smooch_animated.kiss.cheek": "Cheek kiss",
   "config.smooch_animated.kiss.dip": "Dip kiss",
   "config.smooch_animated.kiss.face_hold": "Face hold kiss",
+  "config.smooch_animated.kiss.forehead": "Forehead kiss",
+  "config.smooch_animated.together": "Kissing at the same time",
+  "config.smooch_animated.together.tooltip": "When you both kiss each other at the same moment, play a special longer kiss with a burst of hearts",
   "config.smooch_animated.animationSeconds": "Kiss length (seconds)",
   "config.smooch_animated.blowKiss": "Blow kisses",
   "config.smooch_animated.blowReach": "Blow kiss reach (blocks)",
@@ -54,5 +58,6 @@
   "config.smooch_animated.smoothCamera.tooltip": "Your view turns smoothly toward your partner while kissing",
   "config.smooch_animated.showAnimations": "Show animations",
   "commands.smooch_animated.self": "You can't kiss yourself!",
-  "commands.smooch_animated.too_far": "%s is too far away to kiss"
+  "commands.smooch_animated.too_far": "%s is too far away to kiss",
+  "message.smooch_animated.together": "💞 You kissed at the same time!"
 }

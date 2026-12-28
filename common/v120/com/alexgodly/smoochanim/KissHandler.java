@@ -27,6 +27,9 @@ public final class KissHandler {
     private static final Map<UUID, Long> pairCooldownUntil = new HashMap<>();
     private static final Map<UUID, Integer> lastStyle = new HashMap<>();
     private static final Map<UUID, Long> blowCooldownUntil = new HashMap<>();
+    /** Who each player last kissed, and when (game time). */
+    private static final Map<UUID, UUID> lastKissed = new HashMap<>();
+    private static final Map<UUID, Long> lastKissAt = new HashMap<>();
     /** Kiss each player picked as favorite, and whether crouch-kissing should use it (sent by their client). */
     private static final Map<UUID, Integer> favorite = new HashMap<>();
     private static final Map<UUID, Boolean> crouchUsesFavorite = new HashMap<>();
@@ -164,6 +167,16 @@ public final class KissHandler {
 
     private static void kiss(ServerPlayer player, ServerPlayer target, SmoochConfig cfg, int wanted) {
         ServerLevel level = player.serverLevel();
+        long time = level.getGameTime();
+        // did they just kiss us too? then it's a kiss together
+        boolean together = cfg.togetherKiss && player.getUUID().equals(lastKissed.get(target.getUUID()))
+                && time - lastKissAt.getOrDefault(target.getUUID(), Long.MIN_VALUE / 2) <= Kisses.TOGETHER_WINDOW;
+        lastKissed.put(player.getUUID(), target.getUUID());
+        lastKissAt.put(player.getUUID(), time);
+        if (together) {
+            kissTogether(player, target, cfg);
+            return;
+        }
         int style = pick(wanted, cfg);
         lastStyle.put(player.getUUID(), style);
         Smooch.ANIMATE.send(player, player.getId(), target.getId(), style, cfg.animationTicks());
@@ -190,6 +203,28 @@ public final class KissHandler {
             playerReward(player, now, cooldown, cfg);
             playerReward(target, now, cooldown, cfg);
         }
+    }
+
+    /** Both kissed each other at the same moment: a longer kiss, a burst of hearts and a little chime. */
+    private static void kissTogether(ServerPlayer player, ServerPlayer target, SmoochConfig cfg) {
+        ServerLevel level = player.serverLevel();
+        lastStyle.put(player.getUUID(), Kisses.TOGETHER);
+        lastStyle.put(target.getUUID(), Kisses.TOGETHER);
+        lastKissed.remove(player.getUUID());
+        lastKissed.remove(target.getUUID());
+        Smooch.ANIMATE.send(player, player.getId(), target.getId(), Kisses.TOGETHER, cfg.animationTicks() * 3 / 2);
+        Vec3 mid = player.getEyePosition().add(target.getEyePosition()).scale(0.5);
+        level.sendParticles(ParticleTypes.HEART, mid.x, mid.y + 0.4, mid.z, 10, 0.5, 0.35, 0.5, 0.0);
+        if (cfg.sounds) {
+            level.playSound(null, mid.x, mid.y, mid.z, Smooch.KISS.get(), SoundSource.PLAYERS, 1.0F, 1.15F);
+            level.playSound(null, mid.x, mid.y, mid.z, Smooch.SPARKLE.get(), SoundSource.PLAYERS, 1.0F, 1.3F);
+            level.playSound(null, mid.x, mid.y, mid.z, Smooch.EFFECTS.get(), SoundSource.PLAYERS, 0.7F, 1.5F);
+        }
+        net.minecraft.network.chat.Component msg = net.minecraft.network.chat.Component.translatable("message.smooch_animated.together");
+        player.displayClientMessage(msg, true);
+        target.displayClientMessage(msg, true);
+        reward(player, cfg);
+        reward(target, cfg);
     }
 
     private static void playerReward(ServerPlayer p, long now, long cooldown, SmoochConfig cfg) {
@@ -240,6 +275,8 @@ public final class KissHandler {
         favorite.remove(id);
         crouchUsesFavorite.remove(id);
         blowCooldownUntil.remove(id);
+        lastKissed.remove(id);
+        lastKissAt.remove(id);
     }
 
     public static void clear() {
@@ -252,5 +289,7 @@ public final class KissHandler {
         favorite.clear();
         crouchUsesFavorite.clear();
         blowCooldownUntil.clear();
+        lastKissed.clear();
+        lastKissAt.clear();
     }
 }

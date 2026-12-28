@@ -16,7 +16,7 @@ import java.util.Map;
 /** Who is kissing whom right now on this client, and how each body should be posed for it. */
 public final class KissAnim {
     /** Ticks to ease into and out of a pose. */
-    private static final float FADE = 6f;
+    private static final float FADE = 8f;
 
     static final class Entry {
         int partner;
@@ -80,7 +80,8 @@ public final class KissAnim {
                 }
             }
             if (e.style == Kisses.BLOW) blowParticles(mc, self, e);
-            else if (e.initiator && e.end > ticks && (ticks - e.start) % 9 == 4) floatingHeart(mc, self, e);
+            else if (e.style == Kisses.TOGETHER && e.initiator && ticks - e.start == 9) heartRing(mc, self, e);
+            else if (e.initiator && e.end > ticks && (ticks - e.start) % (e.style == Kisses.TOGETHER ? 4 : 9) == 4) floatingHeart(mc, self, e);
         }
         camera(mc);
     }
@@ -108,6 +109,21 @@ public final class KissAnim {
                 mc.level.addParticle(ParticleTypes.HEART, to.x + (Math.random() - 0.5) * 0.6, to.y + Math.random() * 0.4,
                         to.z + (Math.random() - 0.5) * 0.6, 0, 0.05, 0);
             }
+        }
+    }
+
+    /** Kissed at the same moment: a ring of hearts bursts out around both of them. */
+    private static void heartRing(Minecraft mc, Entity self, Entry e) {
+        Entity other = mc.level.getEntity(e.partner);
+        if (other == null) return;
+        Vec3 mid = self.position().add(other.position()).scale(0.5);
+        for (int i = 0; i < 16; i++) {
+            double a = i / 16.0 * Math.PI * 2;
+            mc.level.addParticle(ParticleTypes.HEART, mid.x + Math.cos(a) * 1.1, mid.y + 1.0 + (i % 2) * 0.4, mid.z + Math.sin(a) * 1.1,
+                    Math.cos(a) * 0.05, 0.03, Math.sin(a) * 0.05);
+        }
+        for (int i = 0; i < 6; i++) {
+            mc.level.addParticle(ParticleTypes.HEART, mid.x + (Math.random() - 0.5) * 0.4, mid.y + 2.0 + i * 0.15, mid.z + (Math.random() - 0.5) * 0.4, 0, 0.06, 0);
         }
     }
 
@@ -185,23 +201,18 @@ public final class KissAnim {
         public float lookPitch;
         public float distance;
 
-        /** Forward lean of the whole body, degrees (negative leans back). */
-        public float lean() {
-            if (!hasPartner) return 0f;
-            switch (style) {
-                case Kisses.SWEET: return 7f;
-                case Kisses.HUG: return 4f;
-                case Kisses.CHEEK: return initiator ? 9f : 1f;
-                case Kisses.DIP: return initiator ? 15f : -20f;
-                case Kisses.FACE_HOLD: return 6f;
-                default: return 0f;
-            }
+        private KissPoses.Rig rig;
+
+        /** The body animation for this frame. */
+        public KissPoses.Rig rig() {
+            if (rig == null) rig = KissPoses.rig(style, initiator, time);
+            return rig;
         }
 
         /** Blocks to slide toward the partner so the faces just meet (visual only). */
         public float closer() {
             if (!hasPartner || style == Kisses.BLOW) return 0f;
-            return Mth.clamp((distance - gap()) / 2f, 0f, 1.4f);
+            return Mth.clamp((distance - gap()) / 2f, 0f, 1.4f) * rig().step;
         }
 
         /** Distance between the two players' feet once they've stepped in. Heads are half a block deep and
@@ -213,25 +224,9 @@ public final class KissAnim {
                 case Kisses.CHEEK: return 0.72f;
                 case Kisses.DIP: return 0.5f;
                 case Kisses.FACE_HOLD: return 0.86f;
+                case Kisses.FOREHEAD: return 0.8f;
+                case Kisses.TOGETHER: return 0.76f;
                 default: return 0.9f;
-            }
-        }
-
-        /** Radians: head turn relative to the body, for cheek kisses. */
-        public float headYaw() {
-            if (style == Kisses.CHEEK) return initiator ? 0.45f : -0.5f;
-            return 0f;
-        }
-
-        /** Radians: head tilt so the faces meet. */
-        public float headRoll() {
-            switch (style) {
-                case Kisses.SWEET:
-                case Kisses.DIP:
-                case Kisses.FACE_HOLD:
-                    return initiator ? 0.3f : -0.3f;
-                case Kisses.HUG: return initiator ? 0.2f : -0.2f;
-                default: return 0f;
             }
         }
     }

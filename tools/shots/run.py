@@ -60,23 +60,36 @@ views = {"profile": f"{mid} -59.8 2.7 180 3", "behind_alice": "-2.0 -59.8 0.35 -
          "close": f"{mid} -59.75 1.7 180 0", "top": f"{mid} -57.4 1.3 180 55", "far": f"{mid} -59.4 6 180 4"}
 def shot(name):
     cmd("tellraw Watcher {\"text\":\"[SHOT] " + name + "\"}", 2.5)
-for style in ["sweet", "hug", "cheek", "dip", "face_hold"]:
+# each kiss: the lead-in, then settled into it, from the side and from behind Bob
+for style in ["sweet", "hug", "cheek", "dip", "face_hold", "forehead"]:
     cmd(f"tp Watcher {views['profile']}", 3)
-    cmd(f"execute as Alice run kiss Bob {style}", 2.2)
-    shot(f"{style}_profile")
-    for v in (["behind_alice", "behind_bob", "close", "top", "far"] if style in ("hug", "sweet") else ["behind_bob"]):
-        cmd(f"tp Watcher {views[v]}", 2.5)
-        shot(f"{style}_{v}")
-    time.sleep(8)
-# blown kiss from a distance
+    cmd(f"execute as Alice run kiss Bob {style}", 0.15)
+    shot(f"{style}_1_leadin")
+    time.sleep(1.2)
+    shot(f"{style}_2_profile")
+    cmd(f"tp Watcher {views['behind_bob']}", 2.0)
+    shot(f"{style}_3_behind_bob")
+    if style == "hug":
+        cmd(f"tp Watcher {views['top']}", 2.0)
+        shot("hug_4_top")
+    time.sleep(6)
+# kissing at the same time
+cmd(f"tp Watcher {views['profile']}", 3)
+cmd("execute as Alice run kiss Bob", 0.1)
+cmd("execute as Bob run kiss Alice", 0.4)
+shot("together_1_burst")
+time.sleep(1.5)
+shot("together_2_profile")
+cmd(f"tp Watcher {views['far']}", 2)
+shot("together_3_far")
+time.sleep(10)
+# blown kiss from a distance, caught at each step: hand to lips, mwah, throw, open hand, hearts arriving
 cmd("tp Bob 8 -60 0 90 0", 1)
-cmd(f"tp Watcher 4 -59.6 4.6 180 2", 3)
-cmd("execute as Alice run blowkiss Bob", 0.1)
-shot("blow_1_lips")
-cmd("execute as Alice run blowkiss Bob", 0.0)
-time.sleep(31 / 20); cmd("execute as Alice run blowkiss Bob", 0.75)
-shot("blow_3_hearts")
-time.sleep(3)
+cmd(f"tp Watcher 1.6 -59.6 3.4 150 2", 3)
+for name, wait in [("blow_1_lips", 0.25), ("blow_2_mwah", 0.5), ("blow_3_throw", 0.7), ("blow_4_open", 0.95), ("blow_5_hearts", 1.4)]:
+    cmd("execute as Alice run blowkiss Bob", wait)
+    cmd("tellraw Watcher {\"text\":\"[SHOT] " + name + "\"}", 0.1)
+    time.sleep(3)
 # first person: the watcher kisses Bob
 cmd("gamemode creative Watcher"); cmd("tp Bob 1.6 -60 0 90 0", 1)
 cmd("tp Watcher 0 -60 0 -60 15", 3)

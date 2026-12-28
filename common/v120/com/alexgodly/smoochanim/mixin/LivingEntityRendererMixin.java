@@ -19,10 +19,15 @@ public abstract class LivingEntityRendererMixin {
     private void smoochanim$lean(LivingEntity entity, PoseStack ps, float bob, float bodyRot, float partialTick, CallbackInfo ci) {
         if (!(entity instanceof Player) || entity.isSleeping() || entity.isFallFlying() || entity.isVisuallySwimming()) return;
         KissAnim.Pose p = KissAnim.pose(entity, partialTick);
-        if (p == null || !p.hasPartner) return;
-        float turn = Mth.wrapDegrees(p.faceYaw - bodyRot) * p.weight;
-        ps.mulPose(Axis.YP.rotationDegrees(-turn));
-        ps.translate(0, 0, -p.closer() * p.weight);   // step in toward each other
-        ps.mulPose(Axis.XP.rotationDegrees(-p.lean() * p.weight));
+        if (p == null) return;
+        com.alexgodly.smoochanim.client.KissPoses.Rig r = p.rig();
+        if (p.hasPartner) {
+            float turn = Mth.wrapDegrees(p.faceYaw - bodyRot) * p.weight;
+            ps.mulPose(Axis.YP.rotationDegrees(-turn));
+            ps.translate(0, 0, -p.closer() * p.weight);   // step in toward each other
+        }
+        ps.translate(0, r.bob * p.weight, 0);
+        ps.mulPose(Axis.ZP.rotationDegrees(r.roll * p.weight));
+        ps.mulPose(Axis.XP.rotationDegrees(-r.lean * p.weight));
     }
 }

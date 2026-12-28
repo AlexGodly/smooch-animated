@@ -53,6 +53,11 @@ public final class ConfigScreens {
                 .setDefaultValue(def.dipKiss).setSaveConsumer(v -> cfg.dipKiss = v).build());
         anim.addEntry(eb.startBooleanToggle(Component.translatable("config.smooch_animated.kiss.face_hold"), cfg.faceHoldKiss)
                 .setDefaultValue(def.faceHoldKiss).setSaveConsumer(v -> cfg.faceHoldKiss = v).build());
+        anim.addEntry(eb.startBooleanToggle(Component.translatable("config.smooch_animated.kiss.forehead"), cfg.foreheadKiss)
+                .setDefaultValue(def.foreheadKiss).setSaveConsumer(v -> cfg.foreheadKiss = v).build());
+        anim.addEntry(eb.startBooleanToggle(Component.translatable("config.smooch_animated.together"), cfg.togetherKiss)
+                .setTooltip(Component.translatable("config.smooch_animated.together.tooltip"))
+                .setDefaultValue(def.togetherKiss).setSaveConsumer(v -> cfg.togetherKiss = v).build());
         anim.addEntry(eb.startDoubleField(Component.translatable("config.smooch_animated.animationSeconds"), cfg.animationSeconds)
                 .setDefaultValue(def.animationSeconds).setMin(0.5).setMax(10.0)
                 .setSaveConsumer(v -> cfg.animationSeconds = v).build());
