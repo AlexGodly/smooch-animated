@@ -222,10 +222,10 @@ public final class KissAnim {
                 case Kisses.SWEET: return 0.9f;
                 case Kisses.HUG: return 0.78f;
                 case Kisses.CHEEK: return 0.72f;
-                case Kisses.DIP: return 0.5f;
+                case Kisses.DIP: return 0.78f;
                 case Kisses.FACE_HOLD: return 0.86f;
-                case Kisses.FOREHEAD: return 0.8f;
-                case Kisses.TOGETHER: return 0.76f;
+                case Kisses.FOREHEAD: return 0.98f;
+                case Kisses.TOGETHER: return 0.88f;
                 default: return 0.9f;
             }
         }

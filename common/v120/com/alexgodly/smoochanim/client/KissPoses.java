@@ -191,7 +191,7 @@ public final class KissPoses {
     /** Hands on the shoulders, a kiss pressed on the forehead; the other bows their head into it. */
     private static void forehead(Rig r, boolean init, float t, float in, float reach, float hold, float breathe) {
         if (init) {
-            r.lean = mix(in, 0f, 3f) + breathe * 0.5f;
+            r.lean = mix(in, 0f, 1f) + breathe * 0.5f;
             r.bob = 0.06f * hold;   // stands up a little taller
             r.head(0.55f * hold, 0f, 0f);   // looks down at the forehead
             r.right(mix(reach, 0f, -1.5f), mix(reach, 0f, -0.35f), 0.05f);
@@ -242,9 +242,9 @@ public final class KissPoses {
         x = mix(thr, x, -1.65f);
         y = mix(thr, y, 0.15f);
         z = mix(thr, z, 0f);
-        x = mix(open, x, -1.45f);
-        y = mix(open, y, 0.65f);
-        z = mix(open, z, 0.35f);
+        x = mix(open, x, -1.35f);
+        y = mix(open, y, 0.95f);
+        z = mix(open, z, 0.6f);
         x = mix(down, x, 0f);
         y = mix(down, y, 0f);
         z = mix(down, z, 0f);
