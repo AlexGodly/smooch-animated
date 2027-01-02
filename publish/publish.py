@@ -35,7 +35,8 @@ def main(targets):
             continue
         m = meta[t]
         jar = f"smooch-animated-{VERSION}+{m.get('jar', t)}.jar"
-        deps = [{"project_id": CLOTH, "dependency_type": "optional"}]
+        deps = [{"project_id": CLOTH, "dependency_type": "optional"},
+                {"project_id": "z9tnZWZj", "dependency_type": "incompatible"}]   # the Smooch mod
         if "fabric" in m["loaders"]:
             deps += [{"project_id": FABRIC_API, "dependency_type": "required"},
                      {"project_id": MODMENU, "dependency_type": "optional"}]
