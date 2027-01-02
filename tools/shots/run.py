@@ -85,7 +85,7 @@ for name, wait in [("blow_1_lips", 0.25), ("blow_2_mwah", 0.5), ("blow_3_throw",
     cmd("tellraw Watcher {\"text\":\"[SHOT] " + name + "\"}", 0.1)
     time.sleep(3)
 # first person: the watcher kisses Bob, and Bob kisses the watcher
-cmd("gamemode creative Watcher"); cmd("tp Bob 1.6 -60 0 90 0", 1)
+cmd("gamemode creative Watcher"); cmd("tp Bob 1.6 -60 0 90 0", 1); cmd("tp Alice 0 -60 8 0 0", 1)
 for style in ["sweet", "hug", "dip", "face_hold"]:
     cmd("tp Watcher 0 -60 0 -90 0", 3)
     cmd(f"execute as Watcher run kiss Bob {style} 1", 2.0)
