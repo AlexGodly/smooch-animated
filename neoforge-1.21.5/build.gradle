@@ -23,8 +23,8 @@ neoForge {
 
 sourceSets {
     main {
-        java.srcDir '../common/v1212'
-        resources.srcDir '../common/assets'
+        java.srcDirs '../common/v1215', '../common/anim', '../common/e1215'
+        resources.srcDirs '../common/assets', '../common/mix1218n'
     }
 }
 

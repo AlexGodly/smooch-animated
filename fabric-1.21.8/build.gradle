@@ -9,10 +9,16 @@ base {
     archivesName = project.archives_base_name
 }
 
+loom {
+    mixin {
+        defaultRefmapName = 'smooch-animated-refmap.json'
+    }
+}
+
 sourceSets {
     main {
-        java.srcDir '../common/v1212'
-        resources.srcDir '../common/assets'
+        java.srcDirs '../common/v1218', '../common/anim', '../common/e1218'
+        resources.srcDirs '../common/assets', '../common/mix1218'
     }
 }
 

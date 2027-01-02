@@ -23,3 +23,6 @@ type = "required"
 versionRange = "[1.21.6,1.21.9)"
 ordering = "NONE"
 side = "BOTH"
+
+[[mixins]]
+config = "smooch_animated.mixins.json"

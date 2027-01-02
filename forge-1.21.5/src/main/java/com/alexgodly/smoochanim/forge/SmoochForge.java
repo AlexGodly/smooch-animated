@@ -2,15 +2,17 @@ package com.alexgodly.smoochanim.forge;
 
 import com.alexgodly.smoochanim.KissHandler;
 import com.alexgodly.smoochanim.Smooch;
+import com.alexgodly.smoochanim.SmoochCommands;
 import com.alexgodly.smoochanim.SmoochConfig;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.event.server.ServerStoppedEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.event.server.ServerStoppedEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.loading.FMLEnvironment;
@@ -21,7 +23,7 @@ import net.minecraftforge.registries.RegistryObject;
 import net.minecraftforge.server.ServerLifecycleHooks;
 
 @Mod(Smooch.MOD_ID)
-public class SmoochForge {
+public final class SmoochForge {
     private static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, Smooch.MOD_ID);
     private static final RegistryObject<SoundEvent> KISS = sound("kiss");
     private static final RegistryObject<SoundEvent> SPARKLE = sound("sparkle");
@@ -41,6 +43,7 @@ public class SmoochForge {
         SmoochConfig.init(FMLPaths.CONFIGDIR.get());
         Network.register();
 
+        MinecraftForge.EVENT_BUS.addListener((RegisterCommandsEvent event) -> SmoochCommands.register(event.getDispatcher()));
         MinecraftForge.EVENT_BUS.addListener((TickEvent.ServerTickEvent event) -> {
             if (event.phase == TickEvent.Phase.END) KissHandler.tick(ServerLifecycleHooks.getCurrentServer());
         });
