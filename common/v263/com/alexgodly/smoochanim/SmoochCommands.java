@@ -1,7 +1,6 @@
 package com.alexgodly.smoochanim;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.commands.CommandSourceStack;
@@ -20,17 +19,19 @@ public final class SmoochCommands {
         // each kiss is its own word, so this works whatever argument types the game supports
         for (int i = 0; i < Kisses.COUNT; i++) {
             final int style = i;
-            player.then(Commands.literal(Kisses.KEYS[i])
-                    .executes(c -> kiss(c, style))
-                    .then(Commands.argument("version", IntegerArgumentType.integer(1, Kisses.VARIANTS))
-                            .executes(c -> {
-                                KissHandler.forcedVariant = IntegerArgumentType.getInteger(c, "version") - 1;
-                                try {
-                                    return kiss(c, style);
-                                } finally {
-                                    KissHandler.forcedVariant = -1;
-                                }
-                            })));
+            var kiss = Commands.literal(Kisses.KEYS[i]).executes(c -> kiss(c, style));
+            for (int v = 1; v <= Kisses.VARIANTS; v++) {
+                final int version = v - 1;
+                kiss.then(Commands.literal(String.valueOf(v)).executes(c -> {
+                    KissHandler.forcedVariant = version;
+                    try {
+                        return kiss(c, style);
+                    } finally {
+                        KissHandler.forcedVariant = -1;
+                    }
+                }));
+            }
+            player.then(kiss);
         }
         d.register(Commands.literal("kiss").then(player));
         d.register(Commands.literal("blowkiss")
