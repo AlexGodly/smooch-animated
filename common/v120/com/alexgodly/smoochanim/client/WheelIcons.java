@@ -102,8 +102,8 @@ final class WheelIcons {
         arc(0.2f, 0f, 0.09f, -2.6f, -0.5f, 0.045f, EYE);
         lips(0f, 0.3f, 0.22f);
         // two hands cupping the cheeks
-        hand(-0.7f, 0.2f, 0.32f, 0.5f);
-        hand(0.7f, 0.2f, 0.32f, -0.5f);
+        hand(-0.72f, 0.25f, 0.55f, 0.45f);
+        hand(0.72f, 0.25f, 0.55f, -0.45f);
     }
 
     private static void forehead() {
@@ -119,8 +119,8 @@ final class WheelIcons {
     }
 
     private static void blow() {
-        hand(-0.45f, 0.35f, 0.5f, 0.9f);
-        heart(0.05f, -0.15f, 0.26f, HEART, HEART_LIGHT);
+        hand(-0.4f, 0.35f, 0.95f, 0.7f);
+        heart(0.1f, -0.15f, 0.26f, HEART, HEART_LIGHT);
         heart(0.42f, -0.48f, 0.34f, HEART, HEART_LIGHT);
         heart(0.78f, -0.82f, 0.2f, 0xFFFF9FC0, 0xFFFFD0E0);
     }
@@ -133,6 +133,7 @@ final class WheelIcons {
     }
 
     private static void hand(float x, float y, float s, float tilt) {
+        ellipse(x, y, 0.44f * s, 0.61f * s, tilt, SKIN_DARK);   // outline so it stands out from a face
         ellipse(x, y, 0.38f * s, 0.55f * s, tilt, SKIN);
         for (int f = 0; f < 4; f++) {
             float fx = x + (f - 1.5f) * 0.17f * s * (float) Math.cos(tilt) - 0.5f * s * (float) Math.sin(tilt);

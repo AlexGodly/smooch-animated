@@ -35,7 +35,7 @@ public class KissWheelScreen extends Screen {
     private static final int PETAL_HOT = 0xF0FF5C93;
     private static final int PETAL_HOT_IN = 0xF0FF8FB4;
     private static final int PETAL_OFF = 0x90302028;
-    private static final int CENTER = 0xE8FFF0F5;
+    private static final int CENTER = 0xFFFFF0F5;
     private static final int CENTER_RING = 0xFFFF7AA2;
 
     private final InputConstants.Key key;
@@ -171,7 +171,7 @@ public class KissWheelScreen extends Screen {
             WheelIcons.draw(g, i, px, py - size * 0.55f, size, on ? 1f : 0.35f);
             float room = (float) (r * Math.PI * 2 / n) * 0.7f;
             int color = !on ? 0xFF9A8090 : hot ? 0xFFFFFFFF : 0xFFFFDDE8;
-            text(g, pretty(NAMES[i]), Math.round(px), Math.round(py + size * 0.9f + 3), room, hot ? 1f : 0.85f, color, true);
+            text(g, pretty(NAMES[i]), Math.round(px), Math.round(py + size * 0.9f + 3), room, hot ? 1.15f : 1f, color, true);
         }
 
         // the middle says what you're pointing at
