@@ -52,7 +52,7 @@ public final class KissKeys {
         }
         if (mc.player == null || WHEEL == null) return;
         while (WHEEL.consumeClick()) {
-            if (mc.screen == null) mc.setScreen(new KissWheelScreen(InputConstants.getKey(WHEEL.saveString())));
+            if (ClientCompat.screen(mc) == null) ClientCompat.setScreen(mc, new KissWheelScreen(InputConstants.getKey(WHEEL.saveString())));
         }
         while (RANDOM.consumeClick()) SEND.send(Smooch.ACTION_KISS, -1, 0);
         while (FAVORITE.consumeClick()) SEND.send(Smooch.ACTION_KISS, SmoochConfig.get().favoriteKiss, 0);

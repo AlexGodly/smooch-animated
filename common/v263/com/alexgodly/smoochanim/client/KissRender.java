@@ -1,7 +1,6 @@
 package com.alexgodly.smoochanim.client;
 
 import net.minecraft.client.model.geom.ModelPart;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -38,8 +37,8 @@ public final class KissRender {
         set(head, w, add(baseX, r.headX), r.headY, r.headZ);
         set(rightArm, w, r.rArmX, r.rArmY, r.rArmZ);
         set(leftArm, w, r.lArmX, r.lArmY, r.lArmZ);
-        if (!Float.isNaN(r.rLegX)) rightLeg.xRot = Mth.lerp(w, rightLeg.xRot, r.rLegX);
-        if (!Float.isNaN(r.lLegX)) leftLeg.xRot = Mth.lerp(w, leftLeg.xRot, r.lLegX);
+        if (!Float.isNaN(r.rLegX)) rightLeg.xRot = M.lerp(w, rightLeg.xRot, r.rLegX);
+        if (!Float.isNaN(r.lLegX)) leftLeg.xRot = M.lerp(w, leftLeg.xRot, r.lLegX);
         return true;
     }
 
@@ -48,8 +47,8 @@ public final class KissRender {
     }
 
     private static void set(ModelPart part, float w, float x, float y, float z) {
-        if (!Float.isNaN(x)) part.xRot = Mth.lerp(w, part.xRot, x);
-        if (!Float.isNaN(y)) part.yRot = Mth.lerp(w, part.yRot, y);
-        if (!Float.isNaN(z)) part.zRot = Mth.lerp(w, part.zRot, z);
+        if (!Float.isNaN(x)) part.xRot = M.lerp(w, part.xRot, x);
+        if (!Float.isNaN(y)) part.yRot = M.lerp(w, part.yRot, y);
+        if (!Float.isNaN(z)) part.zRot = M.lerp(w, part.zRot, z);
     }
 }

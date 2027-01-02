@@ -18,7 +18,7 @@ minecraft {
 
 sourceSets {
     main {
-        java.srcDirs '../common/v263', '../common/anim', '../common/e261'
+        java.srcDirs '../common/v263', '../common/anim', '../common/e262'
         resources.srcDirs '../common/assets', '../common/mix263'
         if (cloth_config_version == 'none') {
             java.exclude '**/ConfigScreens.java', '**/ClothScreen.java'

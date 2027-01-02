@@ -9,10 +9,12 @@ ERAS = {
                   tex="dynamic", poll="window", rotate="mulPose", overlay="displayClientMessage"),
     "e261": dict(gfx="GuiGraphicsExtractor", render="extractRenderState", bg="extractBackground", mouse_args=True, text="text",
                  tex="dynamic", poll="window", rotate="mulPose", overlay="sendOverlayMessage"),
+    "e262": dict(gfx="GuiGraphicsExtractor", render="extractRenderState", bg="extractBackground", mouse_args=True, text="text",
+                 tex="dynamic", poll="window", rotate="mulPose", overlay="sendOverlayMessage", gui=True),
     "e263": dict(gfx="GuiGraphicsExtractor", render="extractRenderState", bg="extractBackground", mouse_args=True, text="text",
-                 tex="dynamic", poll="plain", rotate="rotate", overlay="sendOverlayMessage"),
+                 tex="dynamic", poll="plain", rotate="rotate", overlay="sendOverlayMessage", gui=True),
     "e264": dict(gfx="GuiGraphicsExtractor", render="extractRenderState", bg="extractBackground", mouse_args=False, text="text",
-                 tex="provider", poll="plain", rotate="rotate", overlay="sendOverlayMessage"),
+                 tex="provider", poll="plain", rotate="rotate", overlay="sendOverlayMessage", gui=True),
 }
 
 COMPAT = '''package com.alexgodly.smoochanim;
@@ -34,6 +36,8 @@ public final class Compat {
 CLIENT_COMPAT = '''package com.alexgodly.smoochanim.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.Screen;
 import org.joml.Quaternionf;
 
 /** Small client things that are named differently in this Minecraft version. */
@@ -42,6 +46,14 @@ public final class ClientCompat {
 
     public static void rotate(PoseStack ps, Quaternionf q) {
         ps.@ROTATE@(q);
+    }
+
+    public static Screen screen(Minecraft mc) {
+        return mc.@SCREEN@;
+    }
+
+    public static void setScreen(Minecraft mc, Screen screen) {
+        mc.@SETSCREEN@(screen);
     }
 }
 '''
@@ -275,7 +287,10 @@ def main():
         os.makedirs(base + "/client", exist_ok=True)
         overlay = "player.displayClientMessage(msg, true);" if o["overlay"] == "displayClientMessage" else "player.sendOverlayMessage(msg);"
         open(base + "/Compat.java", "w").write(COMPAT.replace("@OVERLAY@", overlay))
-        open(base + "/client/ClientCompat.java", "w").write(CLIENT_COMPAT.replace("@ROTATE@", o["rotate"]))
+        gui = o.get("gui", False)
+        open(base + "/client/ClientCompat.java", "w").write(CLIENT_COMPAT.replace("@ROTATE@", o["rotate"])
+                                                          .replace("@SCREEN@", "gui.screen()" if gui else "screen")
+                                                          .replace("@SETSCREEN@", "gui.setScreen" if gui else "setScreen"))
         if o["poll"] == "window":
             poll = ("        var window = Minecraft.getInstance().getWindow();\n"
                     "        if (key.getType() == InputConstants.Type.MOUSE) {\n"

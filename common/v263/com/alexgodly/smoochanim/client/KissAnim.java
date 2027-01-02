@@ -4,7 +4,6 @@ import com.alexgodly.smoochanim.Kisses;
 import com.alexgodly.smoochanim.SmoochConfig;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
@@ -154,12 +153,12 @@ public final class KissAnim {
         Vec3 d = other.getEyePosition().subtract(me.getEyePosition());
         double horiz = Math.sqrt(d.x * d.x + d.z * d.z);
         if (horiz < 0.45) return;
-        float yaw = (float) (Mth.atan2(d.z, d.x) * Mth.RAD_TO_DEG) - 90f;
-        float pitch = (float) (-Mth.atan2(d.y, horiz) * Mth.RAD_TO_DEG);
+        float yaw = (float) (M.atan2(d.z, d.x) * M.RAD_TO_DEG) - 90f;
+        float pitch = (float) (-M.atan2(d.y, horiz) * M.RAD_TO_DEG);
         float k = 0.22f;
-        float dy = Mth.wrapDegrees(yaw - me.getYRot());
-        me.setYRot(me.getYRot() + Mth.clamp(dy * k, -12f, 12f));
-        me.setXRot(Mth.clamp(me.getXRot() + Mth.clamp((pitch - me.getXRot()) * k, -8f, 8f), -60f, 60f));
+        float dy = M.wrapDegrees(yaw - me.getYRot());
+        me.setYRot(me.getYRot() + M.clamp(dy * k, -12f, 12f));
+        me.setXRot(M.clamp(me.getXRot() + M.clamp((pitch - me.getXRot()) * k, -8f, 8f), -60f, 60f));
         me.setYHeadRot(me.getYRot());
     }
 
@@ -189,7 +188,7 @@ public final class KissAnim {
             Vec3 b = other.getPosition(partialTick);
             Vec3 d = b.subtract(a);
             p.hasPartner = true;
-            p.faceYaw = (float) (Mth.atan2(d.z, d.x) * Mth.RAD_TO_DEG) - 90f;
+            p.faceYaw = (float) (M.atan2(d.z, d.x) * M.RAD_TO_DEG) - 90f;
             double horiz = Math.sqrt(d.x * d.x + d.z * d.z);
             double dy = (b.y + other.getEyeHeight()) - (a.y + self.getEyeHeight());
             p.lookPitch = (float) -Math.atan2(dy, Math.max(0.2, horiz));
@@ -199,7 +198,7 @@ public final class KissAnim {
     }
 
     private static float smooth(float x) {
-        x = Mth.clamp(x, 0f, 1f);
+        x = M.clamp(x, 0f, 1f);
         return x * x * (3f - 2f * x);
     }
 
@@ -232,7 +231,7 @@ public final class KissAnim {
             if (!hasPartner || style == Kisses.BLOW) return 0f;
             // seen from your own eyes, they step in less so their face doesn't fill the screen
             float g = firstPersonPartner ? 0.62f : gap();
-            return Mth.clamp((distance - g) / (firstPersonPartner ? 1f : 2f), 0f, 1.4f) * rig().step;
+            return M.clamp((distance - g) / (firstPersonPartner ? 1f : 2f), 0f, 1.4f) * rig().step;
         }
 
         /** Distance between the two players' feet once they've stepped in. Heads are half a block deep and
