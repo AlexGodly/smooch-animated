@@ -117,6 +117,7 @@ public class KissWheelScreen extends Screen {
 
     @Override
     public void render(GuiGraphics g, int mx, int my, float partial) {
+        renderBackground(g, mx, my, partial);
         float open = Math.min(1f, (System.currentTimeMillis() - opened) / 160f);
         float ease = 1f - (1f - open) * (1f - open) * (1f - open);
         int cx = width / 2, cy = height / 2;

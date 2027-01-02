@@ -64,6 +64,9 @@ def pose_stack_gui(t, name):
                   "g.blit(RenderType::guiTextured, baseTex, -h, -h, 0f, 0f, 2 * h, 2 * h, 2 * h, 2 * h);")
     t = t.replace("g.blit(hotTex[hovered], l.x - h, l.y - h, l.x - h + l.w, l.y - h + l.h, 0f, 1f, 0f, 1f);",
                   "g.blit(RenderType::guiTextured, hotTex[hovered], l.x - h, l.y - h, 0f, 0f, l.w, l.h, l.w, l.h);")
+    # the game doesn't draw the background for us yet
+    t = t.replace("public void render(GuiGraphics g, int mx, int my, float partial) {\n",
+                  "public void render(GuiGraphics g, int mx, int my, float partial) {\n        renderBackground(g, mx, my, partial);\n")
     t = t.replace("import net.minecraft.client.renderer.texture.DynamicTexture;",
                   "import net.minecraft.client.renderer.RenderType;\nimport net.minecraft.client.renderer.texture.DynamicTexture;")
     return t
