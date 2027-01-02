@@ -11,6 +11,10 @@ public class ShotHelper implements ClientModInitializer {
     private static String pending;
     private static int wait;
     private static int wheel = -1;
+    private static String renameAs;
+    private static final boolean MENU_TEST = System.getenv("SMOOCH_MENU_TEST") != null;
+    private static int ticks;
+    private static int renameWait;
 
     @Override
     public void onInitializeClient() {
@@ -30,24 +34,42 @@ public class ShotHelper implements ClientModInitializer {
         });
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
             mc.options.hideGui = true;
+            if (MENU_TEST) {
+                // no server: open the wheel over the title screen and take a picture of it
+                ticks++;
+                if (ticks == 400) wheel = 1;
+                if (ticks == 440) {
+                    pending = "menu_wheel";
+                    wait = 2;
+                }
+                if (ticks == 520) wheel = 6;
+                if (ticks == 560) {
+                    pending = "menu_wheel_2";
+                    wait = 2;
+                }
+            }
             if (wheel == -2) {
                 com.alexgodly.smoochanim.client.KissWheelScreen.pinned = false;
-                mc.setScreen(null);
+                com.alexgodly.smoochanim.client.ClientCompat.setScreen(mc, null);
                 wheel = -1;
             } else if (wheel >= 0) {
                 com.alexgodly.smoochanim.client.KissWheelScreen.pinned = true;
                 com.alexgodly.smoochanim.client.KissWheelScreen.testHover = wheel;
-                if (!(mc.screen instanceof com.alexgodly.smoochanim.client.KissWheelScreen)) {
-                    mc.setScreen(new com.alexgodly.smoochanim.client.KissWheelScreen(com.mojang.blaze3d.platform.InputConstants.getKey("key.keyboard.r")));
+                if (!(com.alexgodly.smoochanim.client.ClientCompat.screen(mc) instanceof com.alexgodly.smoochanim.client.KissWheelScreen)) {
+                    com.alexgodly.smoochanim.client.ClientCompat.setScreen(mc, new com.alexgodly.smoochanim.client.KissWheelScreen(com.mojang.blaze3d.platform.InputConstants.getKey("key.keyboard.r")));
                 }
-                // point the mouse at slice n
-                double a = Math.PI * 2 * wheel / 8;
-                int w = mc.getWindow().getScreenWidth(), h = mc.getWindow().getScreenHeight();
-                double r = Math.min(w, h) * 0.3;
-                org.lwjgl.glfw.GLFW.glfwSetCursorPos(mc.getWindow().handle(), w / 2.0 + Math.sin(a) * r, h / 2.0 - Math.cos(a) * r);
                 wheel = -1;
             }
-            if (pending != null && --wait <= 0) {
+            if (renameAs != null && --renameWait <= 0) {
+                // the game names screenshots by time: give the newest one our name
+                java.io.File[] files = new java.io.File(mc.gameDirectory, "screenshots").listFiles((d, n) -> n.endsWith(".png") && n.matches("\\d{4}-.*"));
+                if (files != null && files.length > 0) {
+                    java.util.Arrays.sort(files, java.util.Comparator.comparingLong(java.io.File::lastModified));
+                    files[files.length - 1].renameTo(new java.io.File(files[files.length - 1].getParentFile(), renameAs + ".png"));
+                }
+                renameAs = null;
+            }
+            if (pending != null && renameAs == null && --wait <= 0) {
                 String name = pending;
                 pending = null;
                 Screenshot.grab(mc.gameDirectory, name + ".png", mc.getMainRenderTarget(), 1, m -> System.out.println("SHOT saved " + name));
