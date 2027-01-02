@@ -46,10 +46,10 @@ jobs:
             for j in $(cat /tmp/jars.txt); do unzip -Z1 "$j" | grep '\.class$' | sed 's/\.class$//;s#/#.#g' | grep -E "$GREP" || true; done | sort -u >> /tmp/out/result.txt
           fi
           for c in $CLASSES; do echo "=== $c" >> /tmp/out/result.txt; javap -p -cp "$CP" "$c" >> /tmp/out/result.txt 2>&1 || true; done
-          git config user.name "Alex Godly"; git config user.email "AlexGodly@users.noreply.github.com"
-          cp /tmp/out/result.txt /tmp/r.txt
-          git fetch --depth 1 origin probe && git switch -c p FETCH_HEAD || git switch --orphan p
-          git rm -rfq --cached . >/dev/null 2>&1 || true; git clean -fdxq
-          mkdir -p out; cp /tmp/r.txt "out/$(echo $DIR | tr / _).txt"
-          git add out; git commit -qm probe
-          for i in 1 2 3 4 5; do git push origin HEAD:probe && break; git fetch -q origin probe; git rebase -q FETCH_HEAD || true; sleep 5; done
+          cd /tmp && rm -rf pb
+          URL="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          git clone -q --depth 1 --branch probe "$URL" pb || (mkdir pb && cd pb && git init -q && git checkout -q -b probe && git remote add origin "$URL")
+          cd pb && git config user.name "Alex Godly" && git config user.email "AlexGodly@users.noreply.github.com"
+          mkdir -p out && cp /tmp/out/result.txt "out/$(echo $DIR | tr / _).txt"
+          git add out && git commit -qm probe
+          for i in 1 2 3 4 5 6; do git push -q origin HEAD:probe && break; git pull -q --rebase origin probe || true; sleep 3; done
