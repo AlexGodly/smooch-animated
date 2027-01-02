@@ -2,10 +2,12 @@ package com.alexgodly.smoochanim.forge;
 
 import com.alexgodly.smoochanim.KissHandler;
 import com.alexgodly.smoochanim.Smooch;
+import com.alexgodly.smoochanim.SmoochCommands;
 import com.alexgodly.smoochanim.SmoochConfig;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.server.ServerStoppedEvent;
@@ -37,6 +39,7 @@ public final class SmoochForge {
         SmoochConfig.init(FMLPaths.CONFIGDIR.get());
         Network.register();
 
+        RegisterCommandsEvent.BUS.addListener(event -> SmoochCommands.register(event.getDispatcher()));
         TickEvent.ServerTickEvent.Post.BUS.addListener(event -> KissHandler.tick(event.server()));
         PlayerEvent.PlayerLoggedOutEvent.BUS.addListener(event -> {
             if (event.getEntity() instanceof ServerPlayer player) KissHandler.forget(player);

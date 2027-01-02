@@ -18,8 +18,8 @@ minecraft {
 
 sourceSets {
     main {
-        java.srcDir '../common/v263'
-        resources.srcDir '../common/assets'
+        java.srcDirs '../common/v263', '../common/anim'
+        resources.srcDirs '../common/assets', '../common/mix263'
         if (cloth_config_version == 'none') {
             java.exclude '**/ConfigScreens.java', '**/ClothScreen.java'
         }
@@ -50,4 +50,10 @@ processResources {
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
+}
+
+jar {
+    manifest {
+        attributes('MixinConfigs': 'smooch_animated.mixins.json')
+    }
 }

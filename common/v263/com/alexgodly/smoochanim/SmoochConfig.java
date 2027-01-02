@@ -42,6 +42,41 @@ public class SmoochConfig {
     public CooldownMode cooldownMode = CooldownMode.PER_PLAYER;
     public List<EffectEntry> effects = defaultEffects();
 
+    // Animations
+    public boolean sweetKiss = true;
+    public boolean hugKiss = true;
+    public boolean cheekKiss = true;
+    public boolean dipKiss = true;
+    public boolean faceHoldKiss = true;
+    public boolean foreheadKiss = true;
+    /** Kissing each other at the same moment plays a special kiss. */
+    public boolean togetherKiss = true;
+    public double animationSeconds = 2.5;
+    public boolean blowKiss = true;
+    public double blowReach = 24.0;
+    public boolean blowKissEffects = false;
+    // This player's own choices (client side)
+    public int favoriteKiss = Kisses.SWEET;
+    public boolean crouchUsesFavorite = false;
+    public boolean smoothCamera = true;
+    public boolean showAnimations = true;
+
+    public boolean enabled(int style) {
+        switch (style) {
+            case Kisses.SWEET: return sweetKiss;
+            case Kisses.HUG: return hugKiss;
+            case Kisses.CHEEK: return cheekKiss;
+            case Kisses.DIP: return dipKiss;
+            case Kisses.FACE_HOLD: return faceHoldKiss;
+            case Kisses.FOREHEAD: return foreheadKiss;
+            default: return false;
+        }
+    }
+
+    public int animationTicks() {
+        return (int) Math.round(animationSeconds * 20);
+    }
+
     private static SmoochConfig instance;
 
     public static void init(Path configDir) {
@@ -80,12 +115,16 @@ public class SmoochConfig {
         save();
     }
 
+    /** Called after the settings are saved (the client sends its kiss choices to the server). */
+    public static Runnable ON_SAVE;
+
     public static void save() {
         try {
             Files.createDirectories(file.getParent());
             try (Writer w = Files.newBufferedWriter(file)) {
                 GSON.toJson(instance, w);
             }
+            if (ON_SAVE != null) ON_SAVE.run();
         } catch (IOException e) {
             Smooch.LOGGER.warn("Couldn't save {}: {}", file, e.getMessage());
         }
@@ -100,6 +139,9 @@ public class SmoochConfig {
         if (effects == null) effects = defaultEffects();
         if (cooldownMode == null) cooldownMode = CooldownMode.PER_PLAYER;
         reach = Math.max(1.0, Math.min(16.0, reach));
+        animationSeconds = Math.max(0.5, Math.min(10.0, animationSeconds));
+        blowReach = Math.max(2.0, Math.min(64.0, blowReach));
+        if (!Kisses.valid(favoriteKiss)) favoriteKiss = Kisses.SWEET;
         cooldownSeconds = Math.max(0, cooldownSeconds);
         effects.removeIf(e -> e == null || e.id == null || e.id.isBlank());
         for (EffectEntry e : effects) {

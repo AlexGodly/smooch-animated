@@ -1,29 +1,37 @@
 package com.alexgodly.smoochanim.fabric;
 
-import com.alexgodly.smoochanim.KissPayload;
+import com.alexgodly.smoochanim.ActionPayload;
+import com.alexgodly.smoochanim.AnimPayload;
 import com.alexgodly.smoochanim.Smooch;
+import com.alexgodly.smoochanim.SmoochConfig;
+import com.alexgodly.smoochanim.client.KissAnim;
+import com.alexgodly.smoochanim.client.KissKeys;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.KeyMapping;
-import org.lwjgl.glfw.GLFW;
 
 public class SmoochFabricClient implements ClientModInitializer {
-    public static KeyMapping kissKey;
-
     @Override
     public void onInitializeClient() {
-        kissKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
-                "key.smooch_animated.kiss", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_K, KeyMapping.Category.register(Smooch.id("main"))));
+        KeyMapping.Category category = KeyMapping.Category.register(Smooch.id("main"));
+        for (KeyMapping key : KissKeys.create(category, InputConstants.Type.KEYSYM)) KeyBindingHelper.registerKeyBinding(key);
+
+        KissKeys.SEND = (action, a, b) -> {
+            if (!ClientPlayNetworking.canSend(ActionPayload.TYPE)) return false;
+            ClientPlayNetworking.send(new ActionPayload(action, a, b));
+            return true;
+        };
+        SmoochConfig.ON_SAVE = KissKeys::sendPrefs;
+
+        ClientPlayNetworking.registerGlobalReceiver(AnimPayload.TYPE, (payload, context) ->
+                context.client().execute(() -> KissAnim.start(payload.player(), payload.partner(), payload.style(), payload.ticks())));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            while (kissKey.consumeClick()) {
-                if (client.player != null && ClientPlayNetworking.canSend(KissPayload.TYPE)) {
-                    ClientPlayNetworking.send(KissPayload.INSTANCE);
-                }
-            }
+            KissKeys.tick(client);
+            KissAnim.tick(client);
         });
     }
 }

@@ -33,5 +33,11 @@
   "suggests": {
     "cloth-config": "*",
     "modmenu": "*"
+  },
+  "mixins": [
+    "smooch_animated.mixins.json"
+  ],
+  "breaks": {
+    "smooch": "*"
   }
 }
