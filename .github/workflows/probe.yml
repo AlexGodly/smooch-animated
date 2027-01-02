@@ -37,7 +37,9 @@ jobs:
           DIR: ${{ inputs.dir }}
         run: |
           mkdir -p /tmp/out
-          find ~/.gradle $DIR/.gradle $DIR/build -name '*.jar' 2>/dev/null | grep -iE 'minecraft|forge|neoforge' | grep -viE 'sources|installer|loom-native' | xargs -r ls -S 2>/dev/null | head -8 > /tmp/jars.txt
+          MCV=$(grep '^minecraft_version=' $DIR/gradle.properties | cut -d= -f2)
+          find ~/.gradle $DIR/.gradle $DIR/build -name '*.jar' 2>/dev/null | grep -iE 'minecraft|forge|neoforge' | grep -F "$MCV" | grep -viE 'sources|installer|loom-native|server' | xargs -r ls -S 2>/dev/null | head -6 > /tmp/jars.txt
+          find ~/.gradle -name '*.jar' -path '*fabric-api*' 2>/dev/null | head -40 >> /tmp/jars.txt || true
           cat /tmp/jars.txt
           : > /tmp/out/result.txt
           for j in $(cat /tmp/jars.txt); do echo "## $j" >> /tmp/out/result.txt; done
