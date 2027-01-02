@@ -21,6 +21,9 @@ public class ShotHelper implements ClientModInitializer {
                 wait = 2;
             } else if (s.startsWith("[WHEEL] ")) {
                 wheel = Integer.parseInt(s.substring(8).trim());
+            } else if (s.startsWith("[KEY] ")) {
+                int n = Integer.parseInt(s.substring(6).trim());
+                com.alexgodly.smoochanim.client.KissKeys.SEND.send(com.alexgodly.smoochanim.Smooch.ACTION_KISS, n, 0);
             } else if (s.startsWith("[CLOSE]")) {
                 wheel = -2;
             }

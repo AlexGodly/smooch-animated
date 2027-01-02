@@ -74,7 +74,7 @@ public final class KissHandler {
     public static void onKeybind(ServerPlayer player, int style) {
         SmoochConfig cfg = SmoochConfig.get();
         if (!cfg.kissByKeybind || player.isSpectator()) return;
-        ServerPlayer target = findTarget(player, cfg.reach);
+        ServerPlayer target = findTarget(player, Math.max(cfg.reach, 4.0));
         if (target != null) {
             kiss(player, target, cfg, style);
         } else if (cfg.blowKiss) {
@@ -145,8 +145,32 @@ public final class KissHandler {
         return n == 0 ? Kisses.SWEET : on[RANDOM.nextInt(n)];
     }
 
+    /**
+     * Who a kiss is for: the player you're looking at, or if your aim is a bit off, the closest player
+     * right in front of you within reach. Only when nobody is close does a kiss key blow a kiss instead.
+     */
     static ServerPlayer findTarget(ServerPlayer player, double reach) {
-        return findTarget(player, reach, 0.5);
+        ServerPlayer aimed = findTarget(player, reach + 0.5, 1.0);
+        if (aimed != null) return aimed;
+        Vec3 eye = player.getEyePosition();
+        Vec3 look = player.getViewVector(1.0F);
+        Vec3 flat = new Vec3(look.x, 0, look.z);
+        if (flat.lengthSqr() < 1.0E-4) return null;
+        flat = flat.normalize();
+        ServerPlayer best = null;
+        double bestDist = Double.MAX_VALUE;
+        for (ServerPlayer other : player.serverLevel().players()) {
+            if (other == player || other.isSpectator()) continue;
+            Vec3 to = other.getEyePosition().subtract(eye);
+            double dist = to.length();
+            if (dist > reach + 0.5 || dist >= bestDist) continue;
+            Vec3 toFlat = new Vec3(to.x, 0, to.z);
+            if (toFlat.lengthSqr() > 1.0E-4 && toFlat.normalize().dot(flat) < 0.55) continue;
+            if (!player.hasLineOfSight(other)) continue;
+            best = other;
+            bestDist = dist;
+        }
+        return best;
     }
 
     static ServerPlayer findTarget(ServerPlayer player, double reach, double width) {

@@ -84,6 +84,13 @@ for name, wait in [("blow_1_lips", 0.25), ("blow_2_mwah", 0.5), ("blow_3_throw",
     cmd("execute as Alice run blowkiss Bob", wait)
     cmd("tellraw Watcher {\"text\":\"[SHOT] " + name + "\"}", 0.1)
     time.sleep(3)
+# pressing the kiss keys like a player would, aim a little off, a bit apart
+cmd("gamemode survival Watcher"); cmd("tp Alice 0 -60 8 0 0", 1); cmd("tp Bob 2.6 -60 0.4 90 0", 1)
+for n, style in enumerate(["sweet", "hug", "cheek", "dip", "face_hold", "forehead"]):
+    cmd("tp Watcher 0 -60 0 -75 12", 2)
+    cmd("tellraw Watcher {\"text\":\"[KEY] " + str(n) + "\"}", 1.8)
+    shot(f"key_{style}")
+    time.sleep(8)
 # first person: the watcher kisses Bob, and Bob kisses the watcher
 cmd("gamemode creative Watcher"); cmd("tp Bob 1.6 -60 0 90 0", 1); cmd("tp Alice 0 -60 8 0 0", 1)
 for style in ["sweet", "hug", "dip", "face_hold"]:

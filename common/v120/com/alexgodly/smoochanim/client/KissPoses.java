@@ -155,7 +155,7 @@ public final class KissPoses {
     }
 
     private static float lowArm(float x) {
-        return Float.isNaN(x) ? x : Math.max(x, -1.3f);
+        return Float.isNaN(x) ? x : Math.max(x, -1.65f);
     }
 
     /** Lips meet, one hand comes up to the partner's cheek, the other one goes up on tiptoe with a foot pop. */
