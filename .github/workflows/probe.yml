@@ -1,0 +1,54 @@
+name: probe
+
+on:
+  workflow_dispatch:
+    inputs:
+      dir:
+        required: true
+      classes:
+        description: "Classes to print with javap, space separated"
+        required: false
+        default: ""
+      grep:
+        description: "Regex to list matching class names"
+        required: false
+        default: ""
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+      - uses: gradle/actions/setup-gradle@v4
+      - run: python3 tools/resolve.py ${{ inputs.dir }}/gradle.properties
+      - name: Set up the game
+        working-directory: ${{ inputs.dir }}
+        run: chmod +x gradlew && ./gradlew dependencies --configuration compileClasspath -q > /dev/null || true
+      - name: Dump
+        env:
+          CLASSES: ${{ inputs.classes }}
+          GREP: ${{ inputs.grep }}
+          DIR: ${{ inputs.dir }}
+        run: |
+          mkdir -p /tmp/out
+          find ~/.gradle $DIR/.gradle $DIR/build -name '*.jar' 2>/dev/null | grep -iE 'minecraft|forge|neoforge' | grep -viE 'sources|installer|loom-native' | xargs -r ls -S 2>/dev/null | head -8 > /tmp/jars.txt
+          cat /tmp/jars.txt
+          : > /tmp/out/result.txt
+          for j in $(cat /tmp/jars.txt); do echo "## $j" >> /tmp/out/result.txt; done
+          CP=$(paste -sd: /tmp/jars.txt)
+          if [ -n "$GREP" ]; then
+            for j in $(cat /tmp/jars.txt); do unzip -Z1 "$j" | grep '\.class$' | sed 's/\.class$//;s#/#.#g' | grep -E "$GREP" ; done | sort -u >> /tmp/out/result.txt
+          fi
+          for c in $CLASSES; do echo "=== $c" >> /tmp/out/result.txt; javap -p -cp "$CP" "$c" >> /tmp/out/result.txt 2>&1; done
+          git config user.name "Alex Godly"; git config user.email "AlexGodly@users.noreply.github.com"
+          cp /tmp/out/result.txt /tmp/r.txt
+          git fetch --depth 1 origin probe && git switch -c p FETCH_HEAD || git switch --orphan p
+          git rm -rfq --cached . >/dev/null 2>&1 || true; git clean -fdxq
+          mkdir -p out; cp /tmp/r.txt "out/$(echo $DIR | tr / _).txt"
+          git add out; git commit -qm probe; git push origin HEAD:probe
