@@ -12,6 +12,8 @@ public class ShotHelper implements ClientModInitializer {
     private static int wait;
     private static int wheel = -1;
     private static String renameAs;
+    private static final boolean MENU_TEST = System.getenv("SMOOCH_MENU_TEST") != null;
+    private static int ticks;
     private static int renameWait;
 
     @Override
@@ -31,6 +33,20 @@ public class ShotHelper implements ClientModInitializer {
             }
         });
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+            if (MENU_TEST) {
+                // no server: open the wheel over the title screen and take a picture of it
+                ticks++;
+                if (ticks == 400) wheel = 1;
+                if (ticks == 440) {
+                    pending = "menu_wheel";
+                    wait = 2;
+                }
+                if (ticks == 520) wheel = 6;
+                if (ticks == 560) {
+                    pending = "menu_wheel_2";
+                    wait = 2;
+                }
+            }
             if (wheel == -2) {
                 com.alexgodly.smoochanim.client.KissWheelScreen.pinned = false;
                 com.alexgodly.smoochanim.client.ClientCompat.setScreen(mc, null);

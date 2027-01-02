@@ -23,6 +23,25 @@ get(mr("carpet")["files"][0]["url"], s + "/mods/carpet.jar")
 jar = [f for f in os.listdir(f"{ROOT}/fabric-{MC}/build/libs") if f.endswith(".jar") and "sources" not in f][0]
 shutil.copy(f"{ROOT}/fabric-{MC}/build/libs/{jar}", s + "/mods/smooch.jar")
 
+if len(sys.argv) > 2 and sys.argv[2] == "menu":
+    # client only: the wheel over the title screen, and the log tells if the player animations hooked in
+    run = f"{ROOT}/fabric-{MC}/run"; os.makedirs(run, exist_ok=True)
+    open(run + "/options.txt", "w").write("pauseOnLostFocus:false\nonboardAccessibility:false\nguiScale:2\nskipMultiplayerWarning:true\ntutorialStep:none\n")
+    env = dict(os.environ, LIBGL_ALWAYS_SOFTWARE="1", SMOOCH_MENU_TEST="1")
+    cli = subprocess.Popen(["xvfb-run", "-a", "-s", "-screen 0 1280x720x24 +extension GLX +render -noreset", "./gradlew", "runClient", "-PwithShots", "--no-daemon",
+                            "--args=--username Watcher --width 1280 --height 720"],
+                           cwd=f"{ROOT}/fabric-{MC}", env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
+    lines = []
+    threading.Thread(target=lambda: [lines.append(x) or sys.stdout.write("[cli] " + x) for x in cli.stdout], daemon=True).start()
+    t = time.time()
+    while time.time() - t < 1200 and not any("SHOT saved menu_wheel_2" in x for x in lines):
+        time.sleep(2)
+    time.sleep(8)
+    cli.terminate()
+    bad = [x for x in lines if "Mixin" in x and ("rror" in x or "failed" in x.lower())]
+    print("MIXIN PROBLEMS", bad if bad else "none")
+    sys.exit(0 if not bad and any("SHOT saved menu_wheel_2" in x for x in lines) else 1)
+
 srv = subprocess.Popen(["java", "-Xmx2G", "-jar", "server.jar", "nogui"], cwd=s, stdin=subprocess.PIPE,
                        stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
 out = []

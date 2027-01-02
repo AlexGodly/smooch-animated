@@ -6,6 +6,8 @@ on:
         default: "1.20.1"
       java:
         default: "17"
+      mode:
+        default: ""
 permissions:
   contents: write
 jobs:
@@ -25,7 +27,7 @@ jobs:
         working-directory: fabric-${{ inputs.mc }}
         run: chmod +x gradlew && ./gradlew build --no-daemon -q
       - name: Run
-        run: timeout 1500 python3 tools/shots/run.py ${{ inputs.mc }}
+        run: timeout 1500 python3 tools/shots/run.py ${{ inputs.mc }} ${{ inputs.mode }}
       - name: Push screenshots
         if: always()
         run: |
