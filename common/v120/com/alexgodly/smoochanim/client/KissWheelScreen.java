@@ -158,46 +158,46 @@ public class KissWheelScreen extends Screen {
         RenderSystem.enableCull();
         RenderSystem.disableBlend();
 
-        // icons on the petals, names just outside the ring
-        int scale = outer > 150 ? 3 : 2;
+        // icon and name inside each petal
+        float band = outer - inner;
         for (int i = 0; i < n; i++) {
             double a = Math.PI * 2 * i / n;
             boolean hot = i == hovered;
-            float r = (inner + outer) / 2f * (hot ? 1.05f : 1f);
-            int ix = cx + Math.round((float) Math.sin(a) * r);
-            int iy = cy - Math.round((float) Math.cos(a) * r);
-            WheelIcons.draw(g, i, ix, iy, hot ? scale + 1 : scale, enabled(SLICES[i]) ? 1f : 0.35f);
-            String name = NAMES[i];
-            int color = !enabled(SLICES[i]) ? 0xFF8A7080 : hot ? 0xFFFFFFFF : 0xFFFFD6E4;
-            float rl = outer * (hot ? 1.07f : 1f) + 8;
+            boolean on = enabled(SLICES[i]);
+            float grow = hot ? 1.07f : 1f;
+            float r = (inner + band * 0.42f) * grow;
             float sx = (float) Math.sin(a), sy = (float) -Math.cos(a);
-            int lx = cx + Math.round(sx * rl), ly = cy + Math.round(sy * rl) - 4;
-            int w = font.width(name);
-            int tx = sx > 0.3f ? lx : sx < -0.3f ? lx - w : lx - w / 2;
-            if (sy < -0.7f) ly -= 6;
-            if (sy > 0.7f) ly += 2;
-            g.drawString(font, name, tx, ly, color, true);
+            float size = band * (hot ? 0.24f : 0.2f);
+            WheelIcons.draw(g, i, cx + sx * r, cy + sy * r - size * 0.15f, size, on ? 1f : 0.35f);
+            float rn = (inner + band * 0.8f) * grow;
+            float room = (float) (rn * Math.PI * 2 / n) * 0.82f;
+            int color = !on ? 0xFF9A8090 : hot ? 0xFFFFFFFF : 0xFFFFDDE8;
+            text(g, pretty(NAMES[i]), cx + Math.round(sx * rn), cy + Math.round(sy * rn) - 3, room, hot ? 0.95f : 0.8f, color, true);
         }
 
         // the middle says what you're pointing at
         String title = hovered >= 0 ? NAMES[hovered] : "Pick a kiss";
         String tip = hovered >= 0 ? (enabled(SLICES[hovered]) ? TIPS[hovered] : "Turned off in settings") : "Point at one";
         float room = (inner - 8) * 2;
-        WheelIcons.heart(g, cx, cy - 12, 2, 0xFFFF5C93);
-        text(g, title, cx, cy, room, 1f, 0xFFB0245A);
-        text(g, tip, cx, cy + 11, room, 0.7f, 0xFF9A5A72);
-        String hint = "Let go to kiss · Right-click to cancel";
-        g.drawString(font, hint, cx - font.width(hint) / 2, (int) (cy + outer * 1.07f + 22), 0xFFFFE3EC, true);
+        WheelIcons.heart(g, cx, cy - 13, inner * 0.16f, 0xFFFF5C93);
+        text(g, pretty(title), cx, cy + 1, room, 1.1f, 0xFFB0245A, false);
+        text(g, pretty(tip), cx, cy + 13, room, 0.8f, 0xFF9A5A72, false);
+        text(g, pretty("Let go to kiss   ·   Right-click to cancel"), cx, (int) (cy + outer * 1.07f + 10), width, 1f, 0xFFFFE3EC, true);
     }
 
     /** Centered text, shrunk to fit the width. */
-    private void text(GuiGraphics g, String s, int cx, int y, float room, float scale, int color) {
+    private void text(GuiGraphics g, Component s, int cx, int y, float room, float scale, int color, boolean shadow) {
         float k = Math.min(scale, room / Math.max(1, font.width(s)));
         g.pose().pushPose();
         g.pose().translate(cx, y, 0);
         g.pose().scale(k, k, 1f);
-        g.drawString(font, s, -font.width(s) / 2, 0, color, false);
+        g.drawString(font, s, -font.width(s) / 2, -4, color, shadow);
         g.pose().popPose();
+    }
+
+    /** The smoother rounded font instead of the blocky one. */
+    private static Component pretty(String s) {
+        return Component.literal(s).withStyle(st -> st.withFont(new net.minecraft.resources.ResourceLocation("minecraft", "uniform")));
     }
 
     /** A piece of a ring between two angles (0 at the top, clockwise), made of triangles. */
