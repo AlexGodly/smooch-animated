@@ -253,8 +253,19 @@ public final class KissHandler {
         net.minecraft.network.chat.Component msg = net.minecraft.network.chat.Component.translatable("message.smooch_animated.together");
         player.displayClientMessage(msg, true);
         target.displayClientMessage(msg, true);
-        reward(player, cfg);
-        reward(target, cfg);
+        // same cooldown as any other kiss
+        long now = level.getGameTime();
+        long cooldown = cfg.cooldownSeconds * 20L;
+        if (!cfg.cooldownEnabled) {
+            reward(player, cfg);
+            reward(target, cfg);
+        } else if (cfg.cooldownMode == SmoochConfig.CooldownMode.PER_PAIR) {
+            pairReward(player, target, now, cooldown, cfg);
+            pairReward(target, player, now, cooldown, cfg);
+        } else {
+            playerReward(player, now, cooldown, cfg);
+            playerReward(target, now, cooldown, cfg);
+        }
     }
 
     private static void playerReward(ServerPlayer p, long now, long cooldown, SmoochConfig cfg) {
