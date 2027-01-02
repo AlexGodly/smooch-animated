@@ -43,7 +43,7 @@ for c in ["gamerule doDaylightCycle false", "time set 6000", "weather clear 1000
 run = f"{ROOT}/fabric-{MC}/run"; os.makedirs(run, exist_ok=True)
 open(run + "/options.txt", "w").write("pauseOnLostFocus:false\nonboardAccessibility:false\nrenderDistance:4\nguiScale:2\nfov:0.0\nskipMultiplayerWarning:true\njoinedFirstServer:true\ntutorialStep:none\n")
 env = dict(os.environ, LIBGL_ALWAYS_SOFTWARE="1")
-cli = subprocess.Popen(["xvfb-run", "-a", "-s", "-screen 0 1280x720x24", "./gradlew", "runClient", "-PwithShots", "--no-daemon",
+cli = subprocess.Popen(["xvfb-run", "-a", "-s", "-screen 0 1280x720x24 +extension GLX +render -noreset", "./gradlew", "runClient", "-PwithShots", "--no-daemon",
                         "--args=--quickPlayMultiplayer 127.0.0.1:25565 --username Watcher --width 1280 --height 720"],
                        cwd=f"{ROOT}/fabric-{MC}", env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
 threading.Thread(target=lambda: [sys.stdout.write("[cli] " + x) for x in cli.stdout], daemon=True).start()
