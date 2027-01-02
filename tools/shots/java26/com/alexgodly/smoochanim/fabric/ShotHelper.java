@@ -11,6 +11,8 @@ public class ShotHelper implements ClientModInitializer {
     private static String pending;
     private static int wait;
     private static int wheel = -1;
+    private static String renameAs;
+    private static int renameWait;
 
     @Override
     public void onInitializeClient() {
@@ -29,7 +31,6 @@ public class ShotHelper implements ClientModInitializer {
             }
         });
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
-            mc.options.hideGui = true;
             if (wheel == -2) {
                 com.alexgodly.smoochanim.client.KissWheelScreen.pinned = false;
                 com.alexgodly.smoochanim.client.ClientCompat.setScreen(mc, null);
@@ -42,10 +43,22 @@ public class ShotHelper implements ClientModInitializer {
                 }
                 wheel = -1;
             }
-            if (pending != null && --wait <= 0) {
+            if (renameAs != null && --renameWait <= 0) {
+                // the game names screenshots by time: give the newest one our name
+                java.io.File[] files = new java.io.File(mc.gameDirectory, "screenshots").listFiles((d, n) -> n.endsWith(".png") && n.matches("\\d{4}-.*"));
+                if (files != null && files.length > 0) {
+                    java.util.Arrays.sort(files, java.util.Comparator.comparingLong(java.io.File::lastModified));
+                    files[files.length - 1].renameTo(new java.io.File(files[files.length - 1].getParentFile(), renameAs + ".png"));
+                }
+                renameAs = null;
+            }
+            if (pending != null && renameAs == null && --wait <= 0) {
                 String name = pending;
                 pending = null;
-                Screenshot.grab(mc.gameDirectory, name + ".png", mc.getMainRenderTarget(), 1, m -> System.out.println("SHOT saved " + name));
+                Screenshot.grab(mc, false);
+                renameAs = name;
+                renameWait = 30;
+                System.out.println("SHOT saved " + name);
             }
         });
     }
