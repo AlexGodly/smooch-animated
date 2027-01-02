@@ -42,392 +42,117 @@
 ## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-renderer-indigo/8.1.5+1403e82c4c/419cd65d87fbea5c76390d70247695b30d2caf03/fabric-renderer-indigo-8.1.5+1403e82c4c.jar
 ## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-renderer-indigo/10.0.6+d014d2f6ed/e13e83c427284ba6620cd0ec2c6ca6071502f4cb/fabric-renderer-indigo-10.0.6+d014d2f6ed.jar
 ## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-mod-protocol-api-v1/1.0.7+d014d2f6ed/8d1cc0946c9d193aee79c08d3c93f987d5cace69/fabric-mod-protocol-api-v1-1.0.7+d014d2f6ed.jar
-net.minecraft.client.gui.GuiPipeline
-net.minecraft.client.renderer.state.gui.BlitRenderState
-net.minecraft.client.renderer.state.gui.ColoredRectangleRenderState
-net.minecraft.client.renderer.state.gui.GlyphRenderState
-net.minecraft.client.renderer.state.gui.GuiElementRenderState
-net.minecraft.client.renderer.state.gui.GuiItemRenderState
-net.minecraft.client.renderer.state.gui.GuiRenderState
-net.minecraft.client.renderer.state.gui.GuiRenderState$Node
-net.minecraft.client.renderer.state.gui.GuiRenderState$TraverseRange
-net.minecraft.client.renderer.state.gui.GuiTextRenderState
-net.minecraft.client.renderer.state.gui.PanoramaRenderState
-net.minecraft.client.renderer.state.gui.ScreenArea
-net.minecraft.client.renderer.state.gui.TiledBlitRenderState
-net.minecraft.client.renderer.state.gui.package-info
-net.minecraft.client.renderer.state.gui.pip.GuiBannerResultRenderState
-net.minecraft.client.renderer.state.gui.pip.GuiBookModelRenderState
-net.minecraft.client.renderer.state.gui.pip.GuiEntityRenderState
-net.minecraft.client.renderer.state.gui.pip.GuiProfilerChartRenderState
-net.minecraft.client.renderer.state.gui.pip.GuiSkinRenderState
-net.minecraft.client.renderer.state.gui.pip.OversizedItemRenderState
-net.minecraft.client.renderer.state.gui.pip.PictureInPictureRenderState
-net.minecraft.client.renderer.state.gui.pip.package-info
-net.minecraft.client.renderer.texture.Base64TextureProvider2d
-net.minecraft.client.renderer.texture.CubemapTextureProvider
-net.minecraft.client.renderer.texture.DynamicAtlasTree
-net.minecraft.client.renderer.texture.DynamicAtlasTreeSlot
-net.minecraft.client.renderer.texture.ExternalTextureProvider
-net.minecraft.client.renderer.texture.ExternalTextureProvider$Dumper
-net.minecraft.client.renderer.texture.ExternalTextureProvider$ExternalTexture
-net.minecraft.client.renderer.texture.MipmapGenerator
-net.minecraft.client.renderer.texture.MipmapStrategy
-net.minecraft.client.renderer.texture.MissingTextureAtlasSprite
-net.minecraft.client.renderer.texture.OverlayTexture
-net.minecraft.client.renderer.texture.SkinTextureDownloader
-net.minecraft.client.renderer.texture.SpriteContents
-net.minecraft.client.renderer.texture.SpriteContents$AnimatedTexture
-net.minecraft.client.renderer.texture.SpriteContents$AnimationState
-net.minecraft.client.renderer.texture.SpriteContents$FrameInfo
-net.minecraft.client.renderer.texture.SpriteLoader
-net.minecraft.client.renderer.texture.SpriteLoader$Preparations
-net.minecraft.client.renderer.texture.Stitcher
-net.minecraft.client.renderer.texture.Stitcher$Entry
-net.minecraft.client.renderer.texture.Stitcher$Holder
-net.minecraft.client.renderer.texture.Stitcher$Region
-net.minecraft.client.renderer.texture.Stitcher$SpriteLoader
-net.minecraft.client.renderer.texture.StitcherException
-net.minecraft.client.renderer.texture.TextureAtlas
-net.minecraft.client.renderer.texture.TextureAtlasSprite
-net.minecraft.client.renderer.texture.TextureContents
-net.minecraft.client.renderer.texture.TextureHandle
-net.minecraft.client.renderer.texture.TextureManager
-net.minecraft.client.renderer.texture.TextureManager$Entry
-net.minecraft.client.renderer.texture.TextureProvider
-net.minecraft.client.renderer.texture.TextureProvider$IntermediaryResources
-net.minecraft.client.renderer.texture.TextureProvider2d
-net.minecraft.client.renderer.texture.TextureProviderMipped2d
-net.minecraft.client.renderer.texture.TextureResources
-net.minecraft.client.renderer.texture.UvMapping
-net.minecraft.client.renderer.texture.VanillaTextureProvider2d
-net.minecraft.client.renderer.texture.atlas.SpriteResourceLoader
-net.minecraft.client.renderer.texture.atlas.SpriteSource
-net.minecraft.client.renderer.texture.atlas.SpriteSource$DiscardableLoader
-net.minecraft.client.renderer.texture.atlas.SpriteSource$Loader
-net.minecraft.client.renderer.texture.atlas.SpriteSource$Output
-net.minecraft.client.renderer.texture.atlas.SpriteSourceList
-net.minecraft.client.renderer.texture.atlas.SpriteSourceList$1
-net.minecraft.client.renderer.texture.atlas.SpriteSources
-net.minecraft.client.renderer.texture.atlas.package-info
-net.minecraft.client.renderer.texture.atlas.sources.DirectoryLister
-net.minecraft.client.renderer.texture.atlas.sources.LazyLoadedImage
-net.minecraft.client.renderer.texture.atlas.sources.PalettedPermutations
-net.minecraft.client.renderer.texture.atlas.sources.PalettedPermutations$PalettedSpriteSupplier
-net.minecraft.client.renderer.texture.atlas.sources.SingleFile
-net.minecraft.client.renderer.texture.atlas.sources.SourceFilter
-net.minecraft.client.renderer.texture.atlas.sources.Unstitcher
-net.minecraft.client.renderer.texture.atlas.sources.Unstitcher$Region
-net.minecraft.client.renderer.texture.atlas.sources.Unstitcher$RegionInstance
-net.minecraft.client.renderer.texture.atlas.sources.package-info
-net.minecraft.client.renderer.texture.package-info
-=== net.minecraft.client.renderer.texture.TextureProvider
-Compiled from "TextureProvider.java"
-public interface net.minecraft.client.renderer.texture.TextureProvider<ResourcesType extends net.minecraft.client.renderer.texture.TextureProvider$IntermediaryResources, HandleType extends net.minecraft.client.renderer.texture.TextureHandle> {
-  public abstract ResourcesType prepareState(net.minecraft.server.packs.resources.ResourceManager, net.minecraft.resources.Identifier) throws java.io.IOException;
-  public abstract ResourcesType missingState();
-  public abstract HandleType createTexture(ResourcesType, net.minecraft.resources.Identifier);
-  public abstract void dumpContents(net.minecraft.resources.Identifier, java.nio.file.Path, HandleType);
-  public abstract void releaseTexture(HandleType);
+net.minecraft.client.gui.screens.FaviconTexture
+net.minecraft.network.protocol.status.ServerStatus$Favicon
+=== net.minecraft.client.renderer.texture.Base64TextureProvider2d
+Compiled from "Base64TextureProvider2d.java"
+public class net.minecraft.client.renderer.texture.Base64TextureProvider2d implements net.minecraft.client.renderer.texture.TextureProvider<net.minecraft.client.renderer.texture.TextureContents, net.minecraft.client.renderer.texture.TextureResources> {
+  private final java.lang.String encodedImage;
+  public net.minecraft.client.renderer.texture.Base64TextureProvider2d(java.lang.String);
+  public net.minecraft.client.renderer.texture.TextureContents prepareState(net.minecraft.server.packs.resources.ResourceManager, net.minecraft.resources.Identifier) throws java.io.IOException;
+  public net.minecraft.client.renderer.texture.TextureContents missingState();
+  public net.minecraft.client.renderer.texture.TextureResources createTexture(net.minecraft.client.renderer.texture.TextureContents, net.minecraft.resources.Identifier);
+  public void dumpContents(net.minecraft.resources.Identifier, java.nio.file.Path, net.minecraft.client.renderer.texture.TextureResources);
+  public void releaseTexture(net.minecraft.client.renderer.texture.TextureResources);
+  public void releaseTexture(net.minecraft.client.renderer.texture.TextureHandle);
+  public void dumpContents(net.minecraft.resources.Identifier, java.nio.file.Path, net.minecraft.client.renderer.texture.TextureHandle);
+  public net.minecraft.client.renderer.texture.TextureHandle createTexture(net.minecraft.client.renderer.texture.TextureProvider$IntermediaryResources, net.minecraft.resources.Identifier);
+  public net.minecraft.client.renderer.texture.TextureProvider$IntermediaryResources missingState();
+  public net.minecraft.client.renderer.texture.TextureProvider$IntermediaryResources prepareState(net.minecraft.server.packs.resources.ResourceManager, net.minecraft.resources.Identifier) throws java.io.IOException;
 }
-=== net.minecraft.client.renderer.texture.TextureHandle
-Compiled from "TextureHandle.java"
-public interface net.minecraft.client.renderer.texture.TextureHandle {
-  public abstract com.mojang.renderpearl.api.textures.GpuTextureView textureView();
-  public abstract com.mojang.renderpearl.api.textures.GpuSampler sampler();
+=== net.minecraft.client.renderer.texture.TextureProvider2d
+Compiled from "TextureProvider2d.java"
+public class net.minecraft.client.renderer.texture.TextureProvider2d implements net.minecraft.client.renderer.texture.TextureProvider<net.minecraft.client.renderer.texture.TextureContents, net.minecraft.client.renderer.texture.TextureResources> {
+  public static final net.minecraft.client.renderer.texture.TextureProvider2d INSTANCE;
+  public net.minecraft.client.renderer.texture.TextureProvider2d();
+  public net.minecraft.client.renderer.texture.TextureContents prepareState(net.minecraft.server.packs.resources.ResourceManager, net.minecraft.resources.Identifier) throws java.io.IOException;
+  public net.minecraft.client.renderer.texture.TextureContents missingState();
+  public net.minecraft.client.renderer.texture.TextureResources createTexture(net.minecraft.client.renderer.texture.TextureContents, net.minecraft.resources.Identifier);
+  public void dumpContents(net.minecraft.resources.Identifier, java.nio.file.Path, net.minecraft.client.renderer.texture.TextureResources);
+  public void releaseTexture(net.minecraft.client.renderer.texture.TextureResources);
+  public void releaseTexture(net.minecraft.client.renderer.texture.TextureHandle);
+  public void dumpContents(net.minecraft.resources.Identifier, java.nio.file.Path, net.minecraft.client.renderer.texture.TextureHandle);
+  public net.minecraft.client.renderer.texture.TextureHandle createTexture(net.minecraft.client.renderer.texture.TextureProvider$IntermediaryResources, net.minecraft.resources.Identifier);
+  public net.minecraft.client.renderer.texture.TextureProvider$IntermediaryResources missingState();
+  public net.minecraft.client.renderer.texture.TextureProvider$IntermediaryResources prepareState(net.minecraft.server.packs.resources.ResourceManager, net.minecraft.resources.Identifier) throws java.io.IOException;
+  static {};
 }
-=== net.minecraft.client.renderer.texture.TextureProvider$IntermediaryResources
-Compiled from "TextureProvider.java"
-public interface net.minecraft.client.renderer.texture.TextureProvider$IntermediaryResources extends com.mojang.renderpearl.util.UncheckedAutoCloseable {
+=== net.minecraft.client.renderer.texture.VanillaTextureProvider2d
+Compiled from "VanillaTextureProvider2d.java"
+public class net.minecraft.client.renderer.texture.VanillaTextureProvider2d extends net.minecraft.client.renderer.texture.TextureProvider2d {
+  public net.minecraft.client.renderer.texture.VanillaTextureProvider2d();
+  public net.minecraft.client.renderer.texture.TextureContents prepareState(net.minecraft.server.packs.resources.ResourceManager, net.minecraft.resources.Identifier) throws java.io.IOException;
+  public net.minecraft.client.renderer.texture.TextureProvider$IntermediaryResources prepareState(net.minecraft.server.packs.resources.ResourceManager, net.minecraft.resources.Identifier) throws java.io.IOException;
 }
-=== net.minecraft.client.gui.GuiGraphicsExtractor
-Compiled from "GuiGraphicsExtractor.java"
-public class net.minecraft.client.gui.GuiGraphicsExtractor {
-  private static final int EXTRA_SPACE_AFTER_FIRST_TOOLTIP_LINE;
-  private static final int MOUSE_OFF_SCREEN;
-  private final net.minecraft.client.Minecraft minecraft;
-  private final org.joml.Matrix3x2fStack pose;
-  private final net.minecraft.client.gui.GuiGraphicsExtractor$ScissorStack scissorStack;
-  private final net.minecraft.client.resources.model.sprite.SpriteGetter sprites;
-  private final net.minecraft.client.renderer.texture.TextureAtlas guiSprites;
-  private final net.minecraft.client.renderer.state.gui.GuiRenderState guiRenderState;
-  private com.mojang.blaze3d.platform.cursor.CursorType pendingCursor;
-  private final int mouseX;
-  private final int mouseY;
-  private boolean mouseSuppressed;
-  private java.lang.Runnable deferredTooltip;
-  private net.minecraft.network.chat.Style hoveredTextStyle;
-  private net.minecraft.network.chat.Style clickableTextStyle;
-  private net.minecraft.client.gui.components.Renderable preeditOverlay;
-  public net.minecraft.client.gui.GuiGraphicsExtractor(net.minecraft.client.Minecraft, net.minecraft.client.renderer.state.gui.GuiRenderState, int, int);
-  public net.minecraft.client.DeltaTracker deltaTracker();
-  public int mouseX();
-  public int mouseY();
-  public void extractWithoutMouse(java.lang.Runnable);
-  public float partialTicks();
-  public void requestCursor(com.mojang.blaze3d.platform.cursor.CursorType);
-  public void applyCursor(com.mojang.blaze3d.platform.Window);
-  public int guiWidth();
-  public int guiHeight();
-  public org.joml.Matrix3x2fStack pose();
-  public void nextStratum();
-  public void blurBeforeThisStratum();
-  public void enableScissor(int, int, int, int);
-  public void disableScissor();
-  public boolean containsPointInScissor(int, int);
-  public void horizontalLine(int, int, int, int);
-  public void verticalLine(int, int, int, int);
-  public void fill(int, int, int, int, int);
-  public void fill(net.minecraft.client.gui.GuiPipeline, int, int, int, int, int);
-  public void fillGradient(int, int, int, int, int, int);
-  public void fill(net.minecraft.client.gui.GuiPipeline, net.minecraft.client.gui.render.TextureSetup, int, int, int, int);
-  public void outline(int, int, int, int, int);
-  private void innerFill(net.minecraft.client.gui.GuiPipeline, net.minecraft.client.gui.render.TextureSetup, int, int, int, int, int, java.lang.Integer);
-  public void textHighlight(int, int, int, int, boolean);
-  public void text(net.minecraft.client.gui.Font, java.lang.String, int, int, int);
-  public void text(net.minecraft.client.gui.Font, java.lang.String, int, int, int, boolean);
-  public void text(net.minecraft.client.gui.Font, net.minecraft.util.FormattedCharSequence, int, int, int);
-  public void text(net.minecraft.client.gui.Font, net.minecraft.util.FormattedCharSequence, int, int, int, boolean);
-  public void text(net.minecraft.client.gui.Font, net.minecraft.network.chat.Component, int, int, int);
-  public void text(net.minecraft.client.gui.Font, net.minecraft.network.chat.Component, int, int, int, boolean);
-  public void centeredText(net.minecraft.client.gui.Font, java.lang.String, int, int, int);
-  public void centeredText(net.minecraft.client.gui.Font, net.minecraft.network.chat.Component, int, int, int);
-  public void centeredText(net.minecraft.client.gui.Font, net.minecraft.util.FormattedCharSequence, int, int, int);
-  public int textWithWordWrap(net.minecraft.client.gui.Font, net.minecraft.network.chat.FormattedText, int, int, int, int);
-  public int textWithWordWrap(net.minecraft.client.gui.Font, net.minecraft.network.chat.FormattedText, int, int, int, int, boolean);
-  public void textWithBackdrop(net.minecraft.client.gui.Font, net.minecraft.network.chat.Component, int, int, int, int);
-  public void blit(net.minecraft.client.gui.GuiPipeline, net.minecraft.resources.Identifier, int, int, float, float, int, int, int, int, int);
-  public void blit(net.minecraft.client.gui.GuiPipeline, net.minecraft.resources.Identifier, int, int, float, float, int, int, int, int);
-  public void blit(net.minecraft.client.gui.GuiPipeline, net.minecraft.resources.Identifier, int, int, float, float, int, int, int, int, int, int);
-  public void blit(net.minecraft.client.gui.GuiPipeline, net.minecraft.resources.Identifier, int, int, float, float, int, int, int, int, int, int, int);
-  public void blit(net.minecraft.resources.Identifier, int, int, int, int, float, float, float, float);
-  public void blit(com.mojang.renderpearl.api.textures.GpuTextureView, com.mojang.renderpearl.api.textures.GpuSampler, int, int, int, int, float, float, float, float);
-  public void blitSprite(net.minecraft.client.gui.GuiPipeline, net.minecraft.resources.Identifier, int, int, int, int);
-  public void blitSprite(net.minecraft.client.gui.GuiPipeline, net.minecraft.resources.Identifier, int, int, int, int, float);
-  public void blitSprite(net.minecraft.client.gui.GuiPipeline, net.minecraft.resources.Identifier, int, int, int, int, int);
-  public void blitSprite(net.minecraft.client.gui.GuiPipeline, net.minecraft.resources.Identifier, int, int, int, int, int, int, int, int);
-  public void blitSprite(net.minecraft.client.gui.GuiPipeline, net.minecraft.resources.Identifier, int, int, int, int, int, int, int, int, int);
-  public void blitSprite(net.minecraft.client.gui.GuiPipeline, net.minecraft.client.renderer.texture.TextureAtlasSprite, int, int, int, int);
-  public void blitSprite(net.minecraft.client.gui.GuiPipeline, net.minecraft.client.renderer.texture.TextureAtlasSprite, int, int, int, int, int);
-  private void blitSprite(net.minecraft.client.gui.GuiPipeline, net.minecraft.client.renderer.texture.TextureAtlasSprite, int, int, int, int, int, int, int, int, int);
-  private void blitNineSlicedSprite(net.minecraft.client.gui.GuiPipeline, net.minecraft.client.renderer.texture.TextureAtlasSprite, net.minecraft.client.resources.metadata.gui.GuiSpriteScaling$NineSlice, int, int, int, int, int);
-  private void blitNineSliceInnerSegment(net.minecraft.client.gui.GuiPipeline, net.minecraft.client.resources.metadata.gui.GuiSpriteScaling$NineSlice, net.minecraft.client.renderer.texture.TextureAtlasSprite, int, int, int, int, int, int, int, int, int, int, int);
-  private void blitTiledSprite(net.minecraft.client.gui.GuiPipeline, net.minecraft.client.renderer.texture.TextureAtlasSprite, int, int, int, int, int, int, int, int, int, int, int);
-  private void innerBlit(net.minecraft.client.gui.GuiPipeline, net.minecraft.resources.Identifier, int, int, int, int, float, float, float, float, int);
-  private void innerBlit(net.minecraft.client.gui.GuiPipeline, com.mojang.renderpearl.api.textures.GpuTextureView, com.mojang.renderpearl.api.textures.GpuSampler, int, int, int, int, float, float, float, float, int);
-  private void innerTiledBlit(net.minecraft.client.gui.GuiPipeline, com.mojang.renderpearl.api.textures.GpuTextureView, com.mojang.renderpearl.api.textures.GpuSampler, int, int, int, int, int, int, float, float, float, float, int);
-  private static net.minecraft.client.resources.metadata.gui.GuiSpriteScaling getSpriteScaling(net.minecraft.client.renderer.texture.TextureAtlasSprite);
-  public void item(net.minecraft.world.item.ItemStack, int, int);
-  public void item(net.minecraft.world.item.ItemStack, int, int, int);
-  public void item(net.minecraft.world.entity.LivingEntity, net.minecraft.world.item.ItemStack, int, int, int);
-  private void item(net.minecraft.world.entity.LivingEntity, net.minecraft.world.level.Level, net.minecraft.world.item.ItemStack, int, int, int);
-  public void fakeItem(net.minecraft.world.item.ItemStack, int, int);
-  public void fakeItem(net.minecraft.world.item.ItemStack, int, int, int);
-  public void itemDecorations(net.minecraft.client.gui.Font, net.minecraft.world.item.ItemStack, int, int);
-  public void itemDecorations(net.minecraft.client.gui.Font, net.minecraft.world.item.ItemStack, int, int, java.lang.String);
-  private void itemBar(net.minecraft.world.item.ItemStack, int, int);
-  private void itemCount(net.minecraft.client.gui.Font, net.minecraft.world.item.ItemStack, int, int, java.lang.String);
-  private void itemCooldown(net.minecraft.world.item.ItemStack, int, int);
-  public void map(net.minecraft.client.renderer.state.MapRenderState);
-  public void entity(net.minecraft.client.renderer.entity.state.EntityRenderState, float, org.joml.Vector3fc, org.joml.Quaternionfc, org.joml.Quaternionfc, int, int, int, int);
-  public void skin(net.minecraft.client.model.Model$Simple, net.minecraft.resources.Identifier, float, float, float, float, int, int, int, int);
-  public void book(net.minecraft.client.model.object.book.BookModel, net.minecraft.resources.Identifier, float, float, float, int, int, int, int);
-  public void bannerPattern(net.minecraft.client.model.object.banner.BannerFlagModel, net.minecraft.world.item.DyeColor, net.minecraft.world.level.block.entity.BannerPatternLayers, int, int, int, int);
-  public void profilerChart(java.util.List<net.minecraft.util.profiling.ResultField>, int, int, int, int);
-  public void setTooltipForNextFrame(net.minecraft.network.chat.Component, int, int);
-  public void setTooltipForNextFrame(java.util.List<net.minecraft.util.FormattedCharSequence>, int, int);
-  public void setTooltipForNextFrame(net.minecraft.client.gui.Font, net.minecraft.world.item.ItemStack, int, int);
-  public void setTooltipForNextFrame(net.minecraft.client.gui.Font, net.minecraft.world.item.ItemStack, net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositioner, int, int);
-  public void setTooltipForNextFrame(net.minecraft.client.gui.Font, java.util.List<net.minecraft.network.chat.Component>, java.util.Optional<net.minecraft.world.inventory.tooltip.TooltipComponent>, int, int);
-  public void setTooltipForNextFrame(net.minecraft.client.gui.Font, java.util.List<net.minecraft.network.chat.Component>, java.util.Optional<net.minecraft.world.inventory.tooltip.TooltipComponent>, int, int, net.minecraft.resources.Identifier);
-  private static java.util.List<net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent> createTooltipComponents(java.util.List<net.minecraft.network.chat.Component>, java.util.Optional<net.minecraft.world.inventory.tooltip.TooltipComponent>);
-  public void setTooltipForNextFrame(net.minecraft.client.gui.Font, java.util.List<net.minecraft.util.FormattedCharSequence>, java.util.Optional<net.minecraft.world.inventory.tooltip.TooltipComponent>, net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositioner, int, int, boolean, net.minecraft.resources.Identifier);
-  public void setTooltipForNextFrame(net.minecraft.client.gui.Font, java.util.List<net.minecraft.util.FormattedCharSequence>, java.util.Optional<net.minecraft.world.inventory.tooltip.TooltipComponent>, net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositioner, int, int, boolean, net.minecraft.resources.Identifier, int);
-  public void setTooltipForNextFrame(net.minecraft.client.gui.Font, net.minecraft.network.chat.Component, int, int);
-  public void setTooltipForNextFrame(net.minecraft.client.gui.Font, net.minecraft.network.chat.Component, int, int, net.minecraft.resources.Identifier);
-  public void setComponentTooltipForNextFrame(net.minecraft.client.gui.Font, java.util.List<net.minecraft.network.chat.Component>, int, int);
-  public void setComponentTooltipForNextFrame(net.minecraft.client.gui.Font, java.util.List<net.minecraft.network.chat.Component>, int, int, net.minecraft.resources.Identifier);
-  public void setTooltipForNextFrame(net.minecraft.client.gui.Font, java.util.List<? extends net.minecraft.util.FormattedCharSequence>, int, int);
-  public void setTooltipForNextFrame(net.minecraft.client.gui.Font, java.util.List<? extends net.minecraft.util.FormattedCharSequence>, int, int, net.minecraft.resources.Identifier);
-  public void setTooltipForNextFrame(net.minecraft.client.gui.Font, java.util.List<net.minecraft.util.FormattedCharSequence>, net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositioner, int, int, boolean);
-  private void setTooltipForNextFrameInternal(net.minecraft.client.gui.Font, java.util.List<net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent>, int, int, net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositioner, net.minecraft.resources.Identifier, boolean);
-  private void setTooltipForNextFrameInternal(net.minecraft.client.gui.Font, java.util.List<net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent>, int, int, net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositioner, net.minecraft.resources.Identifier, boolean, int);
-  public void tooltip(net.minecraft.client.gui.Font, java.util.List<net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent>, int, int, net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositioner, net.minecraft.resources.Identifier, int);
-  public void setPreeditOverlay(net.minecraft.client.gui.components.Renderable);
-  public void extractDeferredElements();
-  private void componentHoverEffect(net.minecraft.client.gui.Font, net.minecraft.network.chat.Style, int, int);
-  public net.minecraft.client.renderer.texture.TextureAtlasSprite getSprite(net.minecraft.client.resources.model.sprite.SpriteId);
-  public net.minecraft.client.gui.ActiveTextCollector textRendererForWidget(net.minecraft.client.gui.components.AbstractWidget, net.minecraft.client.gui.GuiGraphicsExtractor$HoveredTextEffects);
-  public net.minecraft.client.gui.ActiveTextCollector textRenderer();
-  public net.minecraft.client.gui.ActiveTextCollector textRenderer(net.minecraft.client.gui.GuiGraphicsExtractor$HoveredTextEffects);
-  public net.minecraft.client.gui.ActiveTextCollector textRenderer(net.minecraft.client.gui.GuiGraphicsExtractor$HoveredTextEffects, java.util.function.Consumer<net.minecraft.network.chat.Style>);
-  private net.minecraft.client.gui.ActiveTextCollector$Parameters createDefaultTextParameters(float);
-  private void lambda$setTooltipForNextFrameInternal$0(net.minecraft.client.gui.Font, java.util.List, int, int, net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositioner, net.minecraft.resources.Identifier, int);
-  private static void lambda$setTooltipForNextFrame$0(java.util.List, int, net.minecraft.world.inventory.tooltip.TooltipComponent);
-  private static void lambda$createTooltipComponents$0(java.util.List, net.minecraft.world.inventory.tooltip.TooltipComponent);
-  private static java.lang.String lambda$item$2(net.minecraft.world.item.ItemStack) throws java.lang.Exception;
-  private static java.lang.String lambda$item$1(net.minecraft.world.item.ItemStack) throws java.lang.Exception;
-  private static java.lang.String lambda$item$0(net.minecraft.world.item.ItemStack) throws java.lang.Exception;
-}
-=== net.minecraft.client.renderer.texture.TextureManager
-Compiled from "TextureManager.java"
-public class net.minecraft.client.renderer.texture.TextureManager implements net.minecraft.server.packs.resources.PreparableReloadListener,com.mojang.renderpearl.util.UncheckedAutoCloseable {
-  private static final org.slf4j.Logger LOGGER;
-  private final java.util.Map<net.minecraft.resources.Identifier, net.minecraft.client.renderer.texture.TextureManager$Entry<?, ?>> byPath;
-  private final net.minecraft.server.packs.resources.ResourceManager resourceManager;
-  private final net.minecraft.client.renderer.texture.TextureResources missingTexture;
-  public net.minecraft.client.renderer.texture.TextureManager(net.minecraft.server.packs.resources.ResourceManager);
-  public <ResourcesType extends net.minecraft.client.renderer.texture.TextureProvider$IntermediaryResources, HandleType extends net.minecraft.client.renderer.texture.TextureHandle> void registerProvider(net.minecraft.resources.Identifier, net.minecraft.client.renderer.texture.TextureProvider<ResourcesType, HandleType>);
-  private void safeClose(net.minecraft.resources.Identifier, net.minecraft.client.renderer.texture.TextureManager$Entry<?, ?>);
-  public net.minecraft.client.renderer.texture.TextureHandle getTexture(net.minecraft.resources.Identifier);
-  public void release(net.minecraft.resources.Identifier);
+=== net.minecraft.client.renderer.texture.TextureContents
+Compiled from "TextureContents.java"
+public final class net.minecraft.client.renderer.texture.TextureContents extends java.lang.Record implements net.minecraft.client.renderer.texture.TextureProvider$IntermediaryResources {
+  private final com.mojang.blaze3d.platform.NativeImage image;
+  private final net.minecraft.client.resources.metadata.texture.TextureMetadataSection metadata;
+  public net.minecraft.client.renderer.texture.TextureContents(com.mojang.blaze3d.platform.NativeImage, net.minecraft.client.resources.metadata.texture.TextureMetadataSection);
+  public static net.minecraft.client.renderer.texture.TextureContents load(net.minecraft.server.packs.resources.ResourceProvider, net.minecraft.resources.Identifier) throws java.io.IOException;
+  public static net.minecraft.client.renderer.texture.TextureContents createMissing();
+  public boolean blur();
+  public boolean clamp();
   public void close();
-  public java.util.concurrent.CompletableFuture<java.lang.Void> reload(net.minecraft.server.packs.resources.PreparableReloadListener$SharedState, java.util.concurrent.Executor, net.minecraft.server.packs.resources.PreparableReloadListener$PreparationBarrier, java.util.concurrent.Executor);
-  public void dumpTextures(java.nio.file.Path);
-  private static void lambda$dumpTextures$0(java.nio.file.Path, net.minecraft.resources.Identifier, net.minecraft.client.renderer.texture.TextureManager$Entry);
-  private static void lambda$reload$4(java.util.Map, java.lang.Void, java.lang.Throwable);
-  private static void lambda$reload$2(java.util.Map, java.lang.Void);
-  private static void lambda$reload$3(net.minecraft.client.renderer.texture.TextureManager$Entry, java.util.concurrent.CompletableFuture);
-  private static java.util.concurrent.CompletableFuture[] lambda$reload$1(int);
-  private static void lambda$reload$0(java.util.Map, net.minecraft.server.packs.resources.ResourceManager, java.util.concurrent.Executor, net.minecraft.resources.Identifier, net.minecraft.client.renderer.texture.TextureManager$Entry);
-  private static void lambda$close$0(net.minecraft.resources.Identifier, net.minecraft.client.renderer.texture.TextureManager$Entry);
-  private static net.minecraft.client.renderer.texture.TextureManager$Entry lambda$getTexture$0(net.minecraft.resources.Identifier);
-  private static java.lang.String lambda$new$0();
-  static {};
-}
-=== net.minecraft.client.gui.GuiPipeline
-Compiled from "GuiPipeline.java"
-public final class net.minecraft.client.gui.GuiPipeline {
-  public static final net.minecraft.client.gui.GuiPipeline DEFAULT;
-  public static final net.minecraft.client.gui.GuiPipeline INVERT;
-  public static final net.minecraft.client.gui.GuiPipeline TEXT_HIGHLIGHT;
-  public static final net.minecraft.client.gui.GuiPipeline TEXTURED;
-  public static final net.minecraft.client.gui.GuiPipeline TEXTURED_PREMULTIPLIED_ALPHA;
-  public static final net.minecraft.client.gui.GuiPipeline OPAQUE_TEXTURED_BACKGROUND;
-  public static final net.minecraft.client.gui.GuiPipeline NAUSEA_OVERLAY;
-  public static final net.minecraft.client.gui.GuiPipeline VIGNETTE;
-  public static final net.minecraft.client.gui.GuiPipeline CROSSHAIR;
-  public static final net.minecraft.client.gui.GuiPipeline MOJANG_LOGO;
-  public static final net.minecraft.client.gui.GuiPipeline TEXT;
-  public static final net.minecraft.client.gui.GuiPipeline TEXT_GRAYSCALE;
-  public static final net.minecraft.client.gui.GuiPipeline END_PORTAL;
-  private static int nextSortKey;
-  private static int sortKeySeed;
-  private final int sortKey;
-  private final java.util.function.Supplier<com.mojang.blaze3d.pipeline.RenderPipeline> pipelineSupplier;
-  private com.mojang.blaze3d.pipeline.RenderPipeline cachedPipeline;
-  private net.minecraft.client.gui.GuiPipeline(java.util.function.Supplier<com.mojang.blaze3d.pipeline.RenderPipeline>);
-  public static net.minecraft.client.gui.GuiPipeline of(net.minecraft.client.renderer.pipeline.variant.GuiRenderPipelineVariant);
-  public static net.minecraft.client.gui.GuiPipeline of(java.util.function.Supplier<com.mojang.blaze3d.pipeline.RenderPipeline>);
-  public com.mojang.blaze3d.pipeline.RenderPipeline pipeline();
-  public int getSortKey();
-  public static void updateSortKeySeed();
-  private static com.mojang.blaze3d.pipeline.RenderPipeline lambda$of$0(net.minecraft.client.renderer.pipeline.variant.GuiRenderPipelineVariant);
-  private static com.mojang.blaze3d.pipeline.RenderPipeline lambda$static$2();
-  private static com.mojang.blaze3d.pipeline.RenderPipeline lambda$static$1();
-  private static com.mojang.blaze3d.pipeline.RenderPipeline lambda$static$0();
-  static {};
-}
-=== net.minecraft.client.gui.render.state.GuiElementRenderState
-Error: class not found: net.minecraft.client.gui.render.state.GuiElementRenderState
-=== net.minecraft.client.renderer.state.gui.GuiRenderState
-Compiled from "GuiRenderState.java"
-public class net.minecraft.client.renderer.state.gui.GuiRenderState {
-  private static final int DEBUG_RECTANGLE_COLOR;
-  private final java.util.List<net.minecraft.client.renderer.state.gui.GuiRenderState$Node> strata;
-  private int firstStratumAfterBlur;
-  private net.minecraft.client.renderer.state.gui.GuiRenderState$Node current;
-  private final java.util.Set<java.lang.Object> itemModelIdentities;
-  private net.minecraft.client.gui.navigation.ScreenRectangle lastElementBounds;
-  public net.minecraft.client.renderer.state.gui.PanoramaRenderState panoramaRenderState;
-  public org.joml.Vector4f clearColorOverride;
-  public boolean isHudHidden;
-  private net.minecraft.client.gui.navigation.ScreenRectangle windowRectangleForDebug;
-  public net.minecraft.client.renderer.state.gui.GuiRenderState();
-  public void nextStratum();
-  public void blurBeforeThisStratum();
-  public void up();
-  public void addItem(net.minecraft.client.renderer.state.gui.GuiItemRenderState);
-  public void addText(net.minecraft.client.renderer.state.gui.GuiTextRenderState);
-  public void addPicturesInPictureState(net.minecraft.client.renderer.state.gui.pip.PictureInPictureRenderState);
-  public void addGuiElement(net.minecraft.client.renderer.state.gui.GuiElementRenderState);
-  private void addDebugRectangleIfEnabled(net.minecraft.client.gui.navigation.ScreenRectangle);
-  private boolean findAppropriateNode(net.minecraft.client.renderer.state.gui.ScreenArea);
-  private void navigateToAboveHighestElementWithIntersectingBounds(net.minecraft.client.gui.navigation.ScreenRectangle);
-  private boolean hasIntersection(net.minecraft.client.gui.navigation.ScreenRectangle, java.util.List<? extends net.minecraft.client.renderer.state.gui.ScreenArea>);
-  public void addBlitToCurrentLayer(net.minecraft.client.renderer.state.gui.BlitRenderState);
-  public void addGlyphToCurrentLayer(net.minecraft.client.renderer.state.gui.GuiElementRenderState);
-  public java.util.Set<java.lang.Object> getItemModelIdentities();
-  public void forEachElement(java.util.function.Consumer<net.minecraft.client.renderer.state.gui.GuiElementRenderState>, net.minecraft.client.renderer.state.gui.GuiRenderState$TraverseRange);
-  public void forEachItem(java.util.function.Consumer<net.minecraft.client.renderer.state.gui.GuiItemRenderState>);
-  public void forEachText(java.util.function.Consumer<net.minecraft.client.renderer.state.gui.GuiTextRenderState>);
-  public void forEachPictureInPicture(java.util.function.Consumer<net.minecraft.client.renderer.state.gui.pip.PictureInPictureRenderState>);
-  public void sortElements(java.util.Comparator<net.minecraft.client.renderer.state.gui.GuiElementRenderState>);
-  private void traverse(java.util.function.Consumer<net.minecraft.client.renderer.state.gui.GuiRenderState$Node>, net.minecraft.client.renderer.state.gui.GuiRenderState$TraverseRange);
-  private void traverse(net.minecraft.client.renderer.state.gui.GuiRenderState$Node, java.util.function.Consumer<net.minecraft.client.renderer.state.gui.GuiRenderState$Node>);
-  public void reset();
-  private static void lambda$sortElements$0(java.util.Comparator, net.minecraft.client.renderer.state.gui.GuiRenderState$Node);
-  private void lambda$forEachPictureInPicture$0(java.util.function.Consumer, net.minecraft.client.renderer.state.gui.GuiRenderState$Node);
-  private void lambda$forEachText$0(java.util.function.Consumer, net.minecraft.client.renderer.state.gui.GuiRenderState$Node);
-  private void lambda$forEachItem$0(java.util.function.Consumer, net.minecraft.client.renderer.state.gui.GuiRenderState$Node);
-  private static void lambda$forEachElement$0(java.util.function.Consumer, net.minecraft.client.renderer.state.gui.GuiRenderState$Node);
-}
-=== net.minecraft.client.gui.navigation.ScreenRectangle
-Compiled from "ScreenRectangle.java"
-public final class net.minecraft.client.gui.navigation.ScreenRectangle extends java.lang.Record {
-  private final net.minecraft.client.gui.navigation.ScreenPosition position;
-  private final int width;
-  private final int height;
-  private static final net.minecraft.client.gui.navigation.ScreenRectangle EMPTY;
-  public net.minecraft.client.gui.navigation.ScreenRectangle(int, int, int, int);
-  public net.minecraft.client.gui.navigation.ScreenRectangle(net.minecraft.client.gui.navigation.ScreenPosition, int, int);
-  public static net.minecraft.client.gui.navigation.ScreenRectangle empty();
-  public static net.minecraft.client.gui.navigation.ScreenRectangle of(net.minecraft.client.gui.navigation.ScreenAxis, int, int, int, int);
-  public net.minecraft.client.gui.navigation.ScreenRectangle step(net.minecraft.client.gui.navigation.ScreenDirection);
-  public int getLength(net.minecraft.client.gui.navigation.ScreenAxis);
-  public int getBoundInDirection(net.minecraft.client.gui.navigation.ScreenDirection);
-  public net.minecraft.client.gui.navigation.ScreenRectangle getBorder(net.minecraft.client.gui.navigation.ScreenDirection);
-  public boolean overlaps(net.minecraft.client.gui.navigation.ScreenRectangle);
-  public boolean overlapsInAxis(net.minecraft.client.gui.navigation.ScreenRectangle, net.minecraft.client.gui.navigation.ScreenAxis);
-  public int getCenterInAxis(net.minecraft.client.gui.navigation.ScreenAxis);
-  public net.minecraft.client.gui.navigation.ScreenRectangle intersection(net.minecraft.client.gui.navigation.ScreenRectangle);
-  public boolean intersects(net.minecraft.client.gui.navigation.ScreenRectangle);
-  public boolean encompasses(net.minecraft.client.gui.navigation.ScreenRectangle);
-  public int top();
-  public int bottom();
-  public int left();
-  public int right();
-  public boolean containsPoint(int, int);
-  public net.minecraft.client.gui.navigation.ScreenRectangle transformAxisAligned(org.joml.Matrix3x2fc);
-  public net.minecraft.client.gui.navigation.ScreenRectangle transformMaxBounds(org.joml.Matrix3x2fc);
-  public net.minecraft.client.gui.navigation.ScreenRectangle expandInAllDirections(int);
   public final java.lang.String toString();
   public final int hashCode();
   public final boolean equals(java.lang.Object);
-  public net.minecraft.client.gui.navigation.ScreenPosition position();
-  public int width();
-  public int height();
-  static {};
+  public com.mojang.blaze3d.platform.NativeImage image();
+  public net.minecraft.client.resources.metadata.texture.TextureMetadataSection metadata();
 }
-=== net.minecraft.commands.SuggestionBox
-Compiled from "SuggestionBox.java"
-public class net.minecraft.commands.SuggestionBox extends net.minecraft.commands.CommandBox<net.minecraft.commands.suggestions.SuggestionContext> {
-  public static final net.minecraft.server.permissions.Permission RESTRICTED_COMMAND;
-  public static final net.minecraft.server.permissions.PermissionCheck RESTRICTED_COMMAND_CHECK;
-  public static final net.minecraft.server.permissions.PermissionSet ALLOW_RESTRICTED_COMMANDS;
-  public static final net.minecraft.commands.SuggestionBox EMPTY;
-  private static final net.minecraft.network.protocol.game.ClientboundCommandsPacket$NodeInspector<net.minecraft.server.permissions.PermissionSetSupplier> COMMAND_NODE_INSPECTOR;
-  private static final net.minecraft.network.protocol.game.ClientboundCommandsPacket$NodeBuilder<net.minecraft.commands.suggestions.SuggestionContext> COMMAND_NODE_BUILDER;
-  private net.minecraft.commands.SuggestionBox(com.mojang.brigadier.CommandDispatcher<net.minecraft.commands.suggestions.SuggestionContext>);
-  public static net.minecraft.commands.SuggestionBox fromFullTree(com.mojang.brigadier.CommandDispatcher<net.minecraft.commands.CommandSourceStack>);
-  public static net.minecraft.commands.SuggestionBox fromPacket(net.minecraft.network.protocol.game.ClientboundCommandsPacket);
-  public net.minecraft.network.protocol.game.ClientboundCommandsPacket toPacket(net.minecraft.server.level.ServerPlayer);
-  private static <S> void fillUsableCommands(com.mojang.brigadier.tree.CommandNode<S>, com.mojang.brigadier.tree.CommandNode<S>, S, java.util.Map<com.mojang.brigadier.tree.CommandNode<S>, com.mojang.brigadier.tree.CommandNode<S>>);
-  public net.minecraft.commands.SuggestionBox$Result parse(com.mojang.brigadier.StringReader, net.minecraft.commands.suggestions.SuggestionContext);
-  public net.minecraft.commands.SuggestionBox$Result parse(java.lang.String, net.minecraft.commands.suggestions.SuggestionContext);
-  public net.minecraft.commands.SuggestionBox$CommandCheckResult verifyCommand(java.lang.String, net.minecraft.commands.suggestions.SuggestionContext, net.minecraft.commands.suggestions.SuggestionContext);
-  private static boolean isValidCommand(com.mojang.brigadier.ParseResults<?>);
-  public com.google.gson.JsonElement dumpReport();
-  private static boolean lambda$static$0(net.minecraft.server.permissions.Permission);
-  static {};
+=== net.minecraft.client.renderer.texture.TextureResources
+Compiled from "TextureResources.java"
+public final class net.minecraft.client.renderer.texture.TextureResources extends java.lang.Record implements net.minecraft.client.renderer.texture.TextureHandle {
+  private final com.mojang.renderpearl.api.textures.GpuTexture texture;
+  private final com.mojang.renderpearl.api.textures.GpuTextureView textureView;
+  private final com.mojang.renderpearl.api.textures.GpuSampler sampler;
+  private final java.util.function.IntUnaryOperator dumpModifier;
+  public net.minecraft.client.renderer.texture.TextureResources(com.mojang.renderpearl.api.textures.GpuTexture, com.mojang.renderpearl.api.textures.GpuTextureView, com.mojang.renderpearl.api.textures.GpuSampler);
+  public net.minecraft.client.renderer.texture.TextureResources(com.mojang.renderpearl.api.textures.GpuTexture, com.mojang.renderpearl.api.textures.GpuTextureView, com.mojang.renderpearl.api.textures.GpuSampler, java.util.function.IntUnaryOperator);
+  public void dumpContents(net.minecraft.resources.Identifier, java.nio.file.Path);
+  public static net.minecraft.client.renderer.texture.TextureResources from2dImage(java.util.function.Supplier<java.lang.String>, com.mojang.blaze3d.platform.NativeImage);
+  public static net.minecraft.client.renderer.texture.TextureResources from2dImage(java.util.function.Supplier<java.lang.String>, com.mojang.blaze3d.platform.NativeImage, com.mojang.renderpearl.api.textures.GpuSampler);
+  public void close();
+  public final java.lang.String toString();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public com.mojang.renderpearl.api.textures.GpuTexture texture();
+  public com.mojang.renderpearl.api.textures.GpuTextureView textureView();
+  public com.mojang.renderpearl.api.textures.GpuSampler sampler();
+  public java.util.function.IntUnaryOperator dumpModifier();
+  private static int lambda$new$0(int);
+}
+=== net.minecraft.client.renderer.texture.ExternalTextureProvider
+Compiled from "ExternalTextureProvider.java"
+public class net.minecraft.client.renderer.texture.ExternalTextureProvider implements net.minecraft.client.renderer.texture.TextureProvider<net.minecraft.client.renderer.texture.ExternalTextureProvider$ExternalTexture, net.minecraft.client.renderer.texture.TextureHandle> {
+  private final net.minecraft.client.renderer.texture.TextureHandle handle;
+  private final net.minecraft.client.renderer.texture.ExternalTextureProvider$Dumper dumper;
+  public net.minecraft.client.renderer.texture.ExternalTextureProvider(net.minecraft.client.renderer.texture.TextureHandle, net.minecraft.client.renderer.texture.ExternalTextureProvider$Dumper);
+  public net.minecraft.client.renderer.texture.ExternalTextureProvider(net.minecraft.client.renderer.texture.TextureResources);
+  public net.minecraft.client.renderer.texture.ExternalTextureProvider$ExternalTexture prepareState(net.minecraft.server.packs.resources.ResourceManager, net.minecraft.resources.Identifier) throws java.io.IOException;
+  public net.minecraft.client.renderer.texture.ExternalTextureProvider$ExternalTexture missingState();
+  public net.minecraft.client.renderer.texture.TextureHandle createTexture(net.minecraft.client.renderer.texture.ExternalTextureProvider$ExternalTexture, net.minecraft.resources.Identifier);
+  public void dumpContents(net.minecraft.resources.Identifier, java.nio.file.Path, net.minecraft.client.renderer.texture.TextureHandle);
+  public void releaseTexture(net.minecraft.client.renderer.texture.TextureHandle);
+  public net.minecraft.client.renderer.texture.TextureHandle createTexture(net.minecraft.client.renderer.texture.TextureProvider$IntermediaryResources, net.minecraft.resources.Identifier);
+  public net.minecraft.client.renderer.texture.TextureProvider$IntermediaryResources missingState();
+  public net.minecraft.client.renderer.texture.TextureProvider$IntermediaryResources prepareState(net.minecraft.server.packs.resources.ResourceManager, net.minecraft.resources.Identifier) throws java.io.IOException;
+}
+=== net.minecraft.client.renderer.texture.TextureProviderMipped2d
+Compiled from "TextureProviderMipped2d.java"
+public class net.minecraft.client.renderer.texture.TextureProviderMipped2d implements net.minecraft.client.renderer.texture.TextureProvider<net.minecraft.client.renderer.texture.TextureContents, net.minecraft.client.renderer.texture.TextureResources> {
+  private final int maxMipLevel;
+  public net.minecraft.client.renderer.texture.TextureProviderMipped2d(int);
+  public net.minecraft.client.renderer.texture.TextureContents prepareState(net.minecraft.server.packs.resources.ResourceManager, net.minecraft.resources.Identifier) throws java.io.IOException;
+  public net.minecraft.client.renderer.texture.TextureContents missingState();
+  public net.minecraft.client.renderer.texture.TextureResources createTexture(net.minecraft.client.renderer.texture.TextureContents, net.minecraft.resources.Identifier);
+  public void dumpContents(net.minecraft.resources.Identifier, java.nio.file.Path, net.minecraft.client.renderer.texture.TextureResources);
+  private int clampMipLevel(int, int);
+  public void releaseTexture(net.minecraft.client.renderer.texture.TextureResources);
+  public void releaseTexture(net.minecraft.client.renderer.texture.TextureHandle);
+  public void dumpContents(net.minecraft.resources.Identifier, java.nio.file.Path, net.minecraft.client.renderer.texture.TextureHandle);
+  public net.minecraft.client.renderer.texture.TextureHandle createTexture(net.minecraft.client.renderer.texture.TextureProvider$IntermediaryResources, net.minecraft.resources.Identifier);
+  public net.minecraft.client.renderer.texture.TextureProvider$IntermediaryResources missingState();
+  public net.minecraft.client.renderer.texture.TextureProvider$IntermediaryResources prepareState(net.minecraft.server.packs.resources.ResourceManager, net.minecraft.resources.Identifier) throws java.io.IOException;
 }
