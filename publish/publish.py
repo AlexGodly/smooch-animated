@@ -2,6 +2,7 @@
 import json
 import os
 import sys
+import urllib.error
 import urllib.request
 import uuid
 
@@ -27,6 +28,7 @@ def main(targets):
     meta = json.load(open(os.path.join(os.path.dirname(__file__), "targets.json")))
     project = call("GET", f"/project/{SLUG}")
     existing = {v["version_number"] for v in call("GET", f"/project/{project['id']}/version")}
+    failed = []
 
     for t in targets:
         number = f"{VERSION}+{t}"
@@ -47,18 +49,29 @@ def main(targets):
             "version_type": "release", "featured": True, "status": "listed",
             "file_parts": ["file"], "primary_file": "file",
         }
-        boundary = uuid.uuid4().hex
-        body = (f"--{boundary}\r\nContent-Disposition: form-data; name=\"data\"\r\n"
-                f"Content-Type: application/json\r\n\r\n{json.dumps(data)}\r\n"
-                f"--{boundary}\r\nContent-Disposition: form-data; name=\"file\"; filename=\"{jar}\"\r\n"
-                f"Content-Type: application/java-archive\r\n\r\n").encode()
-        body += open(jar, "rb").read() + f"\r\n--{boundary}--\r\n".encode()
-        try:
-            v = call("POST", "/version", body, f"multipart/form-data; boundary={boundary}")
-            print(f"published {number} -> {v['id']}")
-        except urllib.error.HTTPError as e:
-            print(f"FAILED {number}: {e.code} {e.read().decode()}")
-            sys.exit(1)
+        if not upload(data, jar, number) and any(d["project_id"] == "z9tnZWZj" for d in deps):
+            # the Smooch mod may not be public yet; publish without that line
+            data["dependencies"] = [d for d in deps if d["project_id"] != "z9tnZWZj"]
+            if not upload(data, jar, number):
+                failed.append(number)
+    if failed:
+        sys.exit(1)
+
+
+def upload(data, jar, number):
+    boundary = uuid.uuid4().hex
+    body = (f"--{boundary}\r\nContent-Disposition: form-data; name=\"data\"\r\n"
+            f"Content-Type: application/json\r\n\r\n{json.dumps(data)}\r\n"
+            f"--{boundary}\r\nContent-Disposition: form-data; name=\"file\"; filename=\"{jar}\"\r\n"
+            f"Content-Type: application/java-archive\r\n\r\n").encode()
+    body += open(jar, "rb").read() + f"\r\n--{boundary}--\r\n".encode()
+    try:
+        v = call("POST", "/version", body, f"multipart/form-data; boundary={boundary}")
+        print(f"published {number} -> {v['id']}")
+        return True
+    except urllib.error.HTTPError as e:
+        print(f"FAILED {number}: {e.code} {e.read().decode()}")
+        return False
 
 
 if __name__ == "__main__":
