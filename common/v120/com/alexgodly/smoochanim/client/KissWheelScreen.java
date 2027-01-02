@@ -120,7 +120,7 @@ public class KissWheelScreen extends Screen {
         float ease = 1f - (1f - open) * (1f - open) * (1f - open);
         int cx = width / 2, cy = height / 2;
         float outer = Math.min(width, height) * 0.38f * (0.7f + 0.3f * ease);
-        float inner = outer * 0.44f;
+        float inner = outer * 0.4f;
         int n = SLICES.length;
 
         double dx = mx - cx, dy = my - cy;
@@ -158,27 +158,26 @@ public class KissWheelScreen extends Screen {
         RenderSystem.enableCull();
         RenderSystem.disableBlend();
 
-        // icon and name inside each petal
+        // icon with its name under it, in the middle of each petal
         float band = outer - inner;
         for (int i = 0; i < n; i++) {
             double a = Math.PI * 2 * i / n;
             boolean hot = i == hovered;
             boolean on = enabled(SLICES[i]);
             float grow = hot ? 1.07f : 1f;
-            float r = (inner + band * 0.42f) * grow;
-            float sx = (float) Math.sin(a), sy = (float) -Math.cos(a);
-            float size = band * (hot ? 0.24f : 0.2f);
-            WheelIcons.draw(g, i, cx + sx * r, cy + sy * r - size * 0.15f, size, on ? 1f : 0.35f);
-            float rn = (inner + band * 0.8f) * grow;
-            float room = (float) (rn * Math.PI * 2 / n) * 0.82f;
+            float r = (inner + band * 0.52f) * grow;
+            float px = cx + (float) Math.sin(a) * r, py = cy - (float) Math.cos(a) * r;
+            float size = band * (hot ? 0.2f : 0.17f);
+            WheelIcons.draw(g, i, px, py - size * 0.55f, size, on ? 1f : 0.35f);
+            float room = (float) (r * Math.PI * 2 / n) * 0.7f;
             int color = !on ? 0xFF9A8090 : hot ? 0xFFFFFFFF : 0xFFFFDDE8;
-            text(g, pretty(NAMES[i]), cx + Math.round(sx * rn), cy + Math.round(sy * rn) - 3, room, hot ? 0.95f : 0.8f, color, true);
+            text(g, pretty(NAMES[i]), Math.round(px), Math.round(py + size * 0.9f + 3), room, hot ? 1f : 0.85f, color, true);
         }
 
         // the middle says what you're pointing at
         String title = hovered >= 0 ? NAMES[hovered] : "Pick a kiss";
         String tip = hovered >= 0 ? (enabled(SLICES[hovered]) ? TIPS[hovered] : "Turned off in settings") : "Point at one";
-        float room = (inner - 8) * 2;
+        float room = (inner - 10) * 1.6f;
         WheelIcons.heart(g, cx, cy - 13, inner * 0.16f, 0xFFFF5C93);
         text(g, pretty(title), cx, cy + 1, room, 1.1f, 0xFFB0245A, false);
         text(g, pretty(tip), cx, cy + 13, room, 0.8f, 0xFF9A5A72, false);
