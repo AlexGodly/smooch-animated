@@ -231,7 +231,7 @@ public final class KissAnim {
         public float closer() {
             if (!hasPartner || style == Kisses.BLOW) return 0f;
             // seen from your own eyes, they step in less so their face doesn't fill the screen
-            float g = firstPersonPartner ? Math.max(gap(), 0.72f) + 0.12f : gap();
+            float g = firstPersonPartner ? 1.15f : gap();
             return Mth.clamp((distance - g) / (firstPersonPartner ? 1f : 2f), 0f, 1.4f) * rig().step;
         }
 
@@ -242,7 +242,7 @@ public final class KissAnim {
                 case Kisses.SWEET: return 0.9f;
                 case Kisses.HUG: return 0.78f;
                 case Kisses.CHEEK: return 0.72f;
-                case Kisses.DIP: return 0.68f;
+                case Kisses.DIP: return 0.6f;
                 case Kisses.FACE_HOLD: return 0.86f;
                 case Kisses.FOREHEAD: return 0.98f;
                 case Kisses.TOGETHER: return 0.88f;

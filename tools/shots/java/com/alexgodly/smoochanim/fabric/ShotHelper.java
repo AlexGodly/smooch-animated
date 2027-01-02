@@ -33,6 +33,7 @@ public class ShotHelper implements ClientModInitializer {
                 wheel = -1;
             } else if (wheel >= 0) {
                 com.alexgodly.smoochanim.client.KissWheelScreen.pinned = true;
+                com.alexgodly.smoochanim.client.KissWheelScreen.testHover = wheel;
                 if (!(mc.screen instanceof com.alexgodly.smoochanim.client.KissWheelScreen)) {
                     mc.setScreen(new com.alexgodly.smoochanim.client.KissWheelScreen(com.mojang.blaze3d.platform.InputConstants.getKey("key.keyboard.r")));
                 }

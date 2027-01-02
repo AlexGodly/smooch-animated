@@ -41,6 +41,8 @@ public class KissWheelScreen extends Screen {
     private final InputConstants.Key key;
     /** Stays open without the key held (used to take screenshots of it). */
     public static boolean pinned;
+    /** Slice to show as pointed at (tests only), -1 = follow the mouse. */
+    public static int testHover = -1;
     private int hovered = -1;
     private float open;   // 0..1 opening animation
     private long opened;
@@ -117,8 +119,8 @@ public class KissWheelScreen extends Screen {
         open = Math.min(1f, (System.currentTimeMillis() - opened) / 160f);
         float ease = 1f - (1f - open) * (1f - open) * (1f - open);
         int cx = width / 2, cy = height / 2;
-        float outer = Math.min(width, height) * 0.36f * (0.7f + 0.3f * ease);
-        float inner = outer * 0.38f;
+        float outer = Math.min(width, height) * 0.38f * (0.7f + 0.3f * ease);
+        float inner = outer * 0.44f;
         int n = SLICES.length;
 
         double dx = mx - cx, dy = my - cy;
@@ -128,6 +130,7 @@ public class KissWheelScreen extends Screen {
             if (a < 0) a += Math.PI * 2;
             hovered = (int) Math.floor((a + Math.PI / n) / (Math.PI * 2 / n)) % n;
         }
+        if (testHover >= 0) hovered = testHover;
 
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
@@ -155,31 +158,46 @@ public class KissWheelScreen extends Screen {
         RenderSystem.enableCull();
         RenderSystem.disableBlend();
 
-        // icons and names on the petals
+        // icons on the petals, names just outside the ring
+        int scale = outer > 150 ? 3 : 2;
         for (int i = 0; i < n; i++) {
             double a = Math.PI * 2 * i / n;
-            float r = (inner + outer) / 2f * (i == hovered ? 1.04f : 1f);
-            int ix = cx + (int) (Math.sin(a) * r);
-            int iy = cy - (int) (Math.cos(a) * r);
-            int scale = outer > 110 ? 3 : 2;
-            WheelIcons.draw(g, i, ix, iy - 6, scale, enabled(SLICES[i]) ? 1f : 0.35f);
+            boolean hot = i == hovered;
+            float r = (inner + outer) / 2f * (hot ? 1.05f : 1f);
+            int ix = cx + Math.round((float) Math.sin(a) * r);
+            int iy = cy - Math.round((float) Math.cos(a) * r);
+            WheelIcons.draw(g, i, ix, iy, hot ? scale + 1 : scale, enabled(SLICES[i]) ? 1f : 0.35f);
             String name = NAMES[i];
-            int color = !enabled(SLICES[i]) ? 0xFF8A7080 : i == hovered ? 0xFFFFFFFF : 0xFFFFD6E4;
-            g.drawString(font, name, ix - font.width(name) / 2, iy + 6 * scale - 2, color, true);
+            int color = !enabled(SLICES[i]) ? 0xFF8A7080 : hot ? 0xFFFFFFFF : 0xFFFFD6E4;
+            float rl = outer * (hot ? 1.07f : 1f) + 8;
+            float sx = (float) Math.sin(a), sy = (float) -Math.cos(a);
+            int lx = cx + Math.round(sx * rl), ly = cy + Math.round(sy * rl) - 4;
+            int w = font.width(name);
+            int tx = sx > 0.3f ? lx : sx < -0.3f ? lx - w : lx - w / 2;
+            if (sy < -0.7f) ly -= 6;
+            if (sy > 0.7f) ly += 2;
+            g.drawString(font, name, tx, ly, color, true);
         }
 
         // the middle says what you're pointing at
         String title = hovered >= 0 ? NAMES[hovered] : "Pick a kiss";
-        String tip = hovered >= 0 ? (enabled(SLICES[hovered]) ? TIPS[hovered] : "Turned off in settings") : "Let go to cancel";
-        WheelIcons.heart(g, cx, cy - 14, 2, 0xFFFF5C93);
-        g.drawString(font, title, cx - font.width(title) / 2, cy + 2, 0xFFB0245A, false);
-        g.pose().pushPose();
-        g.pose().translate(cx, cy + 14, 0);
-        g.pose().scale(0.75f, 0.75f, 1f);
-        g.drawString(font, tip, -font.width(tip) / 2, 0, 0xFF9A5A72, false);
-        g.pose().popPose();
+        String tip = hovered >= 0 ? (enabled(SLICES[hovered]) ? TIPS[hovered] : "Turned off in settings") : "Point at one";
+        float room = (inner - 8) * 2;
+        WheelIcons.heart(g, cx, cy - 12, 2, 0xFFFF5C93);
+        text(g, title, cx, cy, room, 1f, 0xFFB0245A);
+        text(g, tip, cx, cy + 11, room, 0.7f, 0xFF9A5A72);
         String hint = "Let go to kiss · Right-click to cancel";
-        g.drawString(font, hint, cx - font.width(hint) / 2, (int) (cy + outer * 1.07f + 10), 0xFFFFE3EC, true);
+        g.drawString(font, hint, cx - font.width(hint) / 2, (int) (cy + outer * 1.07f + 22), 0xFFFFE3EC, true);
+    }
+
+    /** Centered text, shrunk to fit the width. */
+    private void text(GuiGraphics g, String s, int cx, int y, float room, float scale, int color) {
+        float k = Math.min(scale, room / Math.max(1, font.width(s)));
+        g.pose().pushPose();
+        g.pose().translate(cx, y, 0);
+        g.pose().scale(k, k, 1f);
+        g.drawString(font, s, -font.width(s) / 2, 0, color, false);
+        g.pose().popPose();
     }
 
     /** A piece of a ring between two angles (0 at the top, clockwise), made of triangles. */
