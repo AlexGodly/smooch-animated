@@ -21,6 +21,7 @@ public final class KissAnim {
     static final class Entry {
         int partner;
         int style;
+        int variant;
         boolean initiator;
         long start;
         long end;
@@ -33,20 +34,22 @@ public final class KissAnim {
     private KissAnim() {}
 
     /** Called when the server says {@code player} kisses {@code partner} (partner -1: a blown kiss with nobody in front). */
-    public static void start(int player, int partner, int style, int duration) {
-        put(player, partner, style, true, duration);
-        if (partner >= 0 && style != Kisses.BLOW) put(partner, player, style, false, duration);
+    public static void start(int player, int partner, int packed, int duration) {
+        int style = Kisses.style(packed), variant = Kisses.variant(packed);
+        put(player, partner, style, variant, true, duration);
+        if (partner >= 0 && style != Kisses.BLOW) put(partner, player, style, variant, false, duration);
     }
 
-    private static void put(int id, int partner, int style, boolean initiator, int duration) {
+    private static void put(int id, int partner, int style, int variant, boolean initiator, int duration) {
         Entry e = ACTIVE.get(id);
-        if (e != null && e.partner == partner && e.style == style && style != Kisses.BLOW && e.end + FADE > ticks) {
+        if (e != null && e.partner == partner && e.style == style && e.variant == variant && style != Kisses.BLOW && e.end + FADE > ticks) {
             e.end = Math.max(e.end, ticks + duration);   // still kissing: keep going
             return;
         }
         e = new Entry();
         e.partner = partner;
         e.style = style;
+        e.variant = variant;
         e.initiator = initiator;
         e.start = ticks;
         e.end = ticks + duration;
@@ -135,20 +138,28 @@ public final class KissAnim {
                 mid.z + (Math.random() - 0.5) * 0.5, 0, 0.02, 0);
     }
 
-    /** First person: turn your view smoothly toward your partner. */
+    /**
+     * First person: turn your view gently toward your partner during the lead-in, then leave the mouse alone.
+     * Skipped when you're standing almost inside each other, where the direction would jump around.
+     */
     private static void camera(Minecraft mc) {
         Player me = mc.player;
         if (me == null || !SmoochConfig.get().smoothCamera) return;
         Entry e = ACTIVE.get(me.getId());
         if (e == null || e.style == Kisses.BLOW || e.partner < 0 || ticks > e.end) return;
+        long age = ticks - e.start;
+        if (age > 14) return;
         Entity other = mc.level.getEntity(e.partner);
         if (other == null) return;
         Vec3 d = other.getEyePosition().subtract(me.getEyePosition());
+        double horiz = Math.sqrt(d.x * d.x + d.z * d.z);
+        if (horiz < 0.45) return;
         float yaw = (float) (Mth.atan2(d.z, d.x) * Mth.RAD_TO_DEG) - 90f;
-        float pitch = (float) (-Mth.atan2(d.y, Math.sqrt(d.x * d.x + d.z * d.z)) * Mth.RAD_TO_DEG);
-        float k = ticks - e.start < FADE ? 0.3f : 0.15f;
-        me.setYRot(me.getYRot() + Mth.wrapDegrees(yaw - me.getYRot()) * k);
-        me.setXRot(Mth.clamp(me.getXRot() + (pitch - me.getXRot()) * k, -90f, 90f));
+        float pitch = (float) (-Mth.atan2(d.y, horiz) * Mth.RAD_TO_DEG);
+        float k = 0.22f;
+        float dy = Mth.wrapDegrees(yaw - me.getYRot());
+        me.setYRot(me.getYRot() + Mth.clamp(dy * k, -12f, 12f));
+        me.setXRot(Mth.clamp(me.getXRot() + Mth.clamp((pitch - me.getXRot()) * k, -8f, 8f), -60f, 60f));
         me.setYHeadRot(me.getYRot());
     }
 
@@ -166,9 +177,13 @@ public final class KissAnim {
         Pose p = new Pose();
         p.weight = w;
         p.style = e.style;
+        p.variant = e.variant;
         p.initiator = e.initiator;
         p.time = now - e.start;
         Entity other = e.partner >= 0 && self.level() != null ? self.level().getEntity(e.partner) : null;
+        Minecraft mc = Minecraft.getInstance();
+        // we're kissing this player and looking through our own eyes: pose them so it looks right from up close
+        p.firstPersonPartner = other != null && other == mc.getCameraEntity() && mc.options.getCameraType().isFirstPerson();
         if (other != null) {
             Vec3 a = self.getPosition(partialTick);
             Vec3 b = other.getPosition(partialTick);
@@ -192,9 +207,12 @@ public final class KissAnim {
     public static final class Pose {
         public float weight;
         public int style;
+        public int variant;
         public boolean initiator;
         public float time;
         public boolean hasPartner;
+        /** The viewer is this player's partner, in first person. */
+        public boolean firstPersonPartner;
         /** World yaw that faces the partner. */
         public float faceYaw;
         /** Radians, head pitch that looks at the partner's eyes. */
@@ -205,14 +223,16 @@ public final class KissAnim {
 
         /** The body animation for this frame. */
         public KissPoses.Rig rig() {
-            if (rig == null) rig = KissPoses.rig(style, initiator, time);
+            if (rig == null) rig = KissPoses.rig(style, variant, initiator, time, firstPersonPartner);
             return rig;
         }
 
         /** Blocks to slide toward the partner so the faces just meet (visual only). */
         public float closer() {
             if (!hasPartner || style == Kisses.BLOW) return 0f;
-            return Mth.clamp((distance - gap()) / 2f, 0f, 1.4f) * rig().step;
+            // seen from your own eyes, they step in less so their face doesn't fill the screen
+            float g = firstPersonPartner ? Math.max(gap(), 0.72f) + 0.12f : gap();
+            return Mth.clamp((distance - g) / (firstPersonPartner ? 1f : 2f), 0f, 1.4f) * rig().step;
         }
 
         /** Distance between the two players' feet once they've stepped in. Heads are half a block deep and

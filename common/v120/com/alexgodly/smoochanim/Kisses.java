@@ -20,6 +20,22 @@ public final class Kisses {
     public static final int BLOW_TICKS = 36;
     /** Tick of the blow kiss when the hand throws the kiss. */
     public static final int BLOW_RELEASE = 13;
+    /** Each kiss has this many versions, picked at random. */
+    public static final int VARIANTS = 3;
+
+    /** Style and version in one number, for the animation packet. */
+    public static int pack(int style, int variant) {
+        return style | (variant << 4);
+    }
+
+    public static int style(int packed) {
+        return packed & 15;
+    }
+
+    public static int variant(int packed) {
+        return (packed >> 4) & 15;
+    }
+
     /** Ticks two kisses may be apart and still count as kissing at the same time. */
     public static final int TOGETHER_WINDOW = 12;
 

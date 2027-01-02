@@ -13,7 +13,7 @@ import net.minecraft.server.level.ServerPlayer;
 
 import java.util.Arrays;
 
-/** /kiss <player> [style] and /blowkiss <player>. */
+/** /kiss <player> [style] [version] and /blowkiss <player>. */
 public final class SmoochCommands {
     private SmoochCommands() {}
 
@@ -23,7 +23,16 @@ public final class SmoochCommands {
                         .executes(c -> kiss(c, -1))
                         .then(Commands.argument("style", StringArgumentType.word())
                                 .suggests((c, b) -> SharedSuggestionProvider.suggest(Arrays.copyOf(Kisses.KEYS, Kisses.COUNT), b))
-                                .executes(c -> kiss(c, style(StringArgumentType.getString(c, "style")))))));
+                                .executes(c -> kiss(c, style(StringArgumentType.getString(c, "style"))))
+                                .then(Commands.argument("version", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, Kisses.VARIANTS))
+                                        .executes(c -> {
+                                            KissHandler.forcedVariant = com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "version") - 1;
+                                            try {
+                                                return kiss(c, style(StringArgumentType.getString(c, "style")));
+                                            } finally {
+                                                KissHandler.forcedVariant = -1;
+                                            }
+                                        })))));
         d.register(Commands.literal("blowkiss")
                 .executes(c -> {
                     KissHandler.onBlow(c.getSource().getPlayerOrException());

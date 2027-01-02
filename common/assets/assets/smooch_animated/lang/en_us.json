@@ -59,5 +59,7 @@
   "config.smooch_animated.showAnimations": "Show animations",
   "commands.smooch_animated.self": "You can't kiss yourself!",
   "commands.smooch_animated.too_far": "%s is too far away to kiss",
-  "message.smooch_animated.together": "💞 You kissed at the same time!"
+  "message.smooch_animated.together": "💞 You kissed at the same time!",
+  "key.smooch_animated.wheel": "Kiss wheel (hold)",
+  "screen.smooch_animated.wheel": "Kiss wheel"
 }

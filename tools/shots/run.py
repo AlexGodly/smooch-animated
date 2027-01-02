@@ -60,19 +60,13 @@ views = {"profile": f"{mid} -59.8 2.7 180 3", "behind_alice": "-2.0 -59.8 0.35 -
          "close": f"{mid} -59.75 1.7 180 0", "top": f"{mid} -57.4 1.3 180 55", "far": f"{mid} -59.4 6 180 4"}
 def shot(name):
     cmd("tellraw Watcher {\"text\":\"[SHOT] " + name + "\"}", 2.5)
-# each kiss: the lead-in, then settled into it, from the side and from behind Bob
+# every kiss in every version, settled into it, from the side
 for style in ["sweet", "hug", "cheek", "dip", "face_hold", "forehead"]:
-    cmd(f"tp Watcher {views['profile']}", 3)
-    cmd(f"execute as Alice run kiss Bob {style}", 0.15)
-    shot(f"{style}_1_leadin")
-    time.sleep(1.2)
-    shot(f"{style}_2_profile")
-    cmd(f"tp Watcher {views['behind_bob']}", 2.0)
-    shot(f"{style}_3_behind_bob")
-    if style == "hug":
-        cmd(f"tp Watcher {views['top']}", 2.0)
-        shot("hug_4_top")
-    time.sleep(6)
+    cmd(f"tp Watcher {views['profile']}", 2)
+    for v in (1, 2, 3):
+        cmd(f"execute as Alice run kiss Bob {style} {v}", 1.5)
+        shot(f"{style}_v{v}")
+        time.sleep(7.5)
 # kissing at the same time
 cmd(f"tp Watcher {views['profile']}", 3)
 cmd("execute as Alice run kiss Bob", 0.1)
@@ -90,12 +84,23 @@ for name, wait in [("blow_1_lips", 0.25), ("blow_2_mwah", 0.5), ("blow_3_throw",
     cmd("execute as Alice run blowkiss Bob", wait)
     cmd("tellraw Watcher {\"text\":\"[SHOT] " + name + "\"}", 0.1)
     time.sleep(3)
-# first person: the watcher kisses Bob
+# first person: the watcher kisses Bob, and Bob kisses the watcher
 cmd("gamemode creative Watcher"); cmd("tp Bob 1.6 -60 0 90 0", 1)
-cmd("tp Watcher 0 -60 0 -60 15", 3)
-cmd("execute as Watcher run kiss Bob hug", 2.5)
-shot("pov_watcher")
-time.sleep(3)
+for style in ["sweet", "hug", "dip", "face_hold"]:
+    cmd("tp Watcher 0 -60 0 -90 0", 3)
+    cmd(f"execute as Watcher run kiss Bob {style} 1", 2.0)
+    shot(f"pov_{style}_mine")
+    time.sleep(8)
+    cmd("tp Watcher 0 -60 0 -90 0", 2)
+    cmd(f"execute as Bob run kiss Watcher {style} 1", 2.0)
+    shot(f"pov_{style}_theirs")
+    time.sleep(8)
+# the kiss wheel, pointing at a few slices
+cmd("tp Watcher 0 -60 0 -90 0", 2)
+for n in (0, 1, 6, 7):
+    cmd("tellraw Watcher {\"text\":\"[WHEEL] " + str(n) + "\"}", 1.2)
+    shot(f"wheel_{n}")
+cmd("tellraw Watcher {\"text\":\"[CLOSE]\"}", 1)
 cli.terminate(); cmd("stop", 5); srv.wait(60)
 shots = f"{run}/screenshots"
 print("SHOTS", sorted(os.listdir(shots)) if os.path.isdir(shots) else "none")

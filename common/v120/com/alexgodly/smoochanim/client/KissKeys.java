@@ -17,6 +17,8 @@ public final class KissKeys {
     public static final KeyMapping RANDOM = new KeyMapping("key.smooch_animated.kiss", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_K, CATEGORY);
     public static final KeyMapping FAVORITE = new KeyMapping("key.smooch_animated.favorite", InputConstants.Type.KEYSYM, InputConstants.UNKNOWN.getValue(), CATEGORY);
     public static final KeyMapping BLOW = new KeyMapping("key.smooch_animated.blow", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_J, CATEGORY);
+    /** Hold to open the kiss wheel, let go to do the one you point at. */
+    public static final KeyMapping WHEEL = new KeyMapping("key.smooch_animated.wheel", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_R, CATEGORY);
     public static final KeyMapping[] EACH = new KeyMapping[Kisses.COUNT];
 
     static {
@@ -37,6 +39,7 @@ public final class KissKeys {
 
     public static List<KeyMapping> all() {
         List<KeyMapping> list = new ArrayList<>();
+        list.add(WHEEL);
         list.add(RANDOM);
         list.add(FAVORITE);
         list.add(BLOW);
@@ -52,6 +55,9 @@ public final class KissKeys {
             else KissAnim.clear();
         }
         if (mc.player == null) return;
+        while (WHEEL.consumeClick()) {
+            if (mc.screen == null) mc.setScreen(new KissWheelScreen(InputConstants.getKey(WHEEL.saveString())));
+        }
         while (RANDOM.consumeClick()) SEND.send(Smooch.ACTION_KISS, -1, 0);
         while (FAVORITE.consumeClick()) SEND.send(Smooch.ACTION_KISS, SmoochConfig.get().favoriteKiss, 0);
         while (BLOW.consumeClick()) SEND.send(Smooch.ACTION_BLOW, 0, 0);

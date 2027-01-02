@@ -28,6 +28,8 @@ public final class KissHandler {
     private static final Map<UUID, Integer> lastStyle = new HashMap<>();
     private static final Map<UUID, Long> blowCooldownUntil = new HashMap<>();
     /** Who each player last kissed, and when (game time). */
+    /** Set by /kiss <player> <style> <version> for the kiss it starts; -1 = random version. */
+    static int forcedVariant = -1;
     private static final Map<UUID, UUID> lastKissed = new HashMap<>();
     private static final Map<UUID, Long> lastKissAt = new HashMap<>();
     /** Kiss each player picked as favorite, and whether crouch-kissing should use it (sent by their client). */
@@ -118,7 +120,8 @@ public final class KissHandler {
         long now = level.getGameTime();
         if (blowCooldownUntil.getOrDefault(player.getUUID(), 0L) > now) return;
         blowCooldownUntil.put(player.getUUID(), now + Kisses.BLOW_TICKS);
-        Smooch.ANIMATE.send(player, player.getId(), target == null ? -1 : target.getId(), Kisses.BLOW, Kisses.BLOW_TICKS);
+        Smooch.ANIMATE.send(player, player.getId(), target == null ? -1 : target.getId(),
+                Kisses.pack(Kisses.BLOW, level.random.nextInt(Kisses.VARIANTS)), Kisses.BLOW_TICKS);
         if (cfg.sounds) {
             level.playSound(null, player.getX(), player.getEyeY(), player.getZ(), Smooch.KISS.get(), SoundSource.PLAYERS, 0.8F, 1.2F);
         }
@@ -178,8 +181,10 @@ public final class KissHandler {
             return;
         }
         int style = pick(wanted, cfg);
-        lastStyle.put(player.getUUID(), style);
-        Smooch.ANIMATE.send(player, player.getId(), target.getId(), style, cfg.animationTicks());
+        // every kiss comes in a few versions; all players see the same one
+        int packed = Kisses.pack(style, forcedVariant >= 0 ? forcedVariant : level.random.nextInt(Kisses.VARIANTS));
+        lastStyle.put(player.getUUID(), packed);
+        Smooch.ANIMATE.send(player, player.getId(), target.getId(), packed, cfg.animationTicks());
         if (cfg.heartsOnKiss) {
             hearts(player, target);
             heartTimer.put(player.getUUID(), HOLD_HEART_INTERVAL);
@@ -208,11 +213,12 @@ public final class KissHandler {
     /** Both kissed each other at the same moment: a longer kiss, a burst of hearts and a little chime. */
     private static void kissTogether(ServerPlayer player, ServerPlayer target, SmoochConfig cfg) {
         ServerLevel level = player.serverLevel();
-        lastStyle.put(player.getUUID(), Kisses.TOGETHER);
-        lastStyle.put(target.getUUID(), Kisses.TOGETHER);
+        int packed = Kisses.pack(Kisses.TOGETHER, level.random.nextInt(Kisses.VARIANTS));
+        lastStyle.put(player.getUUID(), packed);
+        lastStyle.put(target.getUUID(), packed);
         lastKissed.remove(player.getUUID());
         lastKissed.remove(target.getUUID());
-        Smooch.ANIMATE.send(player, player.getId(), target.getId(), Kisses.TOGETHER, cfg.animationTicks() * 3 / 2);
+        Smooch.ANIMATE.send(player, player.getId(), target.getId(), packed, cfg.animationTicks() * 3 / 2);
         Vec3 mid = player.getEyePosition().add(target.getEyePosition()).scale(0.5);
         level.sendParticles(ParticleTypes.HEART, mid.x, mid.y + 0.4, mid.z, 10, 0.5, 0.35, 0.5, 0.0);
         if (cfg.sounds) {

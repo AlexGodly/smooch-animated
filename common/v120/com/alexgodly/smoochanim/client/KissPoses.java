@@ -84,7 +84,7 @@ public final class KissPoses {
 
     // ---- the kisses ----
 
-    static Rig rig(int style, boolean initiator, float t) {
+    static Rig rig(int style, int variant, boolean initiator, float t, boolean firstPerson) {
         Rig r = new Rig();
         float in = e(t, 0f, 8f);        // step in
         float reach = spring(t, 3f, 11f); // arms
@@ -92,18 +92,70 @@ public final class KissPoses {
         float breathe = wave(t, 40f, 0f) * hold;
         float sway = wave(t, 56f, initiator ? 0f : 28f) * hold;
         r.step = in;
+        int v = Math.floorMod(variant, Kisses.VARIANTS);
         switch (style) {
-            case Kisses.SWEET: sweet(r, initiator, t, in, reach, hold, breathe, sway); break;
-            case Kisses.HUG: hug(r, initiator, t, in, reach, hold, breathe, sway); break;
-            case Kisses.CHEEK: cheek(r, initiator, t, in, reach, hold, breathe); break;
-            case Kisses.DIP: dip(r, initiator, t, in, reach, hold, breathe); break;
-            case Kisses.FACE_HOLD: faceHold(r, initiator, t, in, reach, hold, breathe, sway); break;
-            case Kisses.FOREHEAD: forehead(r, initiator, t, in, reach, hold, breathe); break;
-            case Kisses.TOGETHER: together(r, initiator, t, in, reach, hold, breathe, sway); break;
-            case Kisses.BLOW: blow(r, t); break;
+            case Kisses.SWEET:
+                if (v == 1) sweetHands(r, initiator, t, in, reach, hold, breathe, sway);
+                else if (v == 2) sweetSwitch(r, initiator, t, in, reach, hold, breathe);
+                else sweet(r, initiator, t, in, reach, hold, breathe, sway);
+                break;
+            case Kisses.HUG:
+                if (v == 1) hugLift(r, initiator, t, in, reach, hold, breathe, sway);
+                else if (v == 2) hugShoulder(r, initiator, t, in, reach, hold, breathe, sway);
+                else hug(r, initiator, t, in, reach, hold, breathe, sway);
+                break;
+            case Kisses.CHEEK:
+                if (v == 1) cheekBoth(r, initiator, t, in, reach, hold, breathe);
+                else if (v == 2) cheekSurprised(r, initiator, t, in, reach, hold, breathe);
+                else cheek(r, initiator, t, in, reach, hold, breathe);
+                break;
+            case Kisses.DIP:
+                if (v == 1) dipDramatic(r, initiator, t, in, reach, hold, breathe);
+                else if (v == 2) dipSide(r, initiator, t, in, reach, hold, breathe);
+                else dip(r, initiator, t, in, reach, hold, breathe);
+                break;
+            case Kisses.FACE_HOLD:
+                if (v == 1) faceHoldWrists(r, initiator, t, in, reach, hold, breathe, sway);
+                else if (v == 2) faceHoldForeheads(r, initiator, t, in, reach, hold, breathe);
+                else faceHold(r, initiator, t, in, reach, hold, breathe, sway);
+                break;
+            case Kisses.FOREHEAD:
+                if (v == 1) foreheadCradle(r, initiator, t, in, reach, hold, breathe);
+                else forehead(r, initiator, t, in, reach, hold, breathe);
+                break;
+            case Kisses.TOGETHER:
+                if (v == 1) togetherTiptoes(r, initiator, t, in, reach, hold, breathe);
+                else together(r, initiator, t, in, reach, hold, breathe, sway);
+                break;
+            case Kisses.BLOW:
+                if (v == 1) blowBoth(r, t);
+                else if (v == 2) blowWave(r, t);
+                else blow(r, t);
+                break;
             default: break;
         }
+        if (firstPerson) closeUp(r);
         return r;
+    }
+
+    /**
+     * Seen through the partner's own eyes from a few inches away: arms that would go around the viewer's neck
+     * would float over this player's head, and leaning back looks like falling away. Keep it all in view.
+     */
+    private static void closeUp(Rig r) {
+        r.rArmX = lowArm(r.rArmX);
+        r.lArmX = lowArm(r.lArmX);
+        if (!Float.isNaN(r.rArmY)) r.rArmY *= 0.7f;
+        if (!Float.isNaN(r.lArmY)) r.lArmY *= 0.7f;
+        r.lean = Mth.clamp(r.lean, -2f, 4f);
+        r.roll *= 0.3f;
+        if (!Float.isNaN(r.headZ)) r.headZ *= 0.5f;
+        if (!Float.isNaN(r.headX)) r.headX = Mth.clamp(r.headX, -0.15f, 0.2f);
+        r.bob = Mth.clamp(r.bob, -0.03f, 0.05f);
+    }
+
+    private static float lowArm(float x) {
+        return Float.isNaN(x) ? x : Math.max(x, -1.3f);
     }
 
     /** Lips meet, one hand comes up to the partner's cheek, the other one goes up on tiptoe with a foot pop. */
@@ -221,6 +273,226 @@ public final class KissPoses {
             r.lLegX = 0.55f * e(t, 11f, 17f);
         }
         r.bob = 0.03f * hold;
+    }
+
+    // ---- second and third versions ----
+
+    /** Holding hands low between them, a slow kiss with a little double peck. */
+    private static void sweetHands(Rig r, boolean init, float t, float in, float reach, float hold, float breathe, float sway) {
+        float peck = e(t, 8f, 10f) - e(t, 12f, 14f) + e(t, 16f, 19f);   // kiss, tiny pull back, kiss again
+        r.lean = mix(in, 0f, 4f) + 3f * peck + breathe * 0.6f;
+        r.roll = sway;
+        r.head(0.05f * hold, 0f, (init ? 0.26f : -0.26f) * in);
+        // both hands reach forward and a little in, meeting the partner's
+        r.right(mix(reach, 0f, -0.75f), mix(reach, 0f, 0.35f), 0f);
+        r.left(mix(reach, 0f, -0.75f), mix(reach, 0f, -0.35f), 0f);
+        if (!init) r.rLegX = 0.5f * e(t, 10f, 15f);
+    }
+
+    /** Kiss tilted one way, a breath apart, then tilted the other way, a hand on the partner's waist. */
+    private static void sweetSwitch(Rig r, boolean init, float t, float in, float reach, float hold, float breathe) {
+        float side = mix(e(t, 18f, 26f), 1f, -1f);
+        float apart = e(t, 16f, 19f) - e(t, 22f, 26f);
+        r.lean = mix(in, 0f, 7f) - 3f * apart + breathe * 0.6f;
+        r.head(0.05f * hold, 0f, (init ? 0.34f : -0.34f) * side * in);
+        if (init) {
+            r.right(mix(reach, 0f, -1.1f), mix(reach, 0f, -0.45f), 0.05f);  // waist
+            r.left(mix(reach, 0f, -1.45f), mix(reach, 0f, 0.4f), -0.05f);  // shoulder
+        } else {
+            r.right(mix(reach, 0f, -1.35f), mix(reach, 0f, -0.35f), 0.05f);
+            r.left(mix(reach, 0f, -1.35f), mix(reach, 0f, 0.35f), -0.05f);
+            r.lLegX = 0.6f * e(t, 8f, 13f);
+        }
+    }
+
+    /** One lifts the other up off their feet, the other's legs swing back, both swaying. */
+    private static void hugLift(Rig r, boolean init, float t, float in, float reach, float hold, float breathe, float sway) {
+        float lift = e(t, 7f, 14f);
+        r.roll = sway * 6f;
+        if (init) {
+            r.lean = mix(in, 0f, -6f * lift + 4f) + breathe * 0.5f;   // leans back a little to lift
+            r.head(0.1f * hold, 0f, 0.25f * in);
+            r.right(mix(reach, 0f, -1.05f), mix(reach, 0f, -0.55f), 0.05f);
+            r.left(mix(reach, 0f, -1.05f), mix(reach, 0f, 0.55f), -0.05f);
+        } else {
+            r.lean = mix(in, 0f, 10f) + breathe;
+            r.bob = 0.28f * lift;
+            r.head(0.15f * hold, 0f, -0.25f * in);
+            r.right(mix(reach, 0f, -2.3f), mix(reach, 0f, -0.45f), 0f);
+            r.left(mix(reach, 0f, -2.3f), mix(reach, 0f, 0.45f), 0f);
+            r.rLegX = 0.55f * lift + 0.08f * wave(t, 20f, 0f) * hold;   // kicking happily
+            r.lLegX = 0.35f * lift - 0.08f * wave(t, 20f, 0f) * hold;
+        }
+    }
+
+    /** A long cosy hug, one resting their cheek on the other's shoulder, rocking slowly. */
+    private static void hugShoulder(Rig r, boolean init, float t, float in, float reach, float hold, float breathe, float sway) {
+        r.roll = wave(t, 70f, 0f) * hold * 5f * (init ? 1f : -1f);
+        r.lean = mix(in, 0f, init ? 5f : 9f) + breathe * 0.8f;
+        if (init) {
+            r.head(0.1f * hold, 0f, 0.2f * in);
+            r.right(mix(reach, 0f, -1.25f), mix(reach, 0f, -0.35f), 0.05f);
+            r.left(mix(reach, 0f, -1.25f), mix(reach, 0f, 0.35f), -0.05f);
+        } else {
+            r.head(0.35f * hold, 0.55f * hold, 0.3f * hold);   // head turned, resting on the shoulder
+            r.right(mix(reach, 0f, -1.6f), mix(reach, 0f, -0.25f), 0.05f);
+            r.left(mix(reach, 0f, -1.6f), mix(reach, 0f, 0.25f), -0.05f);
+        }
+    }
+
+    /** A peck on one cheek, then the other. */
+    private static void cheekBoth(Rig r, boolean init, float t, float in, float reach, float hold, float breathe) {
+        float second = e(t, 14f, 20f);
+        float peck = e(t, 5f, 9f) - e(t, 11f, 14f) + e(t, 18f, 22f);
+        float side = mix(second, 1f, -1f);
+        if (init) {
+            r.lean = 9f * peck + breathe * 0.4f;
+            r.head(0.08f * peck, 0.5f * side * in, 0.1f * side * peck);
+            r.right(mix(reach, 0f, -1.0f), mix(reach, 0f, -0.3f), 0.05f);   // hands on the shoulders
+            r.left(mix(reach, 0f, -1.0f), mix(reach, 0f, 0.3f), -0.05f);
+        } else {
+            r.lean = 1f;
+            r.head(0.1f * hold, -0.5f * side * in, -0.1f * side * hold);
+            r.right(mix(reach, 0f, -0.5f), 0f, 0.05f);
+            r.left(mix(reach, 0f, -0.5f), 0f, -0.05f);
+            r.bob = 0.02f * hold;
+        }
+    }
+
+    /** A quick peck, and the other one's hands fly up to their face with a happy little hop. */
+    private static void cheekSurprised(Rig r, boolean init, float t, float in, float reach, float hold, float breathe) {
+        float peck = e(t, 5f, 8f) - e(t, 11f, 16f);
+        float react = e(t, 9f, 13f);
+        if (init) {
+            r.lean = 11f * peck;
+            r.head(0.1f * peck, 0.5f * in * (1f - 0.6f * react), 0.1f * peck);
+            r.right(-0.2f * in, 0f, 0.05f);
+            r.left(-0.2f * in, 0f, -0.05f);
+            r.rLegX = 0.3f * peck;
+        } else {
+            r.lean = -3f * react + 2f;
+            r.head(-0.1f * react, -0.4f * in * (1f - react), 0f);
+            r.right(mix(react, 0f, -2.2f), mix(react, 0f, 0.5f), 0f);   // hands to the cheeks
+            r.left(mix(react, 0f, -2.2f), mix(react, 0f, -0.5f), 0f);
+            float hop = e(t, 10f, 12f) - e(t, 12f, 15f);
+            r.bob = 0.18f * hop;
+            r.lLegX = 0.4f * hop;
+            r.rLegX = 0.4f * hop;
+        }
+    }
+
+    /** A deep dramatic dip, the dipped one flinging one arm out to the side. */
+    private static void dipDramatic(Rig r, boolean init, float t, float in, float reach, float hold, float breathe) {
+        float dip = e(t, 4f, 18f);
+        if (init) {
+            r.lean = mix(dip, 0f, 20f) + breathe * 0.5f;
+            r.head(0.15f * dip, 0f, 0.25f * in);
+            r.right(mix(reach, 0f, -1.1f), mix(reach, 0f, -0.75f), 0f);
+            r.left(mix(reach, 0f, -0.9f), mix(reach, 0f, 0.65f), 0f);
+            r.rLegX = -0.35f * dip;
+            r.lLegX = 0.3f * dip;
+        } else {
+            r.lean = mix(dip, 0f, -34f) - breathe;
+            r.bob = -0.18f * dip;
+            r.head(-0.25f * dip, 0f, -0.2f * in);
+            r.right(mix(reach, 0f, -2.5f), mix(reach, 0f, -0.45f), 0f);   // around the neck
+            r.left(mix(dip, 0f, -0.4f), 0f, mix(dip, 0f, -1.3f));        // flung out
+            r.lLegX = -0.8f * e(t, 10f, 17f);
+        }
+    }
+
+    /** A slow sideways dip, tilting over to one side together. */
+    private static void dipSide(Rig r, boolean init, float t, float in, float reach, float hold, float breathe) {
+        float dip = e(t, 6f, 18f);
+        r.roll = (init ? 8f : 14f) * dip;
+        if (init) {
+            r.lean = mix(dip, 0f, 9f) + breathe * 0.5f;
+            r.head(0.08f * dip, 0f, 0.35f * in);
+            r.right(mix(reach, 0f, -1.15f), mix(reach, 0f, -0.6f), 0f);
+            r.left(mix(reach, 0f, -1.4f), mix(reach, 0f, 0.5f), 0f);
+        } else {
+            r.lean = mix(dip, 0f, -14f) - breathe * 0.6f;
+            r.bob = -0.06f * dip;
+            r.head(-0.1f * dip, 0f, -0.35f * in);
+            r.right(mix(reach, 0f, -2.4f), mix(reach, 0f, -0.4f), 0f);
+            r.left(mix(reach, 0f, -1.2f), mix(reach, 0f, 0.3f), 0f);
+            r.rLegX = -0.45f * e(t, 9f, 16f);
+        }
+    }
+
+    /** Hands on the face, the other holding the wrists. */
+    private static void faceHoldWrists(Rig r, boolean init, float t, float in, float reach, float hold, float breathe, float sway) {
+        faceHold(r, init, t, in, reach, hold, breathe, sway);
+        if (!init) {
+            r.right(mix(reach, 0f, -1.45f), mix(reach, 0f, -0.15f), 0.1f);
+            r.left(mix(reach, 0f, -1.45f), mix(reach, 0f, 0.15f), -0.1f);
+            r.rLegX = Float.NaN;
+        }
+    }
+
+    /** Foreheads touch first, a long look, then the kiss. */
+    private static void faceHoldForeheads(Rig r, boolean init, float t, float in, float reach, float hold, float breathe) {
+        float touch = e(t, 4f, 9f) - e(t, 18f, 23f);
+        float kiss = e(t, 20f, 25f);
+        r.lean = mix(in, 0f, 5f) + breathe * 0.6f;
+        r.head(0.4f * touch - 0.02f * kiss, 0f, (init ? 0.3f : -0.3f) * kiss);
+        if (init) {
+            r.right(mix(reach, 0f, -1.85f), mix(reach, 0f, -0.3f), 0f);
+            r.left(mix(reach, 0f, -1.85f), mix(reach, 0f, 0.3f), 0f);
+        } else {
+            r.right(mix(reach, 0f, -0.8f), mix(reach, 0f, -0.35f), 0.1f);
+            r.left(mix(reach, 0f, -0.8f), mix(reach, 0f, 0.35f), -0.1f);
+            r.lLegX = 0.5f * e(t, 21f, 27f);
+        }
+    }
+
+    /** Both hands cradle the head for the forehead kiss; the other hugs the waist, cheek to chest. */
+    private static void foreheadCradle(Rig r, boolean init, float t, float in, float reach, float hold, float breathe) {
+        if (init) {
+            r.lean = mix(in, 0f, 1f) + breathe * 0.4f;
+            r.bob = 0.06f * hold;
+            r.head(0.6f * hold, 0f, 0f);
+            r.right(mix(reach, 0f, -2.0f), mix(reach, 0f, -0.45f), 0f);
+            r.left(mix(reach, 0f, -2.0f), mix(reach, 0f, 0.45f), 0f);
+        } else {
+            r.lean = mix(in, 0f, 6f) + breathe * 0.5f;
+            r.bob = -0.08f * hold;
+            r.head(0.4f * hold, 0.3f * hold, 0.1f * hold);
+            r.right(mix(reach, 0f, -1.2f), mix(reach, 0f, -0.2f), 0.1f);
+            r.left(mix(reach, 0f, -1.2f), mix(reach, 0f, 0.2f), -0.1f);
+        }
+    }
+
+    /** Both up on tiptoe, arms around each other's necks, swaying as one. */
+    private static void togetherTiptoes(Rig r, boolean init, float t, float in, float reach, float hold, float breathe) {
+        float rock = wave(t, 36f, 0f) * hold;
+        r.lean = mix(in, 0f, 6f) + breathe * 0.8f;
+        r.roll = rock * 3f * (init ? 1f : -1f);
+        r.bob = 0.05f * hold;
+        r.head(0.05f * hold, 0f, (init ? 0.32f : -0.32f) * in);
+        r.right(mix(reach, 0f, -2.2f), mix(reach, 0f, -0.45f), 0f);
+        r.left(mix(reach, 0f, -2.2f), mix(reach, 0f, 0.45f), 0f);
+        r.rLegX = (init ? 0.5f : 0.2f) * e(t, 9f, 15f);
+        r.lLegX = (init ? 0.2f : 0.5f) * e(t, 11f, 17f);
+    }
+
+    /** Both hands to the lips, then thrown open wide. */
+    private static void blowBoth(Rig r, float t) {
+        blow(r, t);
+        r.lArmX = r.rArmX;
+        r.lArmY = -r.rArmY;
+        r.lArmZ = -r.rArmZ;
+    }
+
+    /** The usual blow, then a happy wave goodbye. */
+    private static void blowWave(Rig r, float t) {
+        blow(r, t);
+        float wave = e(t, Kisses.BLOW_RELEASE + 6f, Kisses.BLOW_RELEASE + 9f) * (1f - e(t, Kisses.BLOW_TICKS - 4f, Kisses.BLOW_TICKS));
+        if (wave > 0f) {
+            r.rArmX = mix(wave, r.rArmX, -2.7f);
+            r.rArmY = mix(wave, r.rArmY, 0f);
+            r.rArmZ = mix(wave, r.rArmZ, 0.35f + 0.3f * wave(t, 6f, 0f));
+        }
     }
 
     /**
