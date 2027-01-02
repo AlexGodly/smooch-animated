@@ -1,7 +1,7 @@
 package com.alexgodly.smoochanim.mixin;
 
 import com.alexgodly.smoochanim.client.KissRender;
-import net.minecraft.client.model.player.PlayerModel;
+import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;

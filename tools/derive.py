@@ -1,7 +1,7 @@
 """Makes the source folders for older versions from newer ones by renaming what changed.
 
 common/v1210 and common/e1210 (1.21.9 and 1.21.10) come from common/v263 and common/e1211:
-only ResourceLocation was renamed to Identifier in 1.21.11. Run again after changing the originals.
+ResourceLocation was renamed to Identifier in 1.21.11, and PlayerModel moved. Run again after changing the originals.
 """
 import os
 import re
@@ -13,6 +13,7 @@ JOBS = [("v263", "v1210", "rl"), ("e1211", "e1210", "rl")]
 
 def rl(text):
     text = text.replace("net.minecraft.resources.Identifier", "net.minecraft.resources.ResourceLocation")
+    text = text.replace("net.minecraft.client.model.player.PlayerModel", "net.minecraft.client.model.PlayerModel")
     return re.sub(r"\bIdentifier\b", "ResourceLocation", text)
 
 
