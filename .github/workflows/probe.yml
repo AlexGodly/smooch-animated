@@ -45,7 +45,7 @@ jobs:
           if [ -n "$GREP" ]; then
             for j in $(cat /tmp/jars.txt); do unzip -Z1 "$j" | grep '\.class$' | sed 's/\.class$//;s#/#.#g' | grep -E "$GREP" || true; done | sort -u >> /tmp/out/result.txt
           fi
-          for c in $CLASSES; do echo "=== $c" >> /tmp/out/result.txt; javap -p -cp "$CP" "$c" >> /tmp/out/result.txt 2>&1; done
+          for c in $CLASSES; do echo "=== $c" >> /tmp/out/result.txt; javap -p -cp "$CP" "$c" >> /tmp/out/result.txt 2>&1 || true; done
           git config user.name "Alex Godly"; git config user.email "AlexGodly@users.noreply.github.com"
           cp /tmp/out/result.txt /tmp/r.txt
           git fetch --depth 1 origin probe && git switch -c p FETCH_HEAD || git switch --orphan p
