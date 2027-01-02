@@ -122,7 +122,7 @@ public final class KissHandler {
         if (blowCooldownUntil.getOrDefault(player.getUUID(), 0L) > now) return;
         blowCooldownUntil.put(player.getUUID(), now + Kisses.BLOW_TICKS);
         Smooch.ANIMATE.send(player, player.getId(), target == null ? -1 : target.getId(),
-                Kisses.pack(Kisses.BLOW, level.random.nextInt(Kisses.VARIANTS)), Kisses.BLOW_TICKS);
+                Kisses.pack(Kisses.BLOW, level.getRandom().nextInt(Kisses.VARIANTS)), Kisses.BLOW_TICKS);
         if (cfg.sounds) {
             level.playSound(null, player.getX(), player.getEyeY(), player.getZ(), Smooch.KISS.get(), SoundSource.PLAYERS, 0.8F, 1.2F);
         }
@@ -207,7 +207,7 @@ public final class KissHandler {
         }
         int style = pick(wanted, cfg);
         // every kiss comes in a few versions; all players see the same one
-        int packed = Kisses.pack(style, forcedVariant >= 0 ? forcedVariant : level.random.nextInt(Kisses.VARIANTS));
+        int packed = Kisses.pack(style, forcedVariant >= 0 ? forcedVariant : level.getRandom().nextInt(Kisses.VARIANTS));
         lastStyle.put(player.getUUID(), packed);
         Smooch.ANIMATE.send(player, player.getId(), target.getId(), packed, cfg.animationTicks());
         if (cfg.heartsOnKiss) {
@@ -238,7 +238,7 @@ public final class KissHandler {
     /** Both kissed each other at the same moment: a longer kiss, a burst of hearts and a little chime. */
     private static void kissTogether(ServerPlayer player, ServerPlayer target, SmoochConfig cfg) {
         ServerLevel level = player.level();
-        int packed = Kisses.pack(Kisses.TOGETHER, level.random.nextInt(Kisses.VARIANTS));
+        int packed = Kisses.pack(Kisses.TOGETHER, level.getRandom().nextInt(Kisses.VARIANTS));
         lastStyle.put(player.getUUID(), packed);
         lastStyle.put(target.getUUID(), packed);
         lastKissed.remove(player.getUUID());
@@ -252,8 +252,8 @@ public final class KissHandler {
             level.playSound(null, mid.x, mid.y, mid.z, Smooch.EFFECTS.get(), SoundSource.PLAYERS, 0.7F, 1.5F);
         }
         net.minecraft.network.chat.Component msg = net.minecraft.network.chat.Component.translatable("message.smooch_animated.together");
-        player.displayClientMessage(msg, true);
-        target.displayClientMessage(msg, true);
+        Compat.overlay(player, msg);
+        Compat.overlay(target, msg);
         // same cooldown as any other kiss
         long now = level.getGameTime();
         long cooldown = cfg.cooldownSeconds * 20L;

@@ -6,7 +6,7 @@ import com.alexgodly.smoochanim.SmoochConfig;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.platform.NativeImage;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -14,7 +14,6 @@ import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FontDescription;
 import net.minecraft.resources.Identifier;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -53,15 +52,18 @@ public class KissWheelScreen extends Screen {
     public void tick() {
         if (pinned) return;
         // let go of the key: do it
-        var window = Minecraft.getInstance().getWindow();
-        boolean down = key.getType() == InputConstants.Type.MOUSE
-                ? GLFW.glfwGetMouseButton(window.handle(), key.getValue()) == GLFW.GLFW_PRESS
-                : InputConstants.isKeyDown(window, key.getValue());
-        if (!down) choose();
+        if (!keyDown()) choose();
+    }
+
+    private boolean keyDown() {
+        // mouse buttons are handled in mouseReleased
+        if (key.getType() == InputConstants.Type.MOUSE) return true;
+        return InputConstants.isKeyDown(key.getValue());
     }
 
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+        if (key.getType() == InputConstants.Type.MOUSE && event.button() == key.getValue()) return true;
         if (event.button() == 0) {
             choose();
             return true;
@@ -74,8 +76,17 @@ public class KissWheelScreen extends Screen {
     }
 
     @Override
+    public boolean mouseReleased(MouseButtonEvent event) {
+        if (!pinned && key.getType() == InputConstants.Type.MOUSE && event.button() == key.getValue()) {
+            choose();
+            return true;
+        }
+        return super.mouseReleased(event);
+    }
+
+    @Override
     public boolean keyReleased(KeyEvent event) {
-        if (key.getType() != InputConstants.Type.MOUSE && event.key() == key.getValue()) {
+        if (!pinned && key.getType() != InputConstants.Type.MOUSE && event.key() == key.getValue()) {
             choose();
             return true;
         }
@@ -99,13 +110,13 @@ public class KissWheelScreen extends Screen {
     }
 
     @Override
-    public void renderBackground(GuiGraphics g, int mx, int my, float partial) {
+    public void extractBackground(GuiGraphicsExtractor g, int mx, int my, float partial) {
         // soft pink glow instead of the usual dark background
         g.fillGradient(0, 0, width, height, 0x30FF6E9A, 0x60401020);
     }
 
     @Override
-    public void render(GuiGraphics g, int mx, int my, float partial) {
+    public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float partial) {
         float open = Math.min(1f, (System.currentTimeMillis() - opened) / 160f);
         float ease = 1f - (1f - open) * (1f - open) * (1f - open);
         int cx = width / 2, cy = height / 2;
@@ -149,7 +160,7 @@ public class KissWheelScreen extends Screen {
         float room = (inner - 10) * 1.6f;
         text(g, pretty(title), cx, cy + 1 * grow, room, 1.1f * grow, 0xFFB0245A, false);
         text(g, pretty(tip), cx, cy + 13 * grow, room, 0.8f * grow, 0xFF9A5A72, false);
-        text(g, pretty("Let go to kiss   ·   Right-click to cancel"), cx, cy + outer * WheelArt.HOT_GROW * grow + 10, width, 1f, 0xFFFFE3EC, true);
+        text(g, pretty("Let go to kiss   \u00b7   Right-click to cancel"), cx, cy + outer * WheelArt.HOT_GROW * grow + 10, width, 1f, 0xFFFFE3EC, true);
     }
 
     /** The painted wheel for this size, painting it in the background the first time. */
@@ -169,33 +180,38 @@ public class KissWheelScreen extends Screen {
         return art;
     }
 
+    private static NativeImage image(WheelArt.Layer l) {
+        NativeImage img = new NativeImage(l.w, l.h, false);
+        for (int y = 0; y < l.h; y++) {
+            for (int x = 0; x < l.w; x++) img.setPixel(x, y, l.argb[y * l.w + x]);
+        }
+        return img;
+    }
+
     private static void upload(WheelArt.Art a) {
         var textures = Minecraft.getInstance().getTextureManager();
         if (baseTex != null) textures.release(baseTex);
         for (Identifier id : hotTex) if (id != null) textures.release(id);
         baseTex = Smooch.id("wheel/base");
-        textures.register(baseTex, texture("base", a.base));
+        put(baseTex, "base", a.base);
         for (int i = 0; i < a.hot.length; i++) {
             hotTex[i] = Smooch.id("wheel/hot_" + i);
-            textures.register(hotTex[i], texture("hot_" + i, a.hot[i]));
+            put(hotTex[i], "hot_" + i, a.hot[i]);
         }
     }
 
-    private static DynamicTexture texture(String name, WheelArt.Layer l) {
-        NativeImage img = new NativeImage(l.w, l.h, false);
-        for (int y = 0; y < l.h; y++) {
-            for (int x = 0; x < l.w; x++) img.setPixel(x, y, l.argb[y * l.w + x]);
-        }
-        return new DynamicTexture(() -> "smooch_animated wheel " + name, img);
+    private static void put(Identifier id, String name, WheelArt.Layer l) {
+        Minecraft.getInstance().getTextureManager().register(id,
+                new DynamicTexture(() -> "smooch_animated wheel " + name, image(l)));
     }
 
     /** Centered text, shrunk to fit the width. */
-    private void text(GuiGraphics g, Component s, float cx, float y, float room, float scale, int color, boolean shadow) {
+    private void text(GuiGraphicsExtractor g, Component s, float cx, float y, float room, float scale, int color, boolean shadow) {
         float k = Math.min(scale, room / Math.max(1, font.width(s)));
         g.pose().pushMatrix();
         g.pose().translate(cx, y);
         g.pose().scale(k, k);
-        g.drawString(font, s, -font.width(s) / 2, -4, color, shadow);
+        g.text(font, s, -font.width(s) / 2, -4, color, shadow);
         g.pose().popMatrix();
     }
 

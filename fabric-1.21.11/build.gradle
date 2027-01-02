@@ -17,7 +17,7 @@ loom {
 
 sourceSets {
     main {
-        java.srcDirs '../common/v263', '../common/anim'
+        java.srcDirs '../common/v263', '../common/anim', '../common/e1211'
         resources.srcDirs '../common/assets', '../common/mix1211'
     }
 }

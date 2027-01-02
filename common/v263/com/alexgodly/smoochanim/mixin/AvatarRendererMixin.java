@@ -3,6 +3,7 @@ package com.alexgodly.smoochanim.mixin;
 import com.alexgodly.smoochanim.client.KissAnim;
 import com.alexgodly.smoochanim.client.KissPoses;
 import com.alexgodly.smoochanim.client.KissRender;
+import com.alexgodly.smoochanim.client.ClientCompat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.renderer.entity.player.AvatarRenderer;
@@ -29,11 +30,11 @@ public abstract class AvatarRendererMixin {
         KissPoses.Rig r = p.rig();
         if (p.hasPartner) {
             float turn = Mth.wrapDegrees(p.faceYaw - bodyRot) * p.weight;
-            ps.mulPose(Axis.YP.rotationDegrees(-turn));
+            ClientCompat.rotate(ps, Axis.YP.rotationDegrees(-turn));
             ps.translate(0, 0, -p.closer() * p.weight);   // step in toward each other
         }
         ps.translate(0, r.bob * p.weight, 0);
-        ps.mulPose(Axis.ZP.rotationDegrees(r.roll * p.weight));
-        ps.mulPose(Axis.XP.rotationDegrees(-r.lean * p.weight));
+        ClientCompat.rotate(ps, Axis.ZP.rotationDegrees(r.roll * p.weight));
+        ClientCompat.rotate(ps, Axis.XP.rotationDegrees(-r.lean * p.weight));
     }
 }

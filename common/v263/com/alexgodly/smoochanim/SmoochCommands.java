@@ -6,7 +6,6 @@ import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -22,7 +21,12 @@ public final class SmoochCommands {
                 .then(Commands.argument("player", EntityArgument.player())
                         .executes(c -> kiss(c, -1))
                         .then(Commands.argument("style", StringArgumentType.word())
-                                .suggests((c, b) -> SharedSuggestionProvider.suggest(Arrays.copyOf(Kisses.KEYS, Kisses.COUNT), b))
+                                .suggests((c, b) -> {
+                                    for (String k : Arrays.copyOf(Kisses.KEYS, Kisses.COUNT)) {
+                                        if (k.startsWith(b.getRemainingLowerCase())) b.suggest(k);
+                                    }
+                                    return b.buildFuture();
+                                })
                                 .executes(c -> kiss(c, style(StringArgumentType.getString(c, "style"))))
                                 .then(Commands.argument("version", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, Kisses.VARIANTS))
                                         .executes(c -> {

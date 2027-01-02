@@ -11,7 +11,7 @@ base {
 
 sourceSets {
     main {
-        java.srcDirs '../common/v263', '../common/anim'
+        java.srcDirs '../common/v263', '../common/anim', '../common/e264'
         resources.srcDirs '../common/assets', '../common/mix263'
     }
 }
