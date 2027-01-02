@@ -2,453 +2,403 @@
 ## /home/runner/.gradle/caches/fabric-loom/minecraftMaven/net/minecraft/minecraft-merged-deobf/26.3/minecraft-merged-deobf-26.3.jar
 ## /home/runner/.gradle/caches/fabric-loom/26.3/minecraft-merged.jar
 ## fabric-26.3/.gradle/loom-cache/minecraftMaven/net/minecraft/minecraft-merged-1b0498e74c/26.3/minecraft-merged-1b0498e74c-26.3.jar
-## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-particles-v1/5.0.28+3434d6d95d/6cc6ed92e208a18de25cfbd3e1f42843b6348f49/fabric-particles-v1-5.0.28+3434d6d95d.jar
-## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-particles-v1/5.0.16+b61fef434c/15a871044fd63e02406368f482af6273c5fa8297/fabric-particles-v1-5.0.16+b61fef434c.jar
-## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-key-mapping-api-v1/2.0.8+3434d6d95d/89eb86ef13d05ebc9f725f0c55d9db69abc6fc06/fabric-key-mapping-api-v1-2.0.8+3434d6d95d.jar
-## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-key-mapping-api-v1/2.0.4+e2bdee784c/b098e3e06b71a0fec9d18843ba9327f038b7cd5/fabric-key-mapping-api-v1-2.0.4+e2bdee784c.jar
-## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-events-interaction-v0/5.2.3+07b380be4c/630f31a8db0154aa7a13b0d27fc717916b259b1d/fabric-events-interaction-v0-5.2.3+07b380be4c.jar
-## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-events-interaction-v0/5.3.10+b9b88df45d/df30a753c0bbc8d4ec6b8de231615cb3ac0c398c/fabric-events-interaction-v0-5.3.10+b9b88df45d.jar
-## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-loot-api-v3/3.0.12+00a1fba64c/58ffa00757774d7060115afa05742753ff26c769/fabric-loot-api-v3-3.0.12+00a1fba64c.jar
-## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-loot-api-v3/4.0.9+4068fd645d/f9e786de7c0bbbe75e9910225c242044eb82124e/fabric-loot-api-v3-4.0.9+4068fd645d.jar
-## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-transitive-access-wideners-v1/8.1.17+e2f63d3e5d/eb9aed7b62534cc1d3dd2fc55410656de6ad3673/fabric-transitive-access-wideners-v1-8.1.17+e2f63d3e5d.jar
-## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-transitive-access-wideners-v1/8.1.3+3ff549fb4c/67c48f083ecce18858142e98faa4708e9619432a/fabric-transitive-access-wideners-v1-8.1.3+3ff549fb4c.jar
-## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-renderer-api-v1/17.0.19+79385d0b5d/a8498418afe20d97d1cb7fb640a7f46eb9d337c/fabric-renderer-api-v1-17.0.19+79385d0b5d.jar
-## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-renderer-api-v1/13.0.8+c80601bb4c/804463d615a1c8826e2031f5e40112c29d26536a/fabric-renderer-api-v1-13.0.8+c80601bb4c.jar
-## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-debug-api-v1/1.0.1+c792624d4c/3e65954340d5153face34ee7d2f9b114271bca38/fabric-debug-api-v1-1.0.1+c792624d4c.jar
-## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-debug-api-v1/1.0.5+5af7744b5d/ef466d3f3f8bbf7dc42feac31bc73e7a2fd6c816/fabric-debug-api-v1-1.0.5+5af7744b5d.jar
-## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-message-api-v1/7.1.0+3e5b46335d/2e6186302e0c60f266676656448dea9852800ef4/fabric-message-api-v1-7.1.0+3e5b46335d.jar
-## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-message-api-v1/7.0.5+dae8ce3e4c/6211835e1348e8b9b89defb98a616adb483b8284/fabric-message-api-v1-7.0.5+dae8ce3e4c.jar
-## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-advancement-api-v1/1.0.1+38c7a2d55d/433bdaccc7b06f15ead341420b80052a0b6b644e/fabric-advancement-api-v1-1.0.1+38c7a2d55d.jar
-## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-resource-loader-v0/3.3.27+4fc5413f5d/ec93f58d3518b306cc1a9093ff5d00a3b31cc91/fabric-resource-loader-v0-3.3.27+4fc5413f5d.jar
-## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-resource-loader-v0/3.3.17+4fc5413f4c/c2e496d77853c7fd1f2b3bd00b44e355dc6ba576/fabric-resource-loader-v0-3.3.17+4fc5413f4c.jar
+## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-block-api-v1/1.0.11+1802ada577/d97db47501038574a9b806bf89b1407bed85e134/fabric-block-api-v1-1.0.11+1802ada577.jar
 ## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-block-api-v1/3.1.0+0ae6f9115d/78badf0c664259627830111f2ac0ad2f9f0ff2f7/fabric-block-api-v1-3.1.0+0ae6f9115d.jar
-## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-block-api-v1/3.0.2+ec56b6014c/f5f91f5b317b7acd3014677dd909b55ebc4097b2/fabric-block-api-v1-3.0.2+ec56b6014c.jar
-## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-command-api-v2/3.1.2+fcdff87f5d/69de6c0f1f5926309dad2cd9569027a6d4d99493/fabric-command-api-v2-3.1.2+fcdff87f5d.jar
-## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-command-api-v2/3.0.5+e2bdee784c/d2bfa62e2f489900be2210dfb84458dcdecb75b6/fabric-command-api-v2-3.0.5+e2bdee784c.jar
-## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-resource-conditions-api-v1/6.1.0+83dd0ba34c/9805a98e0e54521c415de025d938dd8b78bc6874/fabric-resource-conditions-api-v1-6.1.0+83dd0ba34c.jar
-## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-resource-conditions-api-v1/6.2.1+fd3b1d565d/28d95be49e5a89f782677a5632ea5e7fd448f972/fabric-resource-conditions-api-v1-6.2.1+fd3b1d565d.jar
-## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-sound-api-v1/2.0.7+3434d6d95d/59e460c1b9e943d662fd0827f0461ff60b7f23d1/fabric-sound-api-v1-2.0.7+3434d6d95d.jar
-## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-sound-api-v1/2.0.4+11a26f314c/b63ce87810bc5aa495cb39be7efd2b07e6772822/fabric-sound-api-v1-2.0.4+11a26f314c.jar
-## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-game-rule-api-v1/4.0.5+d871b99e4c/8b1189ddbfe446bf9468920526ed668db253da65/fabric-game-rule-api-v1-4.0.5+d871b99e4c.jar
-## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-game-rule-api-v1/4.0.10+3434d6d95d/3f73b9e94995f6f8a0d38955b98b67ac8d6bb089/fabric-game-rule-api-v1-4.0.10+3434d6d95d.jar
-## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-transfer-api-v1/8.0.6+357ea7334c/13e5a331abc499be570ea0f0e0c7d6277716ba8d/fabric-transfer-api-v1-8.0.6+357ea7334c.jar
-## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-transfer-api-v1/8.0.27+c8357e785d/8b0597b3d9e8fa1b09c4f1dfb7cbea28ba13aee2/fabric-transfer-api-v1-8.0.27+c8357e785d.jar
-## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-entity-events-v1/5.0.2+e2bdee784c/3f15c7b85c55f03b5d5fa89a48a0eb1dc6461465/fabric-entity-events-v1-5.0.2+e2bdee784c.jar
-## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-entity-events-v1/6.0.4+3434d6d95d/731754a9bdfc6784a41d8fb17cd6c08f58fe31e0/fabric-entity-events-v1-6.0.4+3434d6d95d.jar
-## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-creative-tab-api-v1/5.0.12+a981f2874c/9d33ea9d986f10b8d193f1d5c2278973c3794227/fabric-creative-tab-api-v1-5.0.12+a981f2874c.jar
-## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-creative-tab-api-v1/5.0.22+fcdff87f5d/371df7f8dc913a39cf671333b76f9bae303f081d/fabric-creative-tab-api-v1-5.0.22+fcdff87f5d.jar
-## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-tag-api-v1/2.1.1+371cf5db4c/f409197a792d47b79650bc993948cb5d4b0300c1/fabric-tag-api-v1-2.1.1+371cf5db4c.jar
-## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-tag-api-v1/2.1.11+fcdff87f5d/2c1ea8299e11e952a247fa5306c16258db02d671/fabric-tag-api-v1-2.1.11+fcdff87f5d.jar
-## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-renderer-indigo/8.1.5+1403e82c4c/419cd65d87fbea5c76390d70247695b30d2caf03/fabric-renderer-indigo-8.1.5+1403e82c4c.jar
+## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-renderer-indigo/1.5.2+85287f9f77/9a78c02507ddcbbc0aad418bf12c6412616ee798/fabric-renderer-indigo-1.5.2+85287f9f77.jar
 ## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-renderer-indigo/9.1.27+b9d63e335d/473a7522d4edbcf692d940637be91ef2f7d9507c/fabric-renderer-indigo-9.1.27+b9d63e335d.jar
-## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-recipe-api-v1/10.0.12+b9b88df45d/1bad1851b767eba3c9308a969924c2948e1f7ecf/fabric-recipe-api-v1-10.0.12+b9b88df45d.jar
-=== com.mojang.blaze3d.platform.Window
-Compiled from "Window.java"
-public final class com.mojang.blaze3d.platform.Window implements java.lang.AutoCloseable {
+## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-particles-v1/1.1.2+1802ada577/a4b06570a658b81b805c1c82a53d9affc32a2381/fabric-particles-v1-1.1.2+1802ada577.jar
+## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-particles-v1/5.0.28+3434d6d95d/6cc6ed92e208a18de25cfbd3e1f42843b6348f49/fabric-particles-v1-5.0.28+3434d6d95d.jar
+## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-client-tags-api-v1/1.1.2+1802ada577/37b6aac71a93160e16e570e33b38101e67b4dd2b/fabric-client-tags-api-v1-1.1.2+1802ada577.jar
+## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-transfer-api-v1/3.3.5+8dd72ea377/d8b0aa288e365bf412de76a7c41f6ae706067433/fabric-transfer-api-v1-3.3.5+8dd72ea377.jar
+## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-transfer-api-v1/8.0.27+c8357e785d/8b0597b3d9e8fa1b09c4f1dfb7cbea28ba13aee2/fabric-transfer-api-v1-8.0.27+c8357e785d.jar
+## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-entity-events-v1/6.0.4+3434d6d95d/731754a9bdfc6784a41d8fb17cd6c08f58fe31e0/fabric-entity-events-v1-6.0.4+3434d6d95d.jar
+## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-entity-events-v1/1.6.0+1c78457f77/a985ee9c6974a3f1766d9b58d92f4da758fe8e97/fabric-entity-events-v1-1.6.0+1c78457f77.jar
+## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-serialization-api-v1/2.0.8+bb0d41e65d/234852a5eaea94ebd39a09fc534d3d67dd5ca7a2/fabric-serialization-api-v1-2.0.8+bb0d41e65d.jar
+## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-tag-api-v1/2.1.11+fcdff87f5d/2c1ea8299e11e952a247fa5306c16258db02d671/fabric-tag-api-v1-2.1.11+fcdff87f5d.jar
+## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-api/0.166.2+26.3/65636253571429971f25f5619692e6c1a6362028/fabric-api-0.166.2+26.3.jar
+## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-api/0.92.2+1.20.1/625ee015ee426d9b677382a7bb661383d89c0807/fabric-api-0.92.2+1.20.1.jar
+## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-crash-report-info-v1/1.0.7+fcdff87f5d/a5531952f47841e359bc2ca8cb807add8c76c5c5/fabric-crash-report-info-v1-1.0.7+fcdff87f5d.jar
+## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-crash-report-info-v1/0.2.19+1802ada577/11233ab07b4f7409c4c4885daa778489579055d5/fabric-crash-report-info-v1-0.2.19+1802ada577.jar
+## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-dimensions-v1/5.1.20+5af7744b5d/f2e857615f63474a7e2c77377cfd0e95d991bb12/fabric-dimensions-v1-5.1.20+5af7744b5d.jar
+## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-dimensions-v1/2.1.54+1802ada577/784f8b1a170c5dc9b74677e4928ebc831ff40e8/fabric-dimensions-v1-2.1.54+1802ada577.jar
+## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-api-base/2.0.6+fcdff87f5d/449053de5093613bbdf6d439bedd431a7ad77da2/fabric-api-base-2.0.6+fcdff87f5d.jar
+## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-api-base/0.4.31+1802ada577/4bf042897a95d608e162653592c3532badc647ad/fabric-api-base-0.4.31+1802ada577.jar
+## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-events-lifecycle-v0/0.2.63+df3654b377/a3465ccfd81430ad383889a75f0dbbbb00801aff/fabric-events-lifecycle-v0-0.2.63+df3654b377.jar
+## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-content-registries-v0/4.0.11+1802ada577/3642db0d54d6efe0540816db4311c12cc03cca64/fabric-content-registries-v0-4.0.11+1802ada577.jar
+## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-content-registries-v0/15.0.7+74ed1ea55d/3cd7be6f3d212f15a3a772b071547b92bde00418/fabric-content-registries-v0-15.0.7+74ed1ea55d.jar
+## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-screen-api-v1/2.0.8+1802ada577/c5d84a243cfdbaff0d0b20b300ed11b12cf7451e/fabric-screen-api-v1-2.0.8+1802ada577.jar
+## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-screen-api-v1/5.2.4+48607d035d/43207d0cbe1a0098cc0281b62a9a246f05771f9d/fabric-screen-api-v1-5.2.4+48607d035d.jar
+## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-key-binding-api-v1/1.0.37+1802ada577/c6111a2311a742dae31598a308a1f32166317228/fabric-key-binding-api-v1-1.0.37+1802ada577.jar
+## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-api-lookup-api-v1/1.6.36+1802ada577/ff29d87e8ded236d8c1149521526059dd35a4367/fabric-api-lookup-api-v1-1.6.36+1802ada577.jar
+## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-api-lookup-api-v1/2.0.24+3434d6d95d/29c412a6baf8e69bf71cab6b7a65b5096ff29a3/fabric-api-lookup-api-v1-2.0.24+3434d6d95d.jar
+## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-networking-api-v1/1.3.11+1802ada577/6703d1c46407150165d1a1829182f9f3607d76ca/fabric-networking-api-v1-1.3.11+1802ada577.jar
+## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-networking-api-v1/6.4.1+c58129785d/da15ba8755f95e3ab970a85447a16087f89a4a18/fabric-networking-api-v1-6.4.1+c58129785d.jar
+## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-containers-v0/0.1.64+df3654b377/4bdaf069a77f8b450e16ba8437f02fa3386c9a26/fabric-containers-v0-0.1.64+df3654b377.jar
+## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-convention-tags-v1/1.5.5+1802ada577/d9f5bcb2f8eef8f329d3d49c063aafe856533e8d/fabric-convention-tags-v1-1.5.5+1802ada577.jar
+## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-client-gametest-api-v1/6.0.12+131f8d475d/fbec75ee7a6fec75537edb40f8da950ae2fea3ea/fabric-client-gametest-api-v1-6.0.12+131f8d475d.jar
+## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-sound-api-v1/1.0.13+1802ada577/66897b5f349dbd1e5ca6c7b05e1bef6550a44a8/fabric-sound-api-v1-1.0.13+1802ada577.jar
+## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-sound-api-v1/2.0.7+3434d6d95d/59e460c1b9e943d662fd0827f0461ff60b7f23d1/fabric-sound-api-v1-2.0.7+3434d6d95d.jar
+## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-loot-tables-v1/1.1.45+9e7660c677/1e14274cc18b3e331f84d33e1092781d98ee5bab/fabric-loot-tables-v1-1.1.45+9e7660c677.jar
+## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-command-api-v1/1.2.34+f71b366f77/339e2f11aedb4cbeb2d7936023a17287a36a3852/fabric-command-api-v1-1.2.34+f71b366f77.jar
+## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-renderer-registries-v1/3.2.46+df3654b377/f0460d9662330b967932d8c92f5a0f622d6f40d3/fabric-renderer-registries-v1-3.2.46+df3654b377.jar
+## /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-resource-conditions-api-v1/6.2.1+fd3b1d565d/28d95be49e5a89f782677a5632ea5e7fd448f972/fabric-resource-conditions-api-v1-6.2.1+fd3b1d565d.jar
+=== net.minecraft.client.Minecraft
+Compiled from "Minecraft.java"
+public class net.minecraft.client.Minecraft extends net.minecraft.util.thread.ReentrantBlockableEventLoop<java.lang.Runnable> implements com.mojang.blaze3d.platform.WindowEventHandler {
+  private static net.minecraft.client.Minecraft instance;
   private static final org.slf4j.Logger LOGGER;
-  public static final int MIN_WINDOW_WIDTH;
-  public static final int MIN_WINDOW_HEIGHT;
-  public static final int BASE_WIDTH;
-  public static final int BASE_HEIGHT;
-  private static final int BORDERLESS_FULLSCREEN_PADDING;
-  private final com.mojang.blaze3d.platform.WindowEventHandler eventHandler;
+  private static final com.mojang.jtracy.SectionCategory TRACY_CURRENT_LEVEL;
+  private static final int MAX_TICKS_PER_UPDATE;
+  public static final net.minecraft.resources.Identifier DEFAULT_FONT;
+  private static final net.minecraft.resources.Identifier REGIONAL_COMPLIANCIES;
+  private static final java.util.concurrent.CompletableFuture<net.minecraft.util.Unit> RESOURCE_RELOAD_INITIAL_TASK;
+  public static final java.lang.String UPDATE_DRIVERS_ADVICE;
+  private final long canary;
+  private final java.nio.file.Path resourcePackDirectory;
+  private final java.util.concurrent.CompletableFuture<com.mojang.authlib.services.ProfileResult> profileFuture;
+  private final net.minecraft.client.renderer.texture.TextureManager textureManager;
+  private final net.minecraft.client.renderer.ShaderManager shaderManager;
+  private final com.mojang.datafixers.DataFixer fixerUpper;
   private final com.mojang.blaze3d.platform.MonitorManager monitorManager;
-  private final long handle;
-  private int windowedX;
-  private int windowedY;
-  private int windowedWidth;
-  private int windowedHeight;
-  private java.util.Optional<com.mojang.blaze3d.platform.VideoMode> preferredFullscreenVideoMode;
-  private boolean fullscreenRequested;
-  private boolean fullscreen;
-  private int x;
-  private int y;
-  private int width;
-  private int height;
-  private int framebufferWidth;
-  private int framebufferHeight;
-  private int guiScaledWidth;
-  private int guiScaledHeight;
-  private int guiScale;
-  private java.lang.String errorSection;
-  private boolean dirty;
-  private boolean iconified;
-  private boolean focused;
-  private boolean shouldClose;
-  private java.lang.Runnable closeCallback;
-  private boolean allowCursorChanges;
-  private boolean quitShortcuts;
-  private com.mojang.blaze3d.platform.cursor.CursorType currentCursor;
-  private boolean exclusiveFullscreen;
-  private boolean borderlessFullscreen;
-  public com.mojang.blaze3d.platform.Window(com.mojang.blaze3d.platform.WindowEventHandler, com.mojang.blaze3d.platform.DisplayData, java.lang.String, boolean, java.lang.String, com.mojang.blaze3d.platform.MonitorManager, com.mojang.renderpearl.api.device.GpuBackend);
-  public com.mojang.blaze3d.platform.Window(com.mojang.blaze3d.platform.WindowEventHandler, com.mojang.blaze3d.platform.DisplayData, java.lang.String, boolean, java.lang.String, com.mojang.blaze3d.platform.MonitorManager, com.mojang.renderpearl.api.device.GpuBackend, int);
-  public static java.lang.String getPlatform();
-  private static org.lwjgl.sdl.SDL_Surface createIconSurface(com.mojang.blaze3d.platform.NativeImage);
-  private long createWindow(com.mojang.renderpearl.api.device.GpuBackend, int, int, java.lang.String);
-  public com.mojang.blaze3d.platform.VideoMode getActiveVideoMode();
-  private org.lwjgl.sdl.SDL_DisplayMode getActiveDisplayMode();
-  public boolean shouldClose();
-  public void handleEvent(org.lwjgl.sdl.SDL_Event);
-  private void onDisplayModeChanged(int);
-  private void onQuitRequested();
-  private void updateFullscreenState();
-  private void requestClose();
-  public void setIcon(net.minecraft.server.packs.PackMetadataResources, com.mojang.blaze3d.platform.IconSet) throws java.io.IOException;
-  private void setIcon(java.util.List<net.minecraft.server.packs.resources.IoSupplier<java.io.InputStream>>) throws java.io.IOException;
-  private static org.lwjgl.sdl.SDL_Surface createIconSurface(net.minecraft.server.packs.resources.IoSupplier<java.io.InputStream>, java.util.List<com.mojang.blaze3d.platform.NativeImage>) throws java.io.IOException;
-  public java.lang.String getErrorSection();
-  public void setErrorSection(java.lang.String);
+  private final com.mojang.blaze3d.platform.Window window;
+  private final com.mojang.renderpearl.api.device.GpuSurface windowSurface;
+  private final com.mojang.blaze3d.platform.SDLEventHandler sdlEventHandler;
+  private final com.mojang.blaze3d.platform.TextInputManager textInputManager;
+  private final net.minecraft.client.DeltaTracker$Timer deltaTracker;
+  public final net.minecraft.client.renderer.extract.LevelExtractor levelExtractor;
+  public final net.minecraft.client.renderer.LevelRenderer levelRenderer;
+  private final net.minecraft.client.renderer.entity.EntityRenderDispatcher entityRenderDispatcher;
+  private final net.minecraft.client.renderer.item.ItemModelResolver itemModelResolver;
+  private final net.minecraft.client.renderer.MapRenderer mapRenderer;
+  public final net.minecraft.client.particle.ParticleEngine particleEngine;
+  private final net.minecraft.client.User user;
+  public final net.minecraft.client.gui.Font font;
+  public final net.minecraft.client.gui.Font fontFilterFishy;
+  public final net.minecraft.client.renderer.GameRenderer gameRenderer;
+  public final net.minecraft.client.gui.Gui gui;
+  public final net.minecraft.client.Options options;
+  public final net.minecraft.client.gui.components.debug.DebugScreenEntryList debugEntries;
+  private final net.minecraft.client.HotbarManager hotbarManager;
+  public final net.minecraft.client.MouseHandler mouseHandler;
+  public final net.minecraft.client.KeyboardHandler keyboardHandler;
+  private net.minecraft.client.InputType lastInputType;
+  public final java.io.File gameDirectory;
+  private final java.lang.String launchedVersion;
+  private final java.net.Proxy proxy;
+  private final boolean offlineDeveloperMode;
+  private final net.minecraft.world.level.storage.LevelStorageSource levelSource;
+  private final boolean demo;
+  private final boolean allowsMultiplayer;
+  private final boolean allowsChat;
+  private final net.minecraft.server.packs.resources.ReloadableResourceManager resourceManager;
+  private final net.minecraft.server.packs.VanillaPackResources vanillaPackResources;
+  private final net.minecraft.client.resources.server.DownloadedPackSource downloadedPackSource;
+  private final net.minecraft.server.packs.repository.PackRepository resourcePackRepository;
+  private final net.minecraft.client.resources.language.LanguageManager languageManager;
+  private final net.minecraft.client.color.block.BlockColors blockColors;
+  private final com.mojang.blaze3d.TracyFrameCapture tracyFrameCapture;
+  private final net.minecraft.client.sounds.SoundManager soundManager;
+  private final net.minecraft.client.sounds.MusicManager musicManager;
+  private final net.minecraft.client.gui.font.FontManager fontManager;
+  private final net.minecraft.client.renderer.GpuWarnlistManager gpuWarnlistManager;
+  private final net.minecraft.client.PeriodicNotificationManager regionalCompliancies;
+  private final com.mojang.authlib.minecraft.UserApiService userApiService;
+  private final java.util.concurrent.CompletableFuture<com.mojang.authlib.minecraft.UserApiService$UserProperties> userPropertiesFuture;
+  private final net.minecraft.client.resources.SkinManager skinManager;
+  private final net.minecraft.client.resources.model.sprite.AtlasManager atlasManager;
+  private final net.minecraft.client.resources.model.ModelManager modelManager;
+  private final net.minecraft.client.resources.palette.PalettedTextureManager palettedTextureManager;
+  private final net.minecraft.client.resources.MapTextureManager mapTextureManager;
+  private final net.minecraft.client.tutorial.Tutorial tutorial;
+  private final net.minecraft.client.gui.screens.social.PlayerSocialManager playerSocialManager;
+  private final net.minecraft.client.gui.screens.social.RemoteFriendListUpdateHandler remoteFriendListUpdateHandler;
+  private final net.minecraft.client.renderer.blockentity.BlockEntityRenderDispatcher blockEntityRenderDispatcher;
+  private final net.minecraft.client.telemetry.ClientTelemetryManager telemetryManager;
+  private final net.minecraft.client.multiplayer.ProfileKeyPairManager profileKeyPairManager;
+  private final com.mojang.realmsclient.gui.RealmsDataFetcher realmsDataFetcher;
+  private final net.minecraft.client.quickplay.QuickPlayLog quickPlayLog;
+  private final net.minecraft.server.Services services;
+  private final net.minecraft.client.renderer.PlayerSkinRenderCache playerSkinRenderCache;
+  private final com.mojang.blaze3d.systems.TimerQuery timerQuery;
+  public net.minecraft.client.multiplayer.MultiPlayerGameMode gameMode;
+  public net.minecraft.client.multiplayer.ClientLevel level;
+  public net.minecraft.client.player.LocalPlayer player;
+  private net.minecraft.client.server.IntegratedServer singleplayerServer;
+  private net.minecraft.network.Connection pendingConnection;
+  private boolean isLocalServer;
+  private com.mojang.jtracy.Section tracyLevelSection;
+  public net.minecraft.world.entity.Entity crosshairPickEntity;
+  public net.minecraft.world.phys.HitResult hitResult;
+  private int rightClickDelay;
+  protected int missTime;
+  private volatile boolean pause;
+  private long lastNanoTime;
+  private long lastTime;
+  private int frames;
+  private java.lang.Thread gameThread;
+  private volatile boolean running;
+  private static int fps;
+  private long frameTimeNs;
+  private final com.mojang.blaze3d.platform.FramerateLimitTracker framerateLimitTracker;
+  public boolean multiDrawIndirect;
+  public boolean wireframe;
+  public boolean smartCull;
+  private long lastActiveTime;
+  private java.util.concurrent.CompletableFuture<java.lang.Void> pendingReload;
+  private int fpsPieRenderTicks;
+  private final net.minecraft.util.profiling.ContinuousProfiler fpsPieProfiler;
+  private net.minecraft.util.profiling.metrics.profiling.MetricsRecorder metricsRecorder;
+  private final net.minecraft.client.ResourceLoadStateTracker reloadStateTracker;
+  private long savedCpuDuration;
+  private double gpuUtilization;
+  private final net.minecraft.client.GameNarrator narrator;
+  private net.minecraft.client.multiplayer.chat.report.ReportingContext reportingContext;
+  private final net.minecraft.world.level.validation.DirectoryValidator directoryValidator;
+  private boolean gameLoadFinished;
+  private final long clientStartTimeMs;
+  private long clientTickCount;
+  private final net.minecraft.network.PacketProcessor packetProcessor;
+  private final net.minecraft.gizmos.SimpleGizmoCollector perTickGizmos;
+  private java.util.List<net.minecraft.gizmos.SimpleGizmoCollector$GizmoInstance> drainedLatestTickGizmos;
+  private boolean windowSurfaceNeedsReconfiguring;
+  private boolean surfaceIsInvalid;
+  private com.mojang.renderpearl.api.device.BackendCreationException backendCreationException;
+  public net.minecraft.client.Minecraft(net.minecraft.client.main.GameConfig);
+  public boolean hasShiftDown();
+  public boolean hasControlDown();
+  public boolean hasAltDown();
+  private void onResourceLoadFinished(net.minecraft.client.GameLoadCookie);
+  private void onGameLoadFinished(net.minecraft.client.GameLoadCookie);
+  public boolean isGameLoadFinished();
+  private static boolean countryEqualsISO3(java.lang.Object);
+  public void updateTitle();
+  private java.lang.String createTitle();
+  private static com.mojang.authlib.minecraft.UserApiService createUserApiService(com.mojang.authlib.services.MinecraftServicesDiscoveryService, net.minecraft.client.main.GameConfig);
+  public boolean isOfflineDeveloperMode();
+  public static net.minecraft.util.ModCheck checkModStatus();
+  private void loadCriticalShaders();
+  private void rollbackResourcePacks(java.lang.Throwable, net.minecraft.client.GameLoadCookie);
+  public void clearResourcePacksOnError(java.lang.Throwable, net.minecraft.network.chat.Component, net.minecraft.client.GameLoadCookie);
+  private void abortResourcePackRecovery();
+  private void addResourcePackLoadFailToast(net.minecraft.network.chat.Component);
+  public void triggerResourcePackRecovery(java.lang.Exception);
+  public void run();
+  void updateFontOptions();
+  public java.lang.String getLaunchedVersion();
+  public void delayCrash(net.minecraft.CrashReport);
+  public void emergencySaveAndCrash(net.minecraft.CrashReport);
+  public static void saveReport(java.io.File, net.minecraft.CrashReport);
+  public static int saveReport(java.io.File, net.minecraft.CrashReport, int);
+  public static void crash(net.minecraft.client.Minecraft, java.io.File, net.minecraft.CrashReport, int);
+  public static int saveReportAndShutdownSoundManager(net.minecraft.client.Minecraft, java.io.File, net.minecraft.CrashReport, int);
+  public boolean isEnforceUnicode();
+  public java.util.concurrent.CompletableFuture<java.lang.Void> reloadResourcePacks();
+  private java.util.concurrent.CompletableFuture<java.lang.Void> reloadResourcePacks(boolean, net.minecraft.client.GameLoadCookie);
+  private void selfTest();
+  public net.minecraft.world.level.storage.LevelStorageSource getLevelSource();
+  public void exitWorldAndClose();
   public void close();
-  private void onMove(int, int);
-  private void onResize(int, int);
-  private void onFramebufferResize(int, int);
-  private void refreshFramebufferSize();
-  private int framebufferWidthPadding();
-  public com.mojang.blaze3d.platform.Window$FramebufferSize queryFramebufferSize();
-  private void onFocus(boolean);
-  private void onIconified(boolean);
-  public void updateFullscreenIfChanged();
-  public java.util.Optional<com.mojang.blaze3d.platform.VideoMode> getPreferredFullscreenVideoMode();
-  public void setPreferredFullscreenVideoMode(java.util.Optional<com.mojang.blaze3d.platform.VideoMode>);
-  public void changeFullscreenVideoMode();
-  private void setMode();
-  private void updateWindowMouseGrab();
-  private boolean isWindowFullscreen();
-  public boolean isExclusiveFullscreen();
-  private boolean applyFullscreen();
-  private boolean useBorderlessFullscreenWindow();
-  private boolean applySdlBorderlessFullscreen();
-  private void leaveBorderlessFullscreenWindow();
-  private boolean applyFullscreenMode();
-  private boolean applyExclusiveFullscreen();
-  private boolean applyWindowed();
-  private boolean applyBorderlessFullscreenWindow();
-  private void restoreWindow();
-  private void syncWindow();
-  private boolean setWindowSizeAndPosition(int, int, int, int);
-  private boolean applyBorderlessFullscreen();
-  public void setExclusiveFullscreen(boolean);
-  public void setWindowed(int, int);
-  public int calculateScale(int, boolean);
-  public void setTitle(java.lang.String);
-  public void setWindowMaxSize(int, int);
-  public long handle();
-  public void setFullscreen(boolean);
-  public boolean isIconified();
-  public boolean isFocused();
-  public int getWidth();
-  public void setWidth(int);
-  public int getHeight();
-  public void setHeight(int);
-  public int getScreenWidth();
-  public int getScreenHeight();
-  public int getGuiScaledWidth();
-  public int getGuiScaledHeight();
-  public int getX();
-  public int getY();
-  public int getGuiScale();
-  public void setGuiScale(int);
-  public float getPixelDensity();
-  public com.mojang.blaze3d.platform.Monitor findBestMonitor();
-  public void setWindowCloseCallback(java.lang.Runnable);
-  public void setAllowCursorChanges(boolean);
-  public void setQuitShortcuts(boolean);
-  public void selectCursor(com.mojang.blaze3d.platform.cursor.CursorType);
-  public float getAppropriateLineWidth();
-  private static int allowedWindowMinSize(int, int);
-  static {};
-}
-=== net.minecraft.server.level.ServerPlayer
-Compiled from "ServerPlayer.java"
-public class net.minecraft.server.level.ServerPlayer extends net.minecraft.world.entity.player.Player {
-  private static final org.slf4j.Logger LOGGER;
-  private static final int NEUTRAL_MOB_DEATH_NOTIFICATION_RADII_XZ;
-  private static final int NEUTRAL_MOB_DEATH_NOTIFICATION_RADII_Y;
-  private static final int FLY_STAT_RECORDING_SPEED;
-  public static final double BLOCK_INTERACTION_DISTANCE_VERIFICATION_BUFFER;
-  public static final double ENTITY_INTERACTION_DISTANCE_VERIFICATION_BUFFER;
-  public static final int ENDER_PEARL_TICKET_RADIUS;
-  public static final java.lang.String ENDER_PEARLS_TAG;
-  public static final java.lang.String ENDER_PEARL_DIMENSION_TAG;
-  public static final java.lang.String TAG_DIMENSION;
-  private static final net.minecraft.world.entity.ai.attributes.AttributeModifier CREATIVE_BLOCK_INTERACTION_RANGE_MODIFIER;
-  private static final net.minecraft.world.entity.ai.attributes.AttributeModifier CREATIVE_ENTITY_INTERACTION_RANGE_MODIFIER;
-  private static final net.minecraft.network.chat.Component SPAWN_SET_MESSAGE;
-  private static final net.minecraft.world.entity.ai.attributes.AttributeModifier WAYPOINT_TRANSMIT_RANGE_CROUCH_MODIFIER;
-  private static final boolean DEFAULT_SEEN_CREDITS;
-  private static final boolean DEFAULT_SPAWN_EXTRA_PARTICLES_ON_FALL;
-  public net.minecraft.server.network.ServerGamePacketListenerImpl connection;
-  private final net.minecraft.server.MinecraftServer server;
-  public final net.minecraft.server.level.ServerPlayerGameMode gameMode;
-  private final net.minecraft.server.PlayerAdvancements advancements;
-  private final net.minecraft.stats.ServerStatsCounter stats;
-  private float lastRecordedHealthAndAbsorption;
-  private int lastRecordedFoodLevel;
-  private int lastRecordedAirLevel;
-  private int lastRecordedArmor;
-  private int lastRecordedLevel;
-  private int lastRecordedExperience;
-  private float lastSentHealth;
-  private int lastSentFood;
-  private boolean lastFoodSaturationZero;
-  private int lastSentExp;
-  private net.minecraft.world.entity.player.ChatVisiblity chatVisibility;
-  private net.minecraft.server.level.ParticleStatus particleStatus;
-  private boolean canChatColor;
-  private long lastActionTime;
-  private net.minecraft.world.entity.Entity camera;
-  private boolean isChangingDimension;
-  public boolean seenCredits;
-  private final net.minecraft.stats.ServerRecipeBook recipeBook;
-  private net.minecraft.world.phys.Vec3 levitationStartPos;
-  private int levitationStartTime;
-  private boolean disconnected;
-  private int requestedViewDistance;
-  private java.lang.String language;
-  private net.minecraft.world.phys.Vec3 startingToFallPosition;
-  private net.minecraft.world.phys.Vec3 enteredNetherPosition;
-  private net.minecraft.world.phys.Vec3 enteredLavaOnVehiclePosition;
-  private net.minecraft.world.phys.Vec3 currentExplosionImpactPos;
-  private net.minecraft.world.entity.Entity currentExplosionCause;
-  private net.minecraft.core.SectionPos lastSectionPos;
-  private net.minecraft.server.level.ChunkTrackingView chunkTrackingView;
-  private net.minecraft.server.level.ServerPlayer$RespawnConfig respawnConfig;
-  private final net.minecraft.server.network.TextFilter textFilter;
-  private boolean textFilteringEnabled;
-  private boolean allowsListing;
-  private boolean spawnExtraParticlesOnFall;
-  private net.minecraft.world.entity.monster.warden.WardenSpawnTracker wardenSpawnTracker;
-  private net.minecraft.core.BlockPos raidOmenPosition;
-  private net.minecraft.world.phys.Vec3 lastKnownClientMovement;
-  private net.minecraft.world.entity.player.Input lastClientInput;
-  private final java.util.Set<net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownEnderpearl> enderPearls;
-  private boolean postEffectsDirty;
-  private long timeEntitySatOnShoulder;
-  private net.minecraft.nbt.CompoundTag shoulderEntityLeft;
-  private net.minecraft.nbt.CompoundTag shoulderEntityRight;
-  private final net.minecraft.world.inventory.ContainerSynchronizer containerSynchronizer;
-  private final net.minecraft.world.inventory.ContainerListener containerListener;
-  private net.minecraft.network.chat.RemoteChatSession chatSession;
-  public final java.lang.Object object;
-  private final net.minecraft.commands.CommandSource commandSource;
-  private java.util.Set<net.minecraft.util.debug.DebugSubscription<?>> requestedDebugSubscriptions;
-  private int containerCounter;
-  public boolean wonGame;
-  public net.minecraft.server.level.ServerPlayer(net.minecraft.server.MinecraftServer, net.minecraft.server.level.ServerLevel, com.mojang.authlib.GameProfile, net.minecraft.server.level.ClientInformation);
-  public net.minecraft.core.BlockPos adjustSpawnLocation(net.minecraft.server.level.ServerLevel, net.minecraft.core.BlockPos);
-  protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput);
-  protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput);
-  private void saveParentVehicle(net.minecraft.world.level.storage.ValueOutput);
-  public void loadAndSpawnParentVehicle(net.minecraft.world.level.storage.ValueInput);
-  private void saveEnderPearls(net.minecraft.world.level.storage.ValueOutput);
-  public void loadAndSpawnEnderPearls(net.minecraft.world.level.storage.ValueInput);
-  private void loadAndSpawnEnderPearl(net.minecraft.world.level.storage.ValueInput);
-  public void setExperiencePoints(int);
-  public void setExperienceLevels(int);
-  public void giveExperienceLevels(int);
-  public void onEnchantmentPerformed(net.minecraft.world.item.ItemStack, int);
-  private void initMenu(net.minecraft.world.inventory.AbstractContainerMenu);
-  public void initInventoryMenu();
-  public void onEnterCombat();
-  public void onLeaveCombat();
-  public void onInsideBlock(net.minecraft.world.level.block.state.BlockState);
-  protected net.minecraft.world.item.ItemCooldowns createItemCooldowns();
+  private void runTick(boolean);
+  public void renderFrame(boolean);
+  private void pauseIfInactive();
+  private net.minecraft.util.profiling.ProfilerFiller constructProfiler(boolean, net.minecraft.util.profiling.SingleTickProfiler);
+  private void finishProfilers(boolean, net.minecraft.util.profiling.SingleTickProfiler);
+  public void framebufferSizeChanged();
+  public void resizeGui();
+  public void cursorEntered();
+  public void fullscreenStateChanged(boolean);
+  public int getFps();
+  public long getFrameTimeNs();
+  public void sendLowDiskSpaceWarning();
+  private void emergencySave();
+  public boolean debugClientMetricsStart(java.util.function.Consumer<net.minecraft.network.chat.Component>);
+  private void debugClientMetricsStop();
+  private void debugClientMetricsCancel();
+  private java.nio.file.Path archiveProfilingReport(net.minecraft.SystemReport, java.util.List<java.nio.file.Path>);
+  public void stop();
+  public boolean isRunning();
+  public void pauseGame(boolean);
+  private void continueAttack(boolean);
+  private boolean startAttack();
+  private void startUseItem();
+  public net.minecraft.client.sounds.MusicManager getMusicManager();
   public void tick();
-  private void updatePlayerAttributes();
-  public void doTick();
-  private void synchronizeSpecialItemUpdates(net.minecraft.world.item.ItemStack);
-  protected void tickRegeneration();
-  public void handleShoulderEntities();
-  private void playShoulderEntityAmbientSound(net.minecraft.nbt.CompoundTag);
-  public boolean setEntityOnShoulder(net.minecraft.nbt.CompoundTag);
-  protected void removeEntitiesOnShoulder();
-  private void respawnEntityOnShoulder(net.minecraft.nbt.CompoundTag);
-  public void resetFallDistance();
-  public void trackStartFallingPosition();
-  public void trackEnteredOrExitedLavaOnVehicle();
-  private void updateScoreForCriteria(net.minecraft.world.scores.criteria.ObjectiveCriteria, int);
-  public void die(net.minecraft.world.damagesource.DamageSource);
-  private void tellNeutralMobsThatIDied();
-  public void awardKillScore(net.minecraft.world.entity.Entity, net.minecraft.world.damagesource.DamageSource);
-  private void handleTeamKill(net.minecraft.world.scores.ScoreHolder, net.minecraft.world.scores.ScoreHolder, java.util.Map<net.minecraft.world.scores.TeamColor, net.minecraft.world.scores.criteria.ObjectiveCriteria>);
-  public boolean hurtServer(net.minecraft.server.level.ServerLevel, net.minecraft.world.damagesource.DamageSource, float);
-  public boolean canHarmPlayer(net.minecraft.world.entity.player.Player);
-  private boolean isPvpAllowed();
-  public net.minecraft.world.level.portal.TeleportTransition findRespawnPositionAndUseSpawnBlock(boolean, net.minecraft.world.level.portal.TeleportTransition$PostTeleportTransition);
-  public boolean isReceivingWaypoints();
-  protected void onAttributeUpdated(net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute>);
-  public void sendPostEffects();
-  public boolean addPostEffect(net.minecraft.resources.Identifier);
-  public boolean clearPostEffects();
-  public java.util.List<net.minecraft.resources.Identifier> getPostEffects();
-  public boolean removePostEffect(net.minecraft.resources.Identifier);
-  private static java.util.Optional<net.minecraft.server.level.ServerPlayer$RespawnPosAngle> findRespawnAndUseSpawnBlock(net.minecraft.server.level.ServerLevel, net.minecraft.server.level.ServerPlayer$RespawnConfig, boolean);
-  public void showEndCredits();
-  public net.minecraft.server.level.ServerPlayer teleport(net.minecraft.world.level.portal.TeleportTransition);
-  public void forceSetRotation(float, boolean, float, boolean);
-  private void triggerDimensionChangeTriggers(net.minecraft.server.level.ServerLevel);
-  public boolean broadcastToPlayer(net.minecraft.server.level.ServerPlayer);
-  public void take(net.minecraft.world.entity.Entity, int);
-  public com.mojang.datafixers.util.Either<net.minecraft.world.entity.player.Player$BedSleepingProblem, net.minecraft.util.Unit> startSleepInBed(net.minecraft.world.level.block.AbstractBedBlock, net.minecraft.world.level.block.state.BlockState, net.minecraft.world.attribute.BedRule, net.minecraft.core.BlockPos);
-  public boolean startSleeping(net.minecraft.core.BlockPos);
-  private boolean bedInRange(net.minecraft.core.BlockPos, net.minecraft.core.Direction);
-  private boolean isReachableBedBlock(net.minecraft.core.BlockPos);
-  private boolean bedBlocked(net.minecraft.core.BlockPos, net.minecraft.core.Direction);
-  public void stopSleepInBed(boolean, boolean);
-  public boolean isInvulnerableTo(net.minecraft.server.level.ServerLevel, net.minecraft.world.damagesource.DamageSource);
-  protected void onChangedBlock(net.minecraft.server.level.ServerLevel, net.minecraft.core.BlockPos);
-  protected void checkFallDamage(double, boolean, net.minecraft.world.level.block.state.BlockState, net.minecraft.core.BlockPos);
-  public void onExplosionHit(net.minecraft.world.entity.Entity);
-  protected void pushEntities();
-  public void openTextEdit(net.minecraft.world.level.block.entity.SignBlockEntity, net.minecraft.world.level.block.entity.SignTextSlot);
-  public void openDialog(net.minecraft.core.Holder<net.minecraft.server.dialog.Dialog>);
-  private void nextContainerCounter();
-  public java.util.OptionalInt openMenu(net.minecraft.world.MenuProvider);
-  public void sendMerchantOffers(int, net.minecraft.world.item.trading.MerchantOffers, int, int, boolean, boolean);
-  public void openHorseInventory(net.minecraft.world.entity.animal.equine.AbstractHorse, net.minecraft.world.Container);
-  public void openNautilusInventory(net.minecraft.world.entity.animal.nautilus.AbstractNautilus, net.minecraft.world.Container);
-  public void openItemGui(net.minecraft.world.item.ItemStack, net.minecraft.world.InteractionHand);
-  public void openCommandBlock(net.minecraft.world.level.block.entity.CommandBlockEntity);
-  public void closeContainer();
-  public void doCloseContainer();
-  public void rideTick();
-  public void checkMovementStatistics(double, double, double);
-  private void checkRidingStatistics(double, double, double);
-  private static boolean didNotMove(double, double, double);
-  public void awardStat(net.minecraft.stats.Stat<?>, int);
-  public void resetStat(net.minecraft.stats.Stat<?>);
-  public int awardRecipes(java.util.Collection<net.minecraft.world.item.crafting.RecipeHolder<?>>);
-  public void triggerRecipeCrafted(net.minecraft.world.item.crafting.RecipeHolder<?>, java.util.List<net.minecraft.world.item.ItemStack>);
-  public void awardRecipesByKey(java.util.List<net.minecraft.resources.ResourceKey<net.minecraft.world.item.crafting.Recipe<?>>>);
-  public int resetRecipes(java.util.Collection<net.minecraft.world.item.crafting.RecipeHolder<?>>);
-  public void jumpFromGround();
-  public void giveExperiencePoints(int);
-  public void disconnect();
-  public boolean hasDisconnected();
-  public void resetSentInfo();
-  protected void completeUsingItem();
-  public void lookAt(net.minecraft.commands.arguments.EntityAnchorArgument$Anchor, net.minecraft.world.phys.Vec3);
-  public void lookAt(net.minecraft.commands.arguments.EntityAnchorArgument$Anchor, net.minecraft.world.entity.Entity, net.minecraft.commands.arguments.EntityAnchorArgument$Anchor);
-  public void restoreFrom(net.minecraft.server.level.ServerPlayer, boolean);
-  private void transferInventoryXpAndScore(net.minecraft.world.entity.player.Player);
-  protected void onEffectAdded(net.minecraft.world.effect.MobEffectInstance, net.minecraft.world.entity.Entity);
-  protected void onEffectUpdated(net.minecraft.world.effect.MobEffectInstance, boolean, net.minecraft.world.entity.Entity);
-  protected void onEffectsRemoved(java.util.Collection<net.minecraft.world.effect.MobEffectInstance>);
-  public void teleportTo(double, double, double);
-  public void teleportRelative(double, double, double);
-  public boolean teleportTo(net.minecraft.server.level.ServerLevel, double, double, double, java.util.Set<net.minecraft.world.entity.Relative>, float, float, boolean);
-  public void snapTo(double, double, double);
-  public void crit(net.minecraft.world.entity.Entity);
-  public void magicCrit(net.minecraft.world.entity.Entity);
-  public void onUpdateAbilities();
-  public net.minecraft.server.level.ServerLevel level();
-  public boolean setGameMode(net.minecraft.world.level.GameType);
-  public net.minecraft.world.level.GameType gameMode();
-  public net.minecraft.commands.CommandSource commandSource();
-  public net.minecraft.commands.CommandSourceStack createCommandSourceStack();
-  public void sendSystemMessage(net.minecraft.network.chat.Component);
-  public void sendOverlayMessage(net.minecraft.network.chat.Component);
-  public void sendBuildLimitMessage(boolean, int);
-  public void sendSpawnProtectionMessage(net.minecraft.core.BlockPos);
-  public void sendSystemMessage(net.minecraft.network.chat.Component, boolean);
-  public void sendChatMessage(net.minecraft.network.chat.OutgoingChatMessage, boolean, net.minecraft.network.chat.ChatType$Bound);
-  public java.lang.String getIpAddress();
-  public void updateOptions(net.minecraft.server.level.ClientInformation);
-  public net.minecraft.server.level.ClientInformation clientInformation();
-  public boolean canChatInColor();
-  public net.minecraft.world.entity.player.ChatVisiblity getChatVisibility();
-  private boolean acceptsSystemMessages(boolean);
-  private boolean acceptsChatMessages();
-  public int requestedViewDistance();
-  public void sendServerStatus(net.minecraft.network.protocol.status.ServerStatus);
-  public net.minecraft.server.permissions.PermissionSet permissions();
-  public void resetLastActionTime();
-  public net.minecraft.stats.ServerStatsCounter getStats();
-  public net.minecraft.stats.ServerRecipeBook getRecipeBook();
-  protected void updateInvisibilityStatus();
-  public net.minecraft.world.entity.Entity getCamera();
-  public void setCamera(net.minecraft.world.entity.Entity);
-  protected void processPortalCooldown();
-  public long getLastActionTime();
-  public net.minecraft.network.chat.Component getTabListDisplayName();
-  public int getTabListOrder();
-  public boolean isChangingDimension();
-  public void hasChangedDimension();
-  public net.minecraft.server.PlayerAdvancements getAdvancements();
-  public net.minecraft.server.level.ServerPlayer$RespawnConfig getRespawnConfig();
-  public void copyRespawnPosition(net.minecraft.server.level.ServerPlayer);
-  public void setRespawnPosition(net.minecraft.server.level.ServerPlayer$RespawnConfig, boolean);
-  public net.minecraft.core.SectionPos getLastSectionPos();
-  public void setLastSectionPos(net.minecraft.core.SectionPos);
-  public net.minecraft.server.level.ChunkTrackingView getChunkTrackingView();
-  public void setChunkTrackingView(net.minecraft.server.level.ChunkTrackingView);
-  public net.minecraft.world.entity.item.ItemEntity drop(net.minecraft.world.item.ItemStack, boolean, net.minecraft.util.Prediction);
-  public net.minecraft.server.network.TextFilter getTextFilter();
-  public void setServerLevel(net.minecraft.server.level.ServerLevel);
-  private static net.minecraft.world.level.GameType readPlayerMode(net.minecraft.world.level.storage.ValueInput, java.lang.String);
-  private net.minecraft.world.level.GameType calculateGameModeForNewPlayer(net.minecraft.world.level.GameType);
-  private void storeGameTypes(net.minecraft.world.level.storage.ValueOutput);
+  private boolean isLevelRunningNormally();
+  public boolean isMultiplayerServer();
+  private void handleKeybinds();
+  private java.util.Optional<net.minecraft.core.Holder<net.minecraft.server.dialog.Dialog>> getQuickActionsDialog();
+  public net.minecraft.client.telemetry.ClientTelemetryManager getTelemetryManager();
+  public net.minecraft.util.profiling.metrics.profiling.MetricsRecorder getMetricsRecorder();
+  public double getGpuUtilization();
+  public net.minecraft.client.multiplayer.ProfileKeyPairManager getProfileKeyPairManager();
+  public net.minecraft.client.gui.screens.worldselection.WorldOpenFlows createWorldOpenFlows();
+  public void doWorldLoad(net.minecraft.world.level.storage.LevelStorageSource$LevelStorageAccess, net.minecraft.server.packs.repository.PackRepository, net.minecraft.server.WorldStem, java.util.Optional<net.minecraft.world.level.gamerules.GameRules>, boolean);
+  public void setLevel(net.minecraft.client.multiplayer.ClientLevel);
+  public void disconnectFromWorld(net.minecraft.network.chat.Component);
+  public void disconnectWithSavingScreen();
+  public void disconnectWithProgressScreen();
+  public void disconnectWithProgressScreen(boolean);
+  public void disconnect(net.minecraft.client.gui.screens.Screen, boolean);
+  public void disconnect(net.minecraft.client.gui.screens.Screen, boolean, boolean);
+  public void clearDownloadedResourcePacks();
+  public void clearClientLevel(net.minecraft.client.gui.screens.Screen);
+  public void setScreenAndShow(net.minecraft.client.gui.screens.Screen);
+  private void updateLevelInEngines(net.minecraft.client.multiplayer.ClientLevel);
+  private void updateLevelInEngines(net.minecraft.client.multiplayer.ClientLevel, boolean);
+  private com.mojang.authlib.minecraft.UserApiService$UserProperties userProperties();
+  public boolean telemetryOptInExtra();
+  public boolean extraTelemetryAvailable();
+  public boolean allowsTelemetry();
+  public boolean allowsMultiplayer();
+  public boolean allowsRealms();
+  public boolean friendsEnabled();
+  public boolean handleGlobalKeyPress(com.mojang.blaze3d.platform.InputConstants$Key, boolean);
+  private void toggleFullscreen();
+  private boolean toggleFriendsScreen();
+  public boolean allowFriendRequests();
+  public boolean allowChatOnlyWithFriend();
+  public com.mojang.authlib.minecraft.BanDetails multiplayerBan();
+  public boolean isNameBanned();
+  public boolean isBlocked(java.util.UUID);
+  public boolean isFriendOnlyRestricted(java.util.UUID);
+  private boolean isLocalOrUnknownPlayer(java.util.UUID);
+  public net.minecraft.client.multiplayer.chat.ChatAbilities computeChatAbilities();
+  public final boolean isDemo();
+  public final boolean canSwitchGameMode();
+  public net.minecraft.client.multiplayer.ClientPacketListener getConnection();
+  private void pickBlockOrEntity();
+  public net.minecraft.CrashReport fillReport(net.minecraft.CrashReport);
+  public static void fillReport(net.minecraft.client.Minecraft, net.minecraft.client.resources.language.LanguageManager, java.lang.String, net.minecraft.client.Options, net.minecraft.CrashReport);
+  private static java.lang.String formatSeconds(double);
+  private void fillUptime(net.minecraft.CrashReportCategory);
+  private static net.minecraft.SystemReport fillSystemReport(net.minecraft.SystemReport, net.minecraft.client.Minecraft, net.minecraft.client.resources.language.LanguageManager, java.lang.String, net.minecraft.client.Options);
+  public static net.minecraft.client.Minecraft getInstance();
+  public java.util.concurrent.CompletableFuture<java.lang.Void> delayTextureReload();
+  public void updateReportEnvironment(net.minecraft.client.multiplayer.chat.report.ReportEnvironment);
+  public net.minecraft.client.multiplayer.ServerData getCurrentServer();
+  public boolean isLocalServer();
+  public boolean hasSingleplayerServer();
+  public net.minecraft.client.server.IntegratedServer getSingleplayerServer();
+  public boolean isLocalPlayer(java.util.UUID);
+  public net.minecraft.client.User getUser();
+  public com.mojang.authlib.services.ProfileResult getProfileResult();
+  public com.mojang.authlib.GameProfile getGameProfile();
+  public java.net.Proxy getProxy();
+  public net.minecraft.client.renderer.texture.TextureManager getTextureManager();
+  public net.minecraft.client.renderer.ShaderManager getShaderManager();
+  public net.minecraft.server.packs.resources.ResourceManager getResourceManager();
+  public net.minecraft.server.packs.repository.PackRepository getResourcePackRepository();
+  public net.minecraft.server.packs.VanillaPackResources getVanillaPackResources();
+  public net.minecraft.client.resources.server.DownloadedPackSource getDownloadedPackSource();
+  public java.nio.file.Path getResourcePackDirectory();
+  public net.minecraft.client.resources.language.LanguageManager getLanguageManager();
+  public boolean isPaused();
+  public net.minecraft.client.renderer.GpuWarnlistManager getGpuWarnlistManager();
+  public net.minecraft.client.sounds.SoundManager getSoundManager();
+  public net.minecraft.sounds.Music getSituationalMusic();
+  public float getMusicVolume();
+  public net.minecraft.server.Services services();
+  public net.minecraft.client.resources.SkinManager getSkinManager();
+  public net.minecraft.world.entity.Entity getCameraEntity();
+  public void setCameraEntity(net.minecraft.world.entity.Entity);
+  public boolean shouldEntityAppearGlowing(net.minecraft.world.entity.Entity);
+  public java.lang.Thread getRunningThread();
+  public java.lang.Runnable wrapRunnable(java.lang.Runnable);
+  protected boolean shouldRun(java.lang.Runnable);
+  public net.minecraft.client.renderer.entity.EntityRenderDispatcher getEntityRenderDispatcher();
+  public net.minecraft.client.renderer.blockentity.BlockEntityRenderDispatcher getBlockEntityRenderDispatcher();
+  public net.minecraft.client.renderer.MapRenderer getMapRenderer();
+  public com.mojang.datafixers.DataFixer getFixerUpper();
+  public net.minecraft.client.DeltaTracker getDeltaTracker();
+  public net.minecraft.client.color.block.BlockColors getBlockColors();
+  public boolean showOnlyReducedInfo();
+  public net.minecraft.client.tutorial.Tutorial getTutorial();
+  public boolean isWindowActive();
+  public net.minecraft.client.HotbarManager getHotbarManager();
+  public net.minecraft.client.resources.model.ModelManager getModelManager();
+  public net.minecraft.client.resources.model.sprite.AtlasManager getAtlasManager();
+  public net.minecraft.client.resources.palette.PalettedTextureManager getPalettedTextureManager();
+  public net.minecraft.client.resources.MapTextureManager getMapTextureManager();
+  public net.minecraft.network.chat.Component grabPanoramixScreenshot(java.io.File);
+  public net.minecraft.client.gui.screens.social.PlayerSocialManager getPlayerSocialManager();
+  public com.mojang.blaze3d.platform.Window getWindow();
+  public com.mojang.blaze3d.platform.TextInputManager textInputManager();
+  public void onTextInputFocusChange(net.minecraft.client.gui.components.events.GuiEventListener, boolean);
+  public com.mojang.renderpearl.api.device.GpuSurface windowSurface();
+  public com.mojang.blaze3d.platform.FramerateLimitTracker getFramerateLimitTracker();
+  public net.minecraft.client.gui.components.DebugScreenOverlay getDebugOverlay();
+  public void updateMaxMipLevel(int);
+  public net.minecraft.client.model.geom.EntityModelSet getEntityModels();
   public boolean isTextFilteringEnabled();
-  public boolean shouldFilterMessageTo(net.minecraft.server.level.ServerPlayer);
-  public boolean mayInteract(net.minecraft.server.level.ServerLevel, net.minecraft.core.BlockPos);
-  protected void updateUsingItem(net.minecraft.world.item.ItemStack);
-  public void drop(boolean);
-  public void handleExtraItemsCreatedOnUse(net.minecraft.world.item.ItemStack);
-  public boolean allowsListing();
-  public net.minecraft.world.entity.monster.warden.WardenSpawnTracker getWardenSpawnTracker();
-  public void setSpawnExtraParticlesOnFall(boolean);
-  public void onItemPickup(net.minecraft.world.entity.item.ItemEntity);
-  public void setChatSession(net.minecraft.network.chat.RemoteChatSession);
-  public net.minecraft.network.chat.RemoteChatSession getChatSession();
-  public void indicateDamage(double, double);
-  public boolean startRiding(net.minecraft.world.entity.Entity, boolean, boolean);
-  public void removeVehicle();
-  public net.minecraft.network.protocol.game.CommonPlayerSpawnInfo createCommonSpawnInfo(net.minecraft.server.level.ServerLevel);
-  public void setRaidOmenPosition(net.minecraft.core.BlockPos);
-  public void clearRaidOmenPosition();
-  public net.minecraft.core.BlockPos getRaidOmenPosition();
-  public net.minecraft.world.phys.Vec3 getKnownMovement();
-  public net.minecraft.world.phys.Vec3 getKnownSpeed();
-  public void setKnownMovement(net.minecraft.world.phys.Vec3);
-  protected float getEnchantedDamage(net.minecraft.world.entity.Entity, float, net.minecraft.world.damagesource.DamageSource);
-  public void onEquippedItemBroken(net.minecraft.world.item.ItemStack, net.minecraft.world.entity.EquipmentSlot);
-  public net.minecraft.world.entity.player.Input getLastClientInput();
-  public void setLastClientInput(net.minecraft.world.entity.player.Input);
-  public net.minecraft.world.phys.Vec3 getLastClientMoveIntent();
-  public void registerEnderPearl(net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownEnderpearl);
-  public void deregisterEnderPearl(net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownEnderpearl);
-  public java.util.Set<net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownEnderpearl> getEnderPearls();
-  public net.minecraft.nbt.CompoundTag getShoulderEntityLeft();
-  protected void setShoulderEntityLeft(net.minecraft.nbt.CompoundTag);
-  public net.minecraft.nbt.CompoundTag getShoulderEntityRight();
-  protected void setShoulderEntityRight(net.minecraft.nbt.CompoundTag);
-  public long registerAndUpdateEnderPearlTicket(net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownEnderpearl);
-  public static long placeEnderPearlTicket(net.minecraft.server.level.ServerLevel, net.minecraft.world.level.ChunkPos);
-  public void requestDebugSubscriptions(java.util.Set<net.minecraft.util.debug.DebugSubscription<?>>);
-  public java.util.Set<net.minecraft.util.debug.DebugSubscription<?>> debugSubscriptions();
-  public void swingAndResetAttackStrength(net.minecraft.world.InteractionHand, net.minecraft.world.item.component.SwingAnimation, boolean);
-  public net.minecraft.world.level.Level level();
-  public net.minecraft.world.entity.Entity teleport(net.minecraft.world.level.portal.TeleportTransition);
-  private void lambda$drop$0(net.minecraft.world.entity.player.Inventory, int);
-  private net.minecraft.network.protocol.Packet lambda$sendSystemMessage$0(net.minecraft.network.chat.Component);
-  private java.util.stream.Stream lambda$awardRecipesByKey$0(net.minecraft.resources.ResourceKey);
-  private static void lambda$awardStat$0(int, net.minecraft.world.scores.ScoreAccess);
-  private void lambda$startSleepInBed$1(net.minecraft.world.level.block.AbstractBedBlock, boolean, net.minecraft.util.Unit);
-  private boolean lambda$startSleepInBed$0(net.minecraft.world.entity.monster.Monster);
-  private static net.minecraft.server.level.ServerPlayer$RespawnPosAngle lambda$findRespawnAndUseSpawnBlock$1(net.minecraft.core.BlockPos, net.minecraft.world.phys.Vec3);
-  private static net.minecraft.server.level.ServerPlayer$RespawnPosAngle lambda$findRespawnAndUseSpawnBlock$0(net.minecraft.core.BlockPos, net.minecraft.world.phys.Vec3);
-  private void lambda$tellNeutralMobsThatIDied$1(net.minecraft.world.entity.Mob);
-  private static boolean lambda$tellNeutralMobsThatIDied$0(net.minecraft.world.entity.Mob);
-  private net.minecraft.network.protocol.Packet lambda$die$0(net.minecraft.network.chat.Component);
-  private static net.minecraft.network.chat.Style lambda$die$1(net.minecraft.network.chat.Component, net.minecraft.network.chat.Style);
-  private static void lambda$updateScoreForCriteria$0(int, net.minecraft.world.scores.ScoreAccess);
-  private void lambda$respawnEntityOnShoulder$1(net.minecraft.server.level.ServerLevel, net.minecraft.world.entity.Entity);
-  private static java.lang.String lambda$respawnEntityOnShoulder$0();
-  private static net.minecraft.world.entity.Entity lambda$loadAndSpawnEnderPearl$0(net.minecraft.server.level.ServerLevel, net.minecraft.world.entity.Entity);
-  private static net.minecraft.world.entity.Entity lambda$loadAndSpawnParentVehicle$0(net.minecraft.server.level.ServerLevel, net.minecraft.world.entity.Entity);
-  private void lambda$readAdditionalSaveData$0(net.minecraft.stats.ServerRecipeBook$Packed);
-  private boolean lambda$readAdditionalSaveData$1(net.minecraft.resources.ResourceKey);
-  private static void lambda$new$0(net.minecraft.server.MinecraftServer, net.minecraft.resources.ResourceKey, java.util.function.Consumer);
+  public void prepareForMultiplayer();
+  public net.minecraft.client.InputType getLastInputType();
+  public void setLastInputType(net.minecraft.client.InputType);
+  public net.minecraft.client.GameNarrator getNarrator();
+  public net.minecraft.client.multiplayer.chat.report.ReportingContext getReportingContext();
+  public com.mojang.realmsclient.gui.RealmsDataFetcher realmsDataFetcher();
+  public net.minecraft.client.quickplay.QuickPlayLog quickPlayLog();
+  public net.minecraft.world.level.validation.DirectoryValidator directoryValidator();
+  public net.minecraft.client.renderer.PlayerSkinRenderCache playerSkinRenderCache();
+  private float getTickTargetMillis(float);
+  public net.minecraft.client.renderer.item.ItemModelResolver getItemModelResolver();
+  public boolean canInterruptScreen();
+  public void invalidateSurfaceConfiguration();
+  public static java.lang.String getLauncherBrand();
+  public net.minecraft.network.PacketProcessor packetProcessor();
+  public net.minecraft.gizmos.Gizmos$TemporaryCollection collectPerTickGizmos();
+  public java.util.Collection<net.minecraft.gizmos.SimpleGizmoCollector$GizmoInstance> getPerTickGizmos();
+  private void pick(float);
+  public void showDebugChat(net.minecraft.network.chat.Component);
+  private static net.minecraft.network.chat.Style lambda$grabPanoramixScreenshot$1(java.io.File, net.minecraft.network.chat.Style);
+  private static void lambda$grabPanoramixScreenshot$0(net.minecraft.network.chat.Component);
+  private static java.util.concurrent.CompletionStage lambda$delayTextureReload$0(java.util.concurrent.CompletableFuture);
+  private static java.lang.Object lambda$fillSystemReport$11() throws java.lang.Exception;
+  private static java.lang.Object lambda$fillSystemReport$10() throws java.lang.Exception;
+  private static java.lang.Object lambda$fillSystemReport$9(net.minecraft.client.resources.language.LanguageManager) throws java.lang.Exception;
+  private static java.lang.Object lambda$fillSystemReport$8(net.minecraft.client.Minecraft) throws java.lang.Exception;
+  private static java.lang.Object lambda$fillSystemReport$7(net.minecraft.client.Minecraft) throws java.lang.Exception;
+  private static java.lang.Object lambda$fillSystemReport$6(net.minecraft.client.Minecraft) throws java.lang.Exception;
+  private static java.lang.Object lambda$fillSystemReport$5(net.minecraft.client.Minecraft) throws java.lang.Exception;
+  private static java.lang.Object lambda$fillSystemReport$4() throws java.lang.Exception;
+  private static java.lang.Object lambda$fillSystemReport$3(com.mojang.renderpearl.api.device.GpuDevice) throws java.lang.Exception;
+  private static java.lang.Object lambda$fillSystemReport$2(net.minecraft.client.Minecraft) throws java.lang.Exception;
+  private static java.lang.Object lambda$fillSystemReport$1(net.minecraft.client.Minecraft) throws java.lang.Exception;
+  private static java.lang.Object lambda$fillSystemReport$0(java.lang.String) throws java.lang.Exception;
+  private java.lang.String lambda$fillUptime$3() throws java.lang.Exception;
+  private static java.lang.String lambda$fillUptime$2() throws java.lang.Exception;
+  private java.lang.String lambda$fillUptime$1() throws java.lang.Exception;
+  private static java.lang.String lambda$fillUptime$0() throws java.lang.Exception;
+  private void lambda$toggleFriendsScreen$0(net.minecraft.client.gui.screens.Screen);
+  private static void lambda$doWorldLoad$3(net.minecraft.network.chat.Component);
+  private static boolean lambda$doWorldLoad$2(long);
+  private static java.lang.String lambda$doWorldLoad$1(net.minecraft.server.WorldStem) throws java.lang.Exception;
+  private net.minecraft.client.server.IntegratedServer lambda$doWorldLoad$0(net.minecraft.world.level.storage.LevelStorageSource$LevelStorageAccess, net.minecraft.server.packs.repository.PackRepository, net.minecraft.server.WorldStem, java.util.Optional, net.minecraft.server.level.progress.LevelLoadListener, java.lang.Thread);
+  private static java.util.Optional lambda$getQuickActionsDialog$0(net.minecraft.core.Registry, net.minecraft.core.HolderSet$Named);
+  private void lambda$handleKeybinds$0(net.minecraft.core.Holder);
+  private static boolean lambda$tick$0();
+  private void lambda$debugClientMetricsStart$9(java.util.function.Consumer, net.minecraft.util.profiling.ProfileResults);
+  private static void lambda$debugClientMetricsStart$8(net.minecraft.util.profiling.ProfileResults);
+  private static void lambda$debugClientMetricsStart$7(java.util.function.Consumer, java.util.concurrent.CompletableFuture, java.util.concurrent.CompletableFuture);
+  private static void lambda$debugClientMetricsStart$6(java.util.function.Consumer, java.nio.file.Path);
+  private void lambda$debugClientMetricsStart$5(net.minecraft.SystemReport, java.util.function.Consumer, java.util.List);
+  private void lambda$debugClientMetricsStart$2(java.util.function.Consumer, java.nio.file.Path);
+  private static void lambda$debugClientMetricsStart$4(java.util.function.Consumer, net.minecraft.network.chat.Component);
+  private static net.minecraft.network.chat.Style lambda$debugClientMetricsStart$3(java.nio.file.Path, net.minecraft.network.chat.Style);
+  private void lambda$debugClientMetricsStart$0(java.util.function.Consumer, net.minecraft.util.profiling.ProfileResults);
+  private static void lambda$debugClientMetricsStart$1(java.util.function.Consumer, double, int);
+  private void lambda$sendLowDiskSpaceWarning$0();
+  private static void lambda$runTick$0(java.util.concurrent.CompletableFuture);
+  private void lambda$reloadResourcePacks$0(boolean, net.minecraft.client.GameLoadCookie, java.util.concurrent.CompletableFuture, java.util.Optional);
+  private void lambda$reloadResourcePacks$2(java.util.concurrent.CompletableFuture, net.minecraft.client.GameLoadCookie);
+  private void lambda$reloadResourcePacks$1(boolean, net.minecraft.client.GameLoadCookie, java.lang.Throwable);
+  private void lambda$clearResourcePacksOnError$0(net.minecraft.network.chat.Component);
+  private void lambda$new$7(net.minecraft.client.telemetry.TelemetryPropertyMap$Builder);
+  private int lambda$new$6();
+  private void lambda$new$3(net.minecraft.client.GameLoadCookie, java.util.Optional);
+  private void lambda$new$5(net.minecraft.client.GameLoadCookie);
+  private void lambda$new$4(net.minecraft.client.GameLoadCookie, java.lang.Throwable);
+  private void lambda$new$2(net.minecraft.client.resources.language.ClientLanguage);
+  private com.mojang.authlib.minecraft.UserApiService$UserProperties lambda$new$1();
+  private com.mojang.authlib.services.ProfileResult lambda$new$0();
   static {};
 }
