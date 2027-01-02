@@ -43,7 +43,7 @@ jobs:
           for j in $(cat /tmp/jars.txt); do echo "## $j" >> /tmp/out/result.txt; done
           CP=$(paste -sd: /tmp/jars.txt)
           if [ -n "$GREP" ]; then
-            for j in $(cat /tmp/jars.txt); do unzip -Z1 "$j" | grep '\.class$' | sed 's/\.class$//;s#/#.#g' | grep -E "$GREP" ; done | sort -u >> /tmp/out/result.txt
+            for j in $(cat /tmp/jars.txt); do unzip -Z1 "$j" | grep '\.class$' | sed 's/\.class$//;s#/#.#g' | grep -E "$GREP" || true; done | sort -u >> /tmp/out/result.txt
           fi
           for c in $CLASSES; do echo "=== $c" >> /tmp/out/result.txt; javap -p -cp "$CP" "$c" >> /tmp/out/result.txt 2>&1; done
           git config user.name "Alex Godly"; git config user.email "AlexGodly@users.noreply.github.com"
@@ -51,4 +51,5 @@ jobs:
           git fetch --depth 1 origin probe && git switch -c p FETCH_HEAD || git switch --orphan p
           git rm -rfq --cached . >/dev/null 2>&1 || true; git clean -fdxq
           mkdir -p out; cp /tmp/r.txt "out/$(echo $DIR | tr / _).txt"
-          git add out; git commit -qm probe; git push origin HEAD:probe
+          git add out; git commit -qm probe
+          for i in 1 2 3 4 5; do git push origin HEAD:probe && break; git fetch -q origin probe; git rebase -q FETCH_HEAD || true; sleep 5; done
