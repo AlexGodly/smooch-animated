@@ -40,7 +40,7 @@ def main(targets):
             deps += [{"project_id": FABRIC_API, "dependency_type": "required"},
                      {"project_id": MODMENU, "dependency_type": "optional"}]
         data = {
-            "project_id": project["id"], "name": f"Smooch {VERSION} ({m['name']})",
+            "project_id": project["id"], "name": f"Smooch Animated {VERSION} ({m['name']})",
             "version_number": number, "changelog": CHANGELOG, "dependencies": deps,
             "game_versions": m["game_versions"], "loaders": m["loaders"],
             "version_type": "release", "featured": True, "status": "listed",
